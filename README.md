@@ -123,7 +123,7 @@ Claude (Anthropic, Opus 5.5) read the OpenSWMM 6 and EPA 5.2.4 source, wrote the
 
 ## License and attribution
 
-The Lean files, scripts, decks written here, documents and app: license to be set by Robert Dickinson.
+The Lean files, scripts, decks written here, documents and app: MIT License, Copyright (c) 2026 Robert Dickinson. See [LICENSE](LICENSE). The OpenSWMM patches and quoted OpenSWMM source lines are not covered by it; they stay under Apache-2.0, as below.
 
 OpenSWMM Engine: Copyright 2026 HydroCouple Developers, licensed under the Apache License, Version 2.0. See [LICENSES/Apache-2.0-OpenSWMM.txt](LICENSES/Apache-2.0-OpenSWMM.txt) and [NOTICE](NOTICE). Source: https://github.com/HydroCouple/openswmm.engine, branch `swmm6_rel`, commits `ec9f139f` and `94c5bb9e`. The `*.patch` files under `engine/` modify OpenSWMM source files and stay under Apache-2.0. Portions of OpenSWMM and all of EPA SWMM 5.2.4 derive from the USEPA Storm Water Management Model, which is in the public domain under 17 USC § 105. Neither the USEPA nor HydroCouple endorses this repository.
 
