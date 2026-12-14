@@ -18,8 +18,10 @@ The findings were made at `ec9f139f` and rechecked at `94c5bb9e`, after 175 more
 | S6-1, EXPLICIT at long steps | Fixed for variable step (PR #245) | SLOT EXPLICIT, 20 s, VARIABLE_STEP 0.75: 4.628% to −0.077%; fixed steps unchanged |
 | S6-10, MIN_SURFAREA floor under SLOT | Open | force mains, SLOT EXPLICIT: 45.854 / 59.292 / 49.135%; with `engine/slots/s6_open_on_94c5bb9e.patch` 0.305 / 0.518 / 0.000% |
 | S6-12/13, dynamic slot end credit | Open | outletdividers DYNAMIC_SLOT EXPLICIT 0.967% to 0.441% with the patch (SEMI_IMPLICIT 0.451% to 1.735%) |
-| S6-11, SLOT hot start | Changed | 27 of 49 decks now restart with more slot water than was saved; with the S6-10 patch the median gap is 0.00% |
+| S6-11, SLOT hot start | Changed; follows S6-10 | 27 of 49 decks now restart with more slot water than was saved; with the S6-10 patch the median gap is 0.00% |
 | S6-9, unwritable SAVE HOTSTART path | Open | exit 12, report lost |
+
+On the 258-deck corpus sample the patch makes SLOT EXPLICIT 27 decks better and 17 worse, with 14 going from over 10% to under 1%, and DYNAMIC_SLOT EXPLICIT 39 better and 22 worse; under SEMI_IMPLICIT it is a wash. The worst new case is One_Sub_Pump_Model, SLOT EXPLICIT 1.477% to −11.691%, not yet traced.
 
 Details, scripts and CSV files: `engine/upstream_94c5bb9e/`.
 
