@@ -30,7 +30,7 @@ const gap = () => new Paragraph({ spacing: { after: 120 }, children: [] });
 const TITLE = "OpenSWMM 6 in Lean: findings";
 const body = [];
 body.push(new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun(TITLE)] }));
-body.push(p("Updated 14 December 2026. 172 theorems in swmm6/ (67 table certificates, 9 arithmetic helpers), beside the SWMM6 work already in rdii/. Companion to “SWMM5 Lean Findings”.", { run: { italics: true, color: "595959" } }));
+body.push(p("Updated 14 December 2026, with a recheck against OpenSWMM swmm6_rel 94c5bb9e. 172 theorems in swmm6/ (67 table certificates, 9 arithmetic helpers), beside the SWMM6 work already in rdii/. Companion to “SWMM5 Lean Findings”.", { run: { italics: true, color: "595959" } }));
 
 body.push(h("Summary", HeadingLevel.HEADING_1));
 body.push(p("The SWMM5 method was turned on OpenSWMM 6.0.0-alpha.4: transcribe a piece of the C++ into Lean over exact rationals, prove what it does, then run the compiled engine, here beside EPA SWMM 5.2.4 on the same decks. For the two new node updates the Lean functions were also run on 128,122 calls recorded from the engine and agree to 5.3e-15 ft."));
@@ -95,16 +95,16 @@ body.push(gap());
 body.push(h("Findings at a glance (SWMM6 only)", HeadingLevel.HEADING_1));
 body.push(table(["#", "Finding", "Severity", "Where"], [
   ["S6-1", "EXPLICIT node continuity with a slot breaks down at a 20 s step; SEMI_IMPLICIT does not", "High (SLOT or DYNAMIC_SLOT with EXPLICIT and long steps)", "DynamicWave.cpp setNodeDepth"],
-  ["S6-3", "A conduit that starts above its crown books slot storage no water filled", "Medium (models that start or restart surcharged); fix tested for DYNAMIC_SLOT", "DynamicWave.cpp 310-345, 600-607 (DYNAMIC_SLOT); initial link volume (SLOT)"],
+  ["S6-3", "A conduit that starts above its crown books slot storage no water filled", "Fixed upstream at 94c5bb9e (e686a129, 11 December 2026), by booking that water as initial storage", "DynamicWave.cpp 310-345, 600-607 (DYNAMIC_SLOT); initial link volume (SLOT)"],
   ["S6-8", "DYNAMIC_SLOT turns 15 of 259 clean corpus decks above 10% continuity error: OWA test decks (the S6-1 step effect, both slots, both engines) and pumped force mains (not a step effect)", "High for slot users", "OWA decks: setNodeDepth explicit branch; force mains: S6-10"],
-  ["S6-9", "A SAVE line in [FILES] that cannot be written stops SWMM6, or throws away its report after the run; 5.2.4 says nothing and reports", "Medium (moved or archived models)", "Input and report plugins"],
-  ["S6-10", "Under SLOT, MIN_SURFAREA raises a surcharged junction for water the books never count; force mains lose 46% to 59% (SWMM6) and 44% to 74% (5.2.4)", "High for force mains and any slot model with small pipes", "setNodeDepth floor (and SEMI_IMPLICIT held volume); same in 5.2.4; fix candidate for SLOT, both engines, both SWMM6 solutions"],
-  ["S6-11", "A hot start under SLOT opens without the slot water the saving run closed with; both engines", "Medium: any SLOT run restarted while surcharged", "flowrout.c initLinks; SWMMEngine.cpp hot-start rebuild; fix candidate, both engines"],
+  ["S6-9", "A SAVE line in [FILES] that cannot be written stops SWMM6, or throws away its report after the run; 5.2.4 says nothing and reports", "Medium (moved or archived models); unchanged at 94c5bb9e", "SWMMEngine.cpp 9992-9993 (end of run); cli/main.cpp 261 (report)"],
+  ["S6-10", "Under SLOT, MIN_SURFAREA raises a surcharged junction for water the books never count; force mains lose 46% to 59% (SWMM6) and 44% to 74% (5.2.4)", "High for force mains and any slot model with small pipes", "setNodeDepth floor (and SEMI_IMPLICIT held volume); same in 5.2.4; still open at 94c5bb9e; candidate v2 there (regulator junctions excluded)"],
+  ["S6-11", "A hot start under SLOT opens without the slot water the saving run closed with; both engines", "Medium: any SLOT run restarted while surcharged. At 94c5bb9e it follows S6-10: the gap closes with S6-10's patch", "flowrout.c initLinks; SWMMEngine.cpp hot-start rebuild; at 94c5bb9e, seedSurchargedStart"],
   ["S6-16", "S6-10's candidate skips DIVIDER nodes, which dynamic wave treats as junctions", "Low", "Tested on 43 divider decks; mixed, not adopted"],
   ["S6-15", "DYNAMIC_SLOT's booking jumps L·As/2 when an end crosses the crown; exact end credits close the books but destabilize", "Medium", "Traced event by event; exact rule tested, not adopted"],
   ["S6-14", "Lengthening books conduit volume over the input length and node storage over the lengthened length (5.2.4 and SWMM6)", "Low; lengthening still lowers error on most decks", "Note; Lean gap proved, 87-deck measurement"],
   ["S6-13", "DYNAMIC_SLOT credits the ends over the lengthened length, and a partly crowned conduit as if fully crowned", "Medium on lengthened or partly surcharged conduits", "applyDPSGeometry; input-length fix tested, one-end case open"],
-  ["S6-12", "DYNAMIC_SLOT credits each end node with a quarter of the slot's plan area, half of what the conduit books", "High under DYNAMIC_SLOT once the floor no longer hides it", "applyDPSGeometry slot_surf_per_end; fix candidate with S6-3 and S6-10"],
+  ["S6-12", "DYNAMIC_SLOT credits each end node with a quarter of the slot's plan area, half of what the conduit books", "High under DYNAMIC_SLOT once the floor no longer hides it", "applyDPSGeometry slot_surf_per_end; still open at 94c5bb9e; fix in the v2 patch with S6-10"],
   ["S6-6", "SEMI_IMPLICIT also changes the orifice, weir and outlet laws", "Observation (removes finding 19's chatter)", "HydStructures.cpp 80-98"],
   ["S6-2", "The dynamic slot keeps slot area at the crown and drops it at the end of the step", "Low (≤ 0.009% of inflow on five decks)", "DynamicWave.cpp 310-345, 600-607"],
   ["S6-7", "Virtual junctions with SEMI_IMPLICIT on a surcharged chain gain 0.64%", "Low to medium; one deck", "Not traced"],
@@ -112,6 +112,44 @@ body.push(table(["#", "Finding", "Severity", "Where"], [
   ["S6-5", "Anderson acceleration does nothing when residuals shrink with one sign, and steps back when they grow", "Observation", "DynamicWave.cpp 4265-4315"],
 ], [700, 4300, 2300, 2060]));
 body.push(gap());
+
+body.push(h("Rechecked at OpenSWMM 94c5bb9e (14 December 2026)", HeadingLevel.HEADING_1));
+body.push(p("The findings were made at swmm6_rel ec9f139f (9 December). Caleb Buahin then made 175 commits; the newest, 94c5bb9e (merged the morning of 14 December), was built the same way (Release; 2D, GPU, HDF5 and GeoPackage off) and run on the same decks beside the old build, which reproduced the recorded numbers exactly. Two findings are fixed upstream, S6-11 now follows S6-10, and S6-9, S6-10 and S6-12/13 are open."));
+body.push(table(["Finding", "At 94c5bb9e", "Measured"], [
+  ["S6-3", "Fixed (e686a129)", "Chain started full: DYNAMIC_SLOT −0.608% to −0.013%, SLOT −0.195% to 0.001%. Caleb books the slot water as initial storage instead of not creating it; a chain that starts empty under a high outfall goes from −0.225% to +0.196% (SLOT EXPLICIT)"],
+  ["S6-1", "Fixed for variable step (PR #245, William Katzenmeyer's limiter)", "SLOT EXPLICIT at 20 s with VARIABLE_STEP 0.75: 4.628% to −0.077%; at a fixed 20 s step unchanged (9.099%)"],
+  ["S6-10", "Open", "SLOT EXPLICIT force mains 45.854 / 59.292 / 49.135%; with the v2 patch 0.305 / 0.518 / 0.000%. DYNAMIC_SLOT 49.742 / 63.127 / 51.408% to 0.943 / 0.163 / 0.566%"],
+  ["S6-12/13", "Open", "DynamicWave.cpp 361 unchanged (0.25 * Ts * cached_length_); outletdividers DYNAMIC_SLOT EXPLICIT 0.967% to 0.441%, SEMI_IMPLICIT 0.451% to 1.735%"],
+  ["S6-11", "Changed; follows S6-10", "49 SLOT decks restarting below / above / equal to the saved volume: ec9f139f 31 / 6 / 12 (median gap 2.41%), 94c5bb9e 6 / 27 / 16 (1.08%), with the S6-10 patch 6 / 18 / 25 (0.00%, restart continuity 0.248%)"],
+  ["S6-9", "Open", "Unwritable SAVE HOTSTART path: the run finishes, then the report is lost (1,112 bytes, exit 12)"],
+  ["S6-7", "Open", "0.637% on the virtual-junction chain, unchanged"],
+], [1300, 2300, 5760]));
+body.push(gap());
+body.push(h("S6-11 follows S6-10", HeadingLevel.HEADING_2));
+body.push(p("Caleb's seedSurchargedStart runs in Router::init, after a hot start has set the node depths, and rebuilds each surcharged conduit's slot water from the mean of its end-node depths. With the MIN_SURFAREA floor in place those heads overstate the slot water, so 27 of 49 decks restart high. With the S6-10 patch the heads match the slot again and the seed rebuilds it correctly. Two other variants were tried and not adopted: seeding only conduits full at both ends (median gap 1.52%) and our own rebuild used in place of the seed after a hot start (0.54%)."));
+body.push(...code(`/* DynamicWave.cpp 1041-1043 at 94c5bb9e (seedSurchargedStart) */
+        const double y = 0.5 * (y1 + y2);
+        if (y <= yf)
+            continue;`));
+body.push(h("The S6-10 patch, version 2", HeadingLevel.HEADING_2));
+body.push(p("Version 1 of the patch for 94c5bb9e sent One_Sub_Pump_Model from 1.477% to −11.691% under SLOT EXPLICIT. There, storage DAM2 feeds junction JCT-14 through side orifice ORI-13, and JCT-14 drains through CDT-15 to an outfall on a tide series. Sealed above its crown, JCT-14 got only the slot's area; the orifice flow swung with every change of head and the iterations did not settle. From hour 56 JCT-14 jumped between 422.8 and 425.3 m within the hour, reached 5.32 m deep against 3.34 m stock, and DAM2 flooded 148.1 instead of 123.6 million litres. Version 2 marks every node of an orifice, weir or outlet and leaves those junctions on the stock update. It restores One_Sub_Pump_Model (1.477%), leaves the three force mains and the hot starts unchanged, and changes 39 of 1,032 corpus runs from version 1, none of the others by more than 2 points."));
+body.push(...code(`/* version 1's step: any junction sealed above its crown */
+                const double as = std::max(xnode_.new_surf_area[ui], 0.0);
+                const double jac = as + 0.5 * dt * xnode_.sumdqdh[ui];
+                if (as > 0.0 && jac > 0.0) {
+                    y_new = y_last + (dV - as * (y_last - y_old)) / jac;
+
+/* version 2 adds to the condition, EXPLICIT and SEMI_IMPLICIT */
+                !(ui < s610_regulator_node_.size() && s610_regulator_node_[ui] != 0)`));
+body.push(p("Corpus sample at 94c5bb9e, 258 decks, stock against version 2, each deck's own step, 20 s per run; a deck counts as moved if its continuity error changes by more than 0.05 points:"));
+body.push(table(["Method", "Better", "Worse", "10%+ to under 1%", "Under 1% to over 1%"], [
+  ["SLOT EXPLICIT", "27", "15", "14", "3"],
+  ["SLOT SEMI_IMPLICIT", "16", "17", "0", "2"],
+  ["DYNAMIC_SLOT EXPLICIT", "39", "19", "14", "1"],
+  ["DYNAMIC_SLOT SEMI_IMPLICIT", "21", "21", "0", "6"],
+], [3360, 1300, 1300, 1700, 1700]));
+body.push(gap());
+body.push(p("The patch earns its place under EXPLICIT; under SEMI_IMPLICIT it is a wash. Worse runs still to trace: air_release_valve −0.499% to −5.244% and routing_skip_steady 1.421% to 4.408% (SLOT EXPLICIT); FM_OFFSET_ISSUE under SEMI_IMPLICIT, −2.675% to 6.452% (SLOT) and 1.188% to 9.944% (DYNAMIC_SLOT). Files: engine/upstream_94c5bb9e/ and engine/slots/s6_open_v2_on_94c5bb9e.patch."));
 
 body.push(h("Findings in detail", HeadingLevel.HEADING_1));
 
@@ -764,14 +802,18 @@ for (const t of [
 ]) body.push(bullet(t));
 
 body.push(h("Where it lives", HeadingLevel.HEADING_1));
-body.push(p("In the swmm5-xsect-lean working copy, folder swmm6/ (Lean library Swmm6, README.md, engine/ scripts and results, docs/ generator). Not yet pushed to GitHub. The OpenSWMM source is HydroCouple/openswmm.engine, branch swmm6_rel."));
+body.push(new Paragraph({ spacing: { after: 120 }, children: [
+  new TextRun({ text: "GitHub: ", font: FONT, size: 22 }),
+  new ExternalHyperlink({ link: "https://github.com/SWMMBobSWMM6/swmm6-lean",
+    children: [new TextRun({ text: "https://github.com/SWMMBobSWMM6/swmm6-lean", style: "Hyperlink", font: FONT, size: 20 })] }),
+  new TextRun({ text: " (MIT for this work; the OpenSWMM patches stay Apache-2.0). Lean library Swmm6, README.md, engine/ scripts and results, examples/, app/, docs/ generator. The OpenSWMM source is HydroCouple/openswmm.engine, branch swmm6_rel.", font: FONT, size: 22 })] }));
 body.push(new Paragraph({ spacing: { after: 120 }, children: [
   new TextRun({ text: "SWMM5 work: ", font: FONT, size: 22 }),
   new ExternalHyperlink({ link: "https://github.com/dickinsonre/swmm5-xsect-lean/tree/stage1-dynwave-order-independence",
     children: [new TextRun({ text: "https://github.com/dickinsonre/swmm5-xsect-lean/tree/stage1-dynwave-order-independence", style: "Hyperlink", font: FONT, size: 20 })] })] }));
 
 body.push(h("AI use", HeadingLevel.HEADING_1));
-body.push(p("Claude (Anthropic, Opus 5.5) read the OpenSWMM 6 and EPA SWMM 5.2.4 source, chose the SWMM6 passages to transcribe, wrote the Lean definitions and proofs, built both engines, seven instrumented and seven patched SWMM6 builds and a patched 5.2.4, wrote and ran the comparison scripts, and drafted this document. The Lean kernel checked every theorem. Bob Dickinson asked for Lean proofs for SWMM6 like those done for SWMM5, and to keep going, then to trace the force-main loss, keep going, use both SWMM6 solutions, and keep going (three times), then to do the next step (trace outletdividers), and keep going (four times). Bob is responsible for what is published."));
+body.push(p("Claude (Anthropic, Opus 5.5) read the OpenSWMM 6 and EPA SWMM 5.2.4 source, chose the SWMM6 passages to transcribe, wrote the Lean definitions and proofs, built both engines, seven instrumented and seven patched SWMM6 builds and a patched 5.2.4, wrote and ran the comparison scripts, and drafted this document. The Lean kernel checked every theorem. Bob Dickinson asked for Lean proofs for SWMM6 like those done for SWMM5, and to keep going, then to trace the force-main loss, keep going, use both SWMM6 solutions, and keep going (three times), then to do the next step (trace outletdividers), and keep going (four times), then to check Caleb Buahin's new commits (94c5bb9e) against the findings; Claude rebuilt the engine at that commit, reran the checks and the corpus sample, traced One_Sub_Pump_Model and wrote the v2 patch. Bob is responsible for what is published."));
 
 const doc = new Document({
   creator: "Bob Dickinson", title: TITLE,
