@@ -1,7 +1,7 @@
 ---
 name: SWMM6 Slot Findings
 file: swmm6-slot-findings.html
-version: 1.2.0
+version: 1.3.0
 date: 2026-12-14
 author: Robert Dickinson
 links: {netlify: none yet, artifact: see the About tab, repo: https://github.com/SWMMBobSWMM6/swmm6-lean}
@@ -41,7 +41,7 @@ Reads nothing. Writes CSV: findings, the SWMM5 table, each chart's data, the Lab
 
 ## Checked again at 94c5bb9e (14 December 2026)
 
-Caleb Buahin's 175 commits after ec9f139f, built the same way (Release; 2D, GPU, HDF5, GeoPackage off) and run on the same decks. "Patch" is s6_open_on_94c5bb9e.patch (S6-10 under SLOT and DYNAMIC_SLOT, S6-12/13), which applies cleanly.
+Caleb Buahin's 175 commits after ec9f139f, built the same way (Release; 2D, GPU, HDF5, GeoPackage off) and run on the same decks. "Patch" is s6_open_v2_on_94c5bb9e.patch (S6-10 under SLOT and DYNAMIC_SLOT, S6-12/13), which applies cleanly.
 
 | Finding | At 94c5bb9e | Measured |
 |---|---|---|
@@ -51,7 +51,8 @@ Caleb Buahin's 175 commits after ec9f139f, built the same way (Release; 2D, GPU,
 | S6-10 | Open, DYNAMIC_SLOT | 49.742 / 63.127 / 51.408%; patch 0.943 / 0.163 / 0.566% |
 | S6-12/13 | Open; DynamicWave.cpp 361 | outletdividers DYNAMIC_SLOT EXPLICIT 0.967 to 0.441%; SEMI_IMPLICIT 0.451 to 1.735% |
 | S6-11 | Follows S6-10; seed from the mean of end-node depths (DynamicWave.cpp 1041) runs after a hot start | 49 decks restart below / above / equal to saved: ec9f139f 31 / 6 / 12, 94c5bb9e 6 / 27 / 16 (median gap 1.08%), with the S6-10 patch 6 / 18 / 25 (0.00%, restart continuity 0.248%) |
-| S6-10 corpus | 258 decks, stock / patch, better / worse / 10%+ to under 1% | SLOT EXPLICIT 27 / 17 / 14; SLOT SEMI_IMPLICIT 16 / 17 / 0; DYNAMIC_SLOT EXPLICIT 39 / 22 / 14; DYNAMIC_SLOT SEMI_IMPLICIT 21 / 21 / 0; worst: One_Sub_Pump_Model SLOT EXPLICIT 1.477% to -11.691% (not traced) |
+| S6-10 corpus | 258 decks, stock / patch v2, better / worse / 10%+ to under 1% | SLOT EXPLICIT 27 / 15 / 14; SLOT SEMI_IMPLICIT 16 / 17 / 0; DYNAMIC_SLOT EXPLICIT 39 / 19 / 14; DYNAMIC_SLOT SEMI_IMPLICIT 21 / 21 / 0 |
+| S6-10 v1 vs v2 | One_Sub_Pump_Model SLOT EXPLICIT, stock / v1 / v2 | 1.477 / -11.691 / 1.477%; v2 keeps junctions with an orifice, weir or outlet on the stock update; 39 of 1,032 runs differ from v1 |
 | S6-9 | Open | unwritable SAVE HOTSTART path: exit 12, report lost |
 | S6-7 | Open | VJ with SEMI_IMPLICIT, surcharged chain: 0.637% |
 
@@ -102,6 +103,7 @@ This app and its findings were made with Claude, Anthropic's AI model, in Decemb
 
 ## Changes
 
+- `1.3.0 (2026-12-14)`: S6-10 patch v2 (regulator junctions keep the stock update) after tracing One_Sub_Pump_Model; corpus sample rerun.
 - `1.2.0 (2026-12-14)`: 258-deck sample at 94c5bb9e; S6-11 follows S6-10; One_Sub_Pump_Model named as the worst new case; repo SWMMBobSWMM6/swmm6-lean.
 - `1.1.0 (2026-12-14)`: rechecked at Caleb's 94c5bb9e: S6-3 fixed upstream, S6-1 fixed for variable step, S6-11 changed direction, S6-9/10/12/13 open; new patch s6_open_on_94c5bb9e.patch.
 - `1.0.0 (2026-12-14)`: first version, findings S6-1 to S6-16.
