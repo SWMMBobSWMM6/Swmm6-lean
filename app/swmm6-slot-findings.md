@@ -1,10 +1,10 @@
 ---
 name: SWMM6 Slot Findings
 file: swmm6-slot-findings.html
-version: 1.1.0
+version: 1.2.0
 date: 2026-12-14
 author: Robert Dickinson
-links: {netlify: none yet, artifact: see the About tab, repo: none (the work is in swmm6-lean.zip)}
+links: {netlify: none yet, artifact: see the About tab, repo: https://github.com/SWMMBobSWMM6/swmm6-lean}
 engines:
   - {name: OpenSWMM, version: 6.0.0-alpha.4, branch: swmm6_rel, commit: ec9f139f, license: Apache-2.0}
   - {name: OpenSWMM recheck, version: 6.0.0-alpha.4, branch: swmm6_rel, commit: 94c5bb9e, date: 2026-12-14, license: Apache-2.0}
@@ -50,7 +50,8 @@ Caleb Buahin's 175 commits after ec9f139f, built the same way (Release; 2D, GPU,
 | S6-10 | Open; DynamicWave.cpp 4576-4578, 4967-4968 | SLOT EXPLICIT Small_Pump_FM / pump_exam / Hazen-Williams 45.854 / 59.292 / 49.135%; patch 0.305 / 0.518 / 0.000% |
 | S6-10 | Open, DYNAMIC_SLOT | 49.742 / 63.127 / 51.408%; patch 0.943 / 0.163 / 0.566% |
 | S6-12/13 | Open; DynamicWave.cpp 361 | outletdividers DYNAMIC_SLOT EXPLICIT 0.967 to 0.441%; SEMI_IMPLICIT 0.451 to 1.735% |
-| S6-11 | Changed, open; seed from the mean of end-node depths (DynamicWave.cpp 1041) runs after a hot start | 49 decks restart below / above / equal to saved: ec9f139f 31 / 6 / 12, 94c5bb9e 6 / 27 / 16; median gap 2.41% to 1.08%; both-ends rule 1.52% |
+| S6-11 | Follows S6-10; seed from the mean of end-node depths (DynamicWave.cpp 1041) runs after a hot start | 49 decks restart below / above / equal to saved: ec9f139f 31 / 6 / 12, 94c5bb9e 6 / 27 / 16 (median gap 1.08%), with the S6-10 patch 6 / 18 / 25 (0.00%, restart continuity 0.248%) |
+| S6-10 corpus | 258 decks, stock / patch, better / worse / 10%+ to under 1% | SLOT EXPLICIT 27 / 17 / 14; SLOT SEMI_IMPLICIT 16 / 17 / 0; DYNAMIC_SLOT EXPLICIT 39 / 22 / 14; DYNAMIC_SLOT SEMI_IMPLICIT 21 / 21 / 0; worst: One_Sub_Pump_Model SLOT EXPLICIT 1.477% to -11.691% (not traced) |
 | S6-9 | Open | unwritable SAVE HOTSTART path: exit 12, report lost |
 | S6-7 | Open | VJ with SEMI_IMPLICIT, surcharged chain: 0.637% |
 
@@ -79,7 +80,7 @@ Human review: none of the patches has been reviewed line by line by a person or 
 
 ## What this does not show
 
-1. Proofs are about transcriptions at one commit (ec9f139f); later commits can change them. The 94c5bb9e recheck reran engines only; the corpus samples were not rerun there.
+1. Proofs are about transcriptions at one commit (ec9f139f); later commits can change them. The 94c5bb9e recheck reran the 258-deck sample for S6-10 only.
 2. Corpus studies are samples (43 to 259 decks) with 20 to 40 s run limits; runs that hit the limit count as no result.
 3. The yardstick is the routing continuity error, which is necessary, not sufficient.
 4. No measured flows or depths were used.
@@ -101,5 +102,6 @@ This app and its findings were made with Claude, Anthropic's AI model, in Decemb
 
 ## Changes
 
+- `1.2.0 (2026-12-14)`: 258-deck sample at 94c5bb9e; S6-11 follows S6-10; One_Sub_Pump_Model named as the worst new case; repo SWMMBobSWMM6/swmm6-lean.
 - `1.1.0 (2026-12-14)`: rechecked at Caleb's 94c5bb9e: S6-3 fixed upstream, S6-1 fixed for variable step, S6-11 changed direction, S6-9/10/12/13 open; new patch s6_open_on_94c5bb9e.patch.
 - `1.0.0 (2026-12-14)`: first version, findings S6-1 to S6-16.
