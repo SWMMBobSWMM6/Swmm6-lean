@@ -3,7 +3,7 @@ SLOT and DYNAMIC_SLOT, EXPLICIT and SEMI_IMPLICIT, each deck's own step, 20 s pe
 import os, re, sys, subprocess, tempfile, csv
 from multiprocessing import Pool
 C='/home/claude/src/corpus'
-E={'stock':'/home/claude/src/stock_94c5','fix':'/home/claude/src/fix_94c5'}
+E={'stock':'/home/claude/src/stock_94c5','fix':'/home/claude/src/fix_94c5','fix2':'/home/claude/src/fix2_94c5'}
 for a in sys.argv[2:]:
     k,v=a.split('='); E[k]=v
 def set_option(text,key,val):
