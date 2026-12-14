@@ -1,0 +1,72 @@
+diff -ru /home/claude/src/epa524/src/solver/dwflow.c /home/claude/src/epa524hs/src/solver/dwflow.c
+--- /home/claude/src/epa524/src/solver/dwflow.c	2026-12-09 19:56:40.282922853 +0500
++++ /home/claude/src/epa524hs/src/solver/dwflow.c	2026-12-13 15:09:30.706649792 +0500
+@@ -684,3 +684,35 @@
+     }
+     return q;
+ }
++
++//=============================================================================
++
++double dwflow_getHotStartSlotArea(int j)
++//
++//  Input:   j = link index
++//  Output:  returns the conduit's mid-length flow area from its end-node heads,
++//           slot included, or -1 if the slot is not in play
++//  Purpose: S6-10/S6-11 fix candidate. A hot start carries link depth only up to
++//           the crown (Link.newDepth = MIN(yMid, yFull)), but under SLOT a conduit
++//           below surcharged nodes also holds slot water, which the run that saved
++//           the file had booked (aMid may exceed aFull). Rebuild that area from the
++//           restored node depths, as dwflow_findConduitFlow does on its first step.
++//
++{
++    TXsect* xsect = &Link[j].xsect;
++    int    n1 = Link[j].node1;
++    int    n2 = Link[j].node2;
++    double y1, y2, yMid, wSlot;
++
++    if ( SurchargeMethod != SLOT || xsect_isOpen(xsect->type) ) return -1.0;
++    y1 = MAX(Node[n1].newDepth - Link[j].offset1, 0.0);
++    y2 = MAX(Node[n2].newDepth - Link[j].offset2, 0.0);
++    yMid = 0.5 * (y1 + y2);
++    // --- only a conduit full at both ends, where the solver's end depths are
++    //     the node heads; at a free end it uses critical or normal depth,
++    //     which the hotstart file does not carry
++    if ( y1 <= xsect->yFull || y2 <= xsect->yFull ) return -1.0;
++    wSlot = getSlotWidth(xsect, yMid);
++    if ( wSlot <= 0.0 ) return -1.0;
++    return getArea(xsect, yMid, wSlot);
++}
+diff -ru /home/claude/src/epa524/src/solver/flowrout.c /home/claude/src/epa524hs/src/solver/flowrout.c
+--- /home/claude/src/epa524/src/solver/flowrout.c	2026-12-09 19:56:40.282922853 +0500
++++ /home/claude/src/epa524hs/src/solver/flowrout.c	2026-12-13 14:18:25.493400100 +0500
+@@ -496,6 +496,18 @@
+             Conduit[k].a1 = xsect_getAofY(&Link[i].xsect, Link[i].newDepth);
+             Conduit[k].a2 = Conduit[k].a1;
+ 
++            // --- S6-11 fix candidate: under SLOT book a hot-started conduit's
++            //     slot water from its end-node heads
++            if ( routingModel == DW && Fhotstart1.mode == USE_FILE )
++            {
++                double aSlot = dwflow_getHotStartSlotArea(i);
++                if ( aSlot > 0.0 )
++                {
++                    Conduit[k].a1 = aSlot;
++                    Conduit[k].a2 = aSlot;
++                }
++            }
++
+             // --- compute initial volume from area
+             {
+                 Link[i].newVolume = Conduit[k].a1 * link_getLength(i) *
+diff -ru /home/claude/src/epa524/src/solver/funcs.h /home/claude/src/epa524hs/src/solver/funcs.h
+--- /home/claude/src/epa524/src/solver/funcs.h	2026-12-09 19:56:40.282922853 +0500
++++ /home/claude/src/epa524hs/src/solver/funcs.h	2026-12-13 14:18:25.492239442 +0500
+@@ -232,6 +232,7 @@
+ double  dynwave_getRoutingStep(double fixedStep);
+ int     dynwave_execute(double tStep);
+ void    dwflow_findConduitFlow(int j, int steps, double omega, double dt);
++double  dwflow_getHotStartSlotArea(int j);
+ 
+ void    qualrout_init(void);
+ void    qualrout_execute(double tStep);

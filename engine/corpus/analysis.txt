@@ -1,0 +1,40 @@
+decks with all five runs: 397 of 397
+decks where all five ran to a result: 259
+  e5    status {'ok': 313, 'noresult': 68, 'timeout': 16}
+  x     status {'ok': 291, 'noresult': 88, 'timeout': 18}
+  si    status {'ok': 291, 'noresult': 88, 'timeout': 18}
+  dps   status {'ok': 275, 'noresult': 93, 'timeout': 29}
+  dpsf  status {'ok': 276, 'noresult': 93, 'timeout': 28}
+e5   : median |cont| 0.143%, >1%: 56, >5%: 28, >10%: 16
+x    : median |cont| 0.130%, >1%: 53, >5%: 27, >10%: 14
+si   : median |cont| 0.152%, >1%: 51, >5%: 28, >10%: 16
+dps  : median |cont| 0.179%, >1%: 61, >5%: 38, >10%: 31
+dpsf : median |cont| 0.179%, >1%: 61, >5%: 37, >10%: 30
+
+x against e5: |cont| better by >0.05 pts 20, worse 11, within 0.05 228
+  largest worsening: XPSWMM/DOUBLE.inp -7.218->-9.954; XPSWMM/ALLTUT8B.inp -3056.481->-3058.568; OWA_EXTRAN/extran3_noInflow_circular_outfall.inp -6.354->-7.687; LEW_CHI_SWMM5.2/Test Models/onsag_curb_inlet_12_Backwater.inp 0.217->-1.056; LEW_CHI_SWMM5.2/Test Models/onsag_grate_inlet_11_backwater.inp 0.002->-0.728
+  largest improvement: XPSWMM/FW927TST.inp -36658.817->99.600; XPSWMM/HSD4.inp -416.959->8.679; XPSWMM/MODIFY2.inp -1213.488->-886.328; Hydrology/Swmm5_Runoff.inp 100.000->0.061; XPSWMM/T12VALVE.inp -41.010->-26.894
+
+si against x: |cont| better by >0.05 pts 40, worse 53, within 0.05 166
+  largest worsening: Training/Exercise4_usgs_miami.inp 4.217->24.211; NCIMM_Training/Session_4_50_Examples/Session14_usgs_miami.inp 4.217->24.211; Hydrology/miami_usgs_rdii_runon.inp 0.503->6.888; XPSWMM/SYSTEM.inp 9.613->15.159; Hydraulics/pump_exam.inp 0.584->-5.351
+  largest improvement: XPSWMM/ALLTUT8B.inp -3058.568->-20.143; XPSWMM/MODIFY2.inp -886.328->8.682; Hydraulics/10000FootSurchargeDepth.inp 19.024->0.000; EPA/air_release_valve.inp -84.200->-70.836; XPSWMM/T12VALVE.inp -26.894->-15.359
+
+dps against x: |cont| better by >0.05 pts 41, worse 57, within 0.05 161
+  largest worsening: OWA_EXTRAN/extran1_control_rules.inp -0.684->-1241160.148; OWA_ROUTING/routing_allow_ponding.inp -0.009->-673.804; Hydraulics/10000FootSurchargeDepth.inp 19.024->89.550; Hydraulics/pump_exam.inp 0.584->62.951; OWA_EXTRAN/exam1_negative_flow_examples.inp -17.407->-66.794
+  largest improvement: XPSWMM/MODIFY2.inp -886.328->-659.995; EPA/air_release_valve.inp -84.200->0.401; Matt_Anderson_Teams/Storage units vs junctions for surcharged conduits.inp 30.466->-1.957; LEW_update_v5113/739300withStorage.inp 25.322->-0.644; LEW_update_v5113/Jutras2_v12.inp 23.582->0.196
+
+dpsf against dps: |cont| better by >0.05 pts 7, worse 2, within 0.05 250
+  largest worsening: Simon_EPA/Session67_EPANET_SWMM Hazen Williams comparison.inp 46.353->56.481; Hydraulics/pump_exam.inp 62.951->63.316; EPA/extran1_catenary.inp -0.026->-0.042; Training/Exercise7_pressure_net.inp -0.026->-0.031; Viewer-Demo-Results/user3.inp -0.056->-0.058
+  largest improvement: NCIMM_ROUTING/Existing System 2008.inp -13.216->-7.388; OWA_EXTRAN/extran3_noInflow_circular_outfall.inp -7.017->-4.635; Hydraulics/5000_Links_linear_links.inp -2.210->-1.780; EPA/5_H&H_Elements(1).inp 0.314->0.230; Hydraulics/5_H&H_Elements.inp 0.314->0.230
+
+avg iterations per step, median: x 2.06, si 2.05
+dpsf report identical to dps (continuity and final storage): 235 of 259
+
+Decks clean as they are (|cont| <= 1%) that go above 10% under an option:
+  si: 0: 
+  si the other way (above 10% as they are, within 1% under the option): 1: Hydraulics/10000FootSurchargeDepth.inp 19.0->0.000
+  dps: 15: OWA_EXTRAN/extran1_control_rules.inp -0.684->-1241160.1; OWA_ROUTING/routing_allow_ponding.inp -0.009->-673.8; Hydraulics/pump_exam.inp 0.584->63.0; EPA/Small_Pump_FM.inp 0.376->49.7; SWMM5_NCIMM/Small_Pump_FM.inp 0.376->49.7; Simon_EPA/Session67_EPANET_SWMM Hazen Williams comparison.inp 0.034->46.4; OWA_ROUTING/routing_inertial_full.inp -0.003->23.4; OWA_ROUTING/routing_inertial_partial.inp -0.004->23.2; OWA_ROUTING/routing_cms_units.inp -0.018->22.7; OWA_ROUTING/routing_outfall_gated.inp -0.009->21.6; OWA_ROUTING/test1.inp -0.009->21.6; OWA_ROUTING/routing_surcharge_extran.inp -0.009->21.6
+  dps the other way (above 10% as they are, within 1% under the option): 3: EPA/air_release_valve.inp -84.2->0.401; LEW_update_v5113/739300withStorage.inp 25.3->-0.644; LEW_update_v5113/Jutras2_v12.inp 23.6->0.196
+  dpsf: 15: OWA_EXTRAN/extran1_control_rules.inp -0.684->-1241160.1; OWA_ROUTING/routing_allow_ponding.inp -0.009->-673.8; Hydraulics/pump_exam.inp 0.584->63.3; Simon_EPA/Session67_EPANET_SWMM Hazen Williams comparison.inp 0.034->56.5; EPA/Small_Pump_FM.inp 0.376->49.7; SWMM5_NCIMM/Small_Pump_FM.inp 0.376->49.7; OWA_ROUTING/routing_inertial_full.inp -0.003->23.4; OWA_ROUTING/routing_inertial_partial.inp -0.004->23.2; OWA_ROUTING/routing_cms_units.inp -0.018->22.7; OWA_ROUTING/routing_outfall_gated.inp -0.009->21.6; OWA_ROUTING/test1.inp -0.009->21.6; OWA_ROUTING/routing_surcharge_extran.inp -0.009->21.6
+  dpsf the other way (above 10% as they are, within 1% under the option): 3: EPA/air_release_valve.inp -84.2->0.401; LEW_update_v5113/739300withStorage.inp 25.3->-0.644; LEW_update_v5113/Jutras2_v12.inp 23.6->0.196
+{'dps timeout where x ran': 11}

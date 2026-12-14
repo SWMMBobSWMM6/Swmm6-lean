@@ -1,0 +1,50 @@
+deck,engine,first_final,restart_initial,first_cont,restart_cont
+"NCIMM_Training/Session_4_50_Examples/Session28_One_Sub_Pump_Model.inp",seed,2.241,2.241,0.526,0.362
+"Training/Exercise7_Storage_test_model.inp",seed,0.283,0.283,-0.033,-0.001
+"Orifices/bottom_vs_side_orifice_test.inp",seed,0.036,0.036,-21.948,-53.629
+"OWA_ROUTING/routing_culvert_codes.inp",seed,0.286,0.295,17.775,14.635
+"OWA_ROUTING/routing_init_flow.inp",seed,0.286,0.283,21.342,20.008
+"Training/Exercise3_looped_example_1.inp",seed,0.083,0.085,0.549,0.191
+"OWA_EXTRAN/extran1_control_rules.inp",seed,2.898,2.867,-67.105,-30.966
+"EPA/master_extran_with_storage.inp",seed,55.089,56.662,-2.63,7.726
+"Semi_Real_Models/43a_H&H_Elements(2).inp",seed,0.092,0.095,0.004,0.0
+"Hydraulics/PID extran_master_swmm34_example_SW5.inp",seed,67.695,68.063,-2.899,3.95
+"EPA/5_H&H_Elements(1).inp",seed,0.006,0.006,-0.052,-0.044
+"OWA_ROUTING/routing_outfall_gated.inp",seed,0.283,0.276,22.799,21.736
+"NCIMM_ROUTING/small_si_transects.inp",seed,0.001,0.001,-0.142,-0.196
+"OWA_ROUTING/routing_inertial_partial.inp",seed,0.264,0.262,22.338,21.629
+"Training/Exercise8_SurchargedWeirs.inp",seed,0.137,0.136,-0.191,-0.091
+"NCIMM_Training/Session_4_50_Examples/Session14_usgs_miami.inp",seed,0.004,0.004,-1.141,1.57
+"OWA_ROUTING/test1.inp",seed,0.283,0.276,22.799,21.736
+"Simon_EPA/Session8_Yarra8.inp",seed,0.024,0.023,-2.465,-0.232
+"OWA_ROUTING/routing_allow_ponding.inp",seed,3.386,3.833,-265.21,-643.35
+"Training/Exercise1_InflowOrificeRule.inp",seed,63.441,62.893,-2.527,3.914
+"OWA_ROUTING/test3.inp",seed,1.043,1.049,-0.134,0.077
+"EPA/Small_Pump_FM.inp",seed,0.007,0.006,79.845,8.253
+"OWA_ROUTING/routing_normal_froude.inp",seed,0.279,0.281,11.386,9.584
+"OWA_ROUTING/routing_skip_steady.inp",seed,0.25,0.265,1.377,-0.659
+"Viewer-Demo-Results/user1.inp",seed,0.024,0.024,0.093,0.73
+"AD_SSF/Siphon.inp",seed,0.19,0.194,1.252,0.074
+"OpenSWMM_Code_Review_2026/2-conceptual/CON-01-surcharged-storage-volume-pinned/CON-01_slot-tank.inp",seed,0.471,0.471,0.201,-0.021
+"Matt_Anderson_Teams/Storage units vs junctions for surcharged conduits.inp",seed,0.283,0.283,0.046,-0.001
+"Semi_Real_Models/43a_H&H_Elements(1).inp",seed,0.092,0.095,0.004,0.0
+"OWA_ROUTING/routing_surcharge_extran.inp",seed,0.283,0.276,22.799,21.736
+"NCIMM_ROUTING/Session7_Yarra8.inp",seed,0.024,0.023,-2.465,-0.232
+"Training/Exercise1_small_pump_fm_model.inp",seed,0.086,0.087,2.952,0.004
+"NCIMM_Training/Session_4_50_Examples/Session66_InfoSewer_ICM.inp",seed,0.075,0.075,-0.065,-0.132
+"Hydrology/miami_usgs_rdii_runon.inp",seed,0.115,0.123,-0.793,1.09
+"Simon_EPA/Session61_Cycling_pumps.inp",seed,17.599,16.905,-1.573,5.733
+"LEW_CHI_SWMM5.2/Tests_CHI/Example7-Inlets.inp",seed,0.135,0.133,-0.078,-0.017
+"Simon_EPA/Session67_EPANET_SWMM Hazen Williams comparison.inp",seed,0.057,0.057,50.441,41.466
+"NCIMM_ROUTING/FM_OFFSET_ISSUE.inp",seed,0.02,0.016,35.343,8.956
+"Hydraulics/simple_two_pump_model.inp",seed,0.036,0.049,-10.043,26.116
+"Training/Exercise4_usgs_miami.inp",seed,0.004,0.004,-1.141,1.57
+"OWA_ROUTING/routing_inertial_full.inp",seed,0.264,0.268,24.054,23.105
+"OpenSWMM_Code_Review_2026/6-api/API-12-max-route-step-returns-min/API-12_variable-step.inp",seed,0.005,0.005,-0.106,-0.004
+"NCIMM_ROUTING/Existing System 2008.inp",seed,0.011,0.008,-13.688,-15.661
+"NCIMM_Training/Session_4_50_Examples/Session53_looped_example_1.inp",seed,0.083,0.085,0.549,0.191
+"SWMM5_NCIMM/Small_Pump_FM.inp",seed,0.007,0.006,79.845,8.253
+"Semi_Real_Models/43a_H&H_Elements.inp",seed,0.092,0.095,0.004,0.0
+"Hydraulics/5_H&H_Elements.inp",seed,0.006,0.006,-0.052,-0.044
+"OWA_ROUTING/routing_cms_units.inp",seed,0.04,0.041,22.003,22.975
+"SWMM5_NCIMM/EDSYPHON.inp",seed,0.302,0.319,-1.913,0.61

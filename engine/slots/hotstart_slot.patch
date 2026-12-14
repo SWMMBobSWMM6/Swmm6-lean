@@ -1,0 +1,71 @@
+diff --git a/src/engine/core/SWMMEngine.cpp b/src/engine/core/SWMMEngine.cpp
+index b89bcac7..3164d2ec 100644
+--- a/src/engine/core/SWMMEngine.cpp
++++ b/src/engine/core/SWMMEngine.cpp
+@@ -137,6 +137,36 @@ static constexpr int SWMM_ERR_MEMORY = 1;         // public SWMM_ERR_NOMEM
+ static constexpr int SWMM_ERR_FILE_NOT_FOUND = 2; // public SWMM_ERR_INPFILE
+ static constexpr int SWMM_ERR_WRONG_STATE = 6;    // public SWMM_ERR_LIFECYCLE
+ 
++
++namespace {
++// S6-11 fix candidate helpers: the static Sjoberg slot of DynamicWave.cpp (isOpenShape,
++// slotArea), repeated so a hot start can book a surcharged conduit's slot water.
++bool hsSlotOpenShape(openswmm::XsectShape shape) {
++    using S = openswmm::XsectShape;
++    switch (shape) {
++    case S::DUMMY: case S::RECT_OPEN: case S::TRAPEZOIDAL: case S::TRIANGULAR:
++    case S::PARABOLIC: case S::POWER: case S::IRREGULAR: case S::STREET_XSECT:
++        return true;
++    default:
++        return false;
++    }
++}
++double hsSlotArea(double y, double y_full, double w_max) {
++    const int n = 8;
++    const double eta = std::min(y / y_full, 1.78);
++    const double dx = (eta - 1.0) / n;
++    double sum = 0.0;
++    for (int i = 0; i <= n; ++i) {
++        const double f = std::exp(-std::pow(1.0 + i * dx, 2.4));
++        sum += (i == 0 || i == n) ? f : (i % 2 == 1 ? 4.0 * f : 2.0 * f);
++    }
++    double a = y_full * w_max * 0.5423 * sum * dx / 3.0;
++    if (y > 1.78 * y_full)
++        a += (y - 1.78 * y_full) * 0.01 * w_max;
++    return a;
++}
++} // namespace
++
+ namespace openswmm {
+ 
+ static std::string plugin_io_error(const PluginFactory& plugins, const char* fallback) {
+@@ -1911,6 +1941,29 @@ int SWMMEngine::initialize() noexcept {
+                         std::max((cr >= 0) ? CD.barrels[static_cast<std::size_t>(cr)] : 1, 1);
+                     double len = (cr >= 0) ? CD.true_length[static_cast<std::size_t>(cr)] : 0.0;
+                     double vol = xsect::getAofY(xs, y) * len * barrels;
++                    // S6-11 fix candidate: a hot start carries link depth only up to the
++                    // crown, but under SURCHARGE_METHOD SLOT the conduit below surcharged
++                    // nodes also holds slot water, which the run that saved the file had
++                    // booked (dwflow.c: aMid may exceed aFull). Rebuild that volume from the
++                    // restored end-node heads, as the dynamic wave does on its first step,
++                    // so the ledger opens with the water the last run closed with.
++                    if (ctx_.options.routing_model == RoutingModel::DYNWAVE &&
++                        ctx_.options.surcharge_method == 1 && xs.y_full > 0.0 &&
++                        !hsSlotOpenShape(ctx_.links.xsect_shape[uj])) {
++                        const auto un1 = static_cast<std::size_t>(ctx_.links.node1[uj]);
++                        const auto un2 = static_cast<std::size_t>(ctx_.links.node2[uj]);
++                        const double y1 =
++                            std::max(ctx_.nodes.depth[un1] - ctx_.links.offset1[uj], 0.0);
++                        const double y2 =
++                            std::max(ctx_.nodes.depth[un2] - ctx_.links.offset2[uj], 0.0);
++                        const double y_mid = 0.5 * (y1 + y2);
++                        // Only a conduit full at both ends, where the solver's end depths are
++                        // the node heads. At a free end it uses critical or normal depth, which
++                        // a legacy file does not carry, so such a conduit is left as before.
++                        if (y1 > xs.y_full && y2 > xs.y_full)
++                            vol = (xs.a_full + hsSlotArea(y_mid, xs.y_full, xs.w_max)) * len *
++                                  barrels;
++                    }
+                     ctx_.links.volume[uj] = vol;
+                     ctx_.links.old_volume[uj] = vol;
+                 }

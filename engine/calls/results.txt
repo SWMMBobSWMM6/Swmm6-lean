@@ -1,0 +1,16 @@
+== SLOT_SEMI_IMPLICIT_YES_0.9_5
+semiNew: 18909 calls, largest |Lean - engine| = 2.466114 e-15 ft
+aaMix:   10230 calls, largest |Lean - engine| = 2.666667 e-15 ft, calls off by more than 1e-9 ft: 0
+== DYNAMIC_SLOT_SEMI_IMPLICIT_YES_0.9_20
+semiNew: 6081 calls, largest |Lean - engine| = 2.583232 e-15 ft
+aaMix:   1727 calls, largest |Lean - engine| = 0.238148 e-15 ft, calls off by more than 1e-9 ft: 0
+== EXTRAN_SEMI_IMPLICIT_YES_0.9_5_101
+semiNew: 28629 calls, largest |Lean - engine| = 2.676079 e-15 ft
+aaMix:   19796 calls, largest |Lean - engine| = 4.804394 e-15 ft, calls off by more than 1e-9 ft: 0
+== EXTRAN_SEMI_IMPLICIT_YES_1.5_5
+semiNew: 25905 calls, largest |Lean - engine| = 4.374793 e-15 ft
+aaMix:   16845 calls, largest |Lean - engine| = 5.292787 e-15 ft, calls off by more than 1e-9 ft: 0
+
+Branches exercised (counted from the logs):
+  SEMI calls 79,524: phi < 1 (surcharged EXTRAN fade) 41,886; min_surf_area_ floor active 29,307; storage nodes 0
+  AA calls 48,598: strict blends (0 < alpha < 1) 9,915; alpha clamped to 1: 9,331; dr^2 <= 1e-30: 4,641; the rest alpha = 0

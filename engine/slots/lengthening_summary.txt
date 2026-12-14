@@ -1,0 +1,8 @@
+decks with any result: 87
+524_EXTRAN       step->0       n= 38  median |err| 0.627 -> 1.183  mean 6.129 -> 21365.162  over 1%: 18 -> 21  better 6 worse 13 same 19
+524_SLOT         step->0       n= 38  median |err| 0.744 -> 1.052  mean 11.712 -> 1702834.806  over 1%: 15 -> 19  better 7 worse 10 same 21
+6_EXTRAN         step->0       n= 40  median |err| 0.511 -> 1.141  mean 5.822 -> 20125.502  over 1%: 16 -> 21  better 5 worse 14 same 21
+6_SLOT           step->0       n= 39  median |err| 0.567 -> 0.848  mean 6.109 -> 1506303.874  over 1%: 15 -> 19  better 6 worse 11 same 22
+6_DYNAMIC_SLOT   step->0       n= 36  median |err| 0.531 -> 1.058  mean 6.149 -> 267.738  over 1%: 11 -> 18  better 6 worse 9 same 21
+524_EXTRAN       step->volmod  n= 52  median |err| 1.112 -> 0.703  mean 9.170 -> 10.290  over 1%: 29 -> 25  better 9 worse 10 same 33
+524_SLOT         step->volmod  n= 53  median |err| 0.865 -> 0.770  mean 11.144 -> 11.149  over 1%: 25 -> 26  better 13 worse 9 same 31

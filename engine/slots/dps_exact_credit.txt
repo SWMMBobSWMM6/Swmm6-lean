@@ -1,0 +1,36 @@
+S6-15 (Keep going, 2026-12-14): closing the slot's books conduit by conduit.
+Build: dps_exact_credit_diag.patch (credit modes 0-11, DPS_LEDGER, DPS_LEDGER_NODE, DPS_STEPLOG).
+Modes added: 7 = slot booked as L*As apart from end areas capped at af, L*Ts/2 at both ends while yMid > yf;
+8 = mode 7 booking with every end of a crowned conduit given exactly dV/dy_end (L*Ts/2 while yMid > yf,
+plus L*w(y_end)/2 below the crown), input length; 9 = 8 with the lengthened length for the free-surface
+part; 10 = 9 with the 0.96 crown cutoff on end widths; 11 = 10 keeping legacy areas at crowned ends
+while yMid <= yf.
+
+pump_exam, DYNAMIC_SLOT EXPLICIT, per-conduit node credit minus booked volume (ft3), dps_event_split.py
+event                    mode 6 (S6-13)   mode 5 (n/4)    mode 7         mode 8
+mid above, 2 crowned          -0.0           +0.0           -0.0           +0.0   (16.0 million steps)
+end crosses (1->2)         -1432.5        -1631.8          -59.0          -40.0
+mid above, 1 crowned        +323.9         -893.7         -859.7           -9.4
+mid below, 1 crowned        +766.2         +768.2         +727.0           +0.0
+mid crosses                  +71.5           +4.0          +22.0          +38.7
+other                        +16.1          +26.4           +0.4          +16.7
+total                       -254.8        -1726.9         -169.3           +6.0
+report continuity error     0.039%        -4.627%         0.321%         0.436%
+
+Node ledger, pump_exam mode 6 vs mode 5: per-node errors of about +-400 ft3 cancel under mode 6;
+SFT24108000 +447 -> -50, SFT24101400 -48 -> -408, SFT24101500 -393 -> -493.
+
+DYNAMIC_SLOT continuity error (%), EXPLICIT / SEMI_IMPLICIT
+deck                      mode 6            mode 7            mode 8            mode 9
+pump_exam                 0.039/0.085       0.321/0.362       0.436/0.594       0.436/0.594
+Small_Pump_FM             0.943/0.924       0.924/0.811       0.701/0.571       0.701/0.571
+Hazen-Williams           -0.067/-0.071     -0.068/-0.067     -0.062/-0.060     -0.062/-0.060
+outletdividers            0.441/1.735       0.391/1.646       5.644/4.991       1.679/1.407
+Exercise4_usgs_miami     -0.509/1.498      -0.332/1.803       0.619/0.583       0.619/0.583
+Jutras2_v12               1.170/1.171       1.287/1.288       0.028/0.151       0.028/0.151
+extran1_control_rules    -0.844/-1.051      3.638/-0.908    -28.939/-1.134    -28.939/-1.134
+air_release_valve        -0.005/1.086      -0.003/1.006      -0.005/0.194      -0.005/0.194
+mode 10: extran1 -20.862/-1.132, outletdividers 1.698/1.190, pump_exam 0.456/0.651, Jutras2 0.028/0.151
+mode 11: extran1 -20.984/-0.854, outletdividers -4.099/-3.499, pump_exam 2.913/2.949
+extran1_control_rules mode 8 EXPLICIT: inflow 33.470, outflow 42.806, final stored 0.790 (acre-ft) -
+the run makes water; it is unstable, not misbooked.

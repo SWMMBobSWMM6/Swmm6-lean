@@ -1,0 +1,16 @@
+== Small_Pump_FM_EXPLICIT
+EXPLICIT candidate steps 44266: largest |slotNewton - engine| = 8.125464e-15 ft
+== Small_Pump_FM_SEMI_IMPLICIT
+SEMI_IMPLICIT candidate steps 44260: largest |slotNewton - engine| = 8.426525e-15 ft, |semiNew - engine| = 8.426525e-15 ft
+== pump_exam_EXPLICIT
+EXPLICIT candidate steps 135047: largest |slotNewton - engine| = 16.572188e-15 ft
+== pump_exam_SEMI_IMPLICIT
+SEMI_IMPLICIT candidate steps 135111: largest |slotNewton - engine| = 16.861008e-15 ft, |semiNew - engine| = 16.861008e-15 ft
+== test1_EXPLICIT
+EXPLICIT candidate steps 40391: largest |slotNewton - engine| = 0.536538e-15 ft
+== test1_SEMI_IMPLICIT
+SEMI_IMPLICIT candidate steps 40353: largest |slotNewton - engine| = 0.532876e-15 ft, |semiNew - engine| = 0.532876e-15 ft
+== Session67_EPANET_SWMM_Hazen_Williams_comparison_EXPLICIT
+EXPLICIT candidate steps 392554: largest |slotNewton - engine| = 66.321568e-15 ft
+== Session67_EPANET_SWMM_Hazen_Williams_comparison_SEMI_IMPLICIT
+SEMI_IMPLICIT candidate steps 392554: largest |slotNewton - engine| = 66.696558e-15 ft, |semiNew - engine| = 66.696558e-15 ft

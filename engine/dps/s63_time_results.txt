@@ -1,0 +1,6 @@
+end time | method continuity: imbalance m3 (inflow m3)
+00:05:00 EXTR/EXPL     -2 (77) | SLOT/EXPL    -11 (81) | SLOT/SEMI    -24 (82) | DYNA/EXPL    -24 (74) | DYNA/SEMI    -34 (75)
+00:30:00 EXTR/EXPL     -2 (152) | SLOT/EXPL    -10 (156) | SLOT/SEMI    -26 (157) | DYNA/EXPL    -24 (149) | DYNA/SEMI    -34 (150)
+01:00:00 EXTR/EXPL     -1 (1002) | SLOT/EXPL     -2 (1007) | SLOT/SEMI    -31 (1008) | DYNA/EXPL    -14 (1000) | DYNA/SEMI    -39 (1000)
+02:00:00 EXTR/EXPL     -2 (3481) | SLOT/EXPL    -10 (3486) | SLOT/SEMI    -25 (3487) | DYNA/EXPL    -24 (3479) | DYNA/SEMI    -35 (3479)
+04:00:00 EXTR/EXPL     -2 (3841) | SLOT/EXPL    -10 (3846) | SLOT/SEMI    -25 (3847) | DYNA/EXPL    -24 (3839) | DYNA/SEMI    -35 (3839)

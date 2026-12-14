@@ -1,0 +1,16 @@
+diff --git a/src/engine/hydraulics/DynamicWave.cpp b/src/engine/hydraulics/DynamicWave.cpp
+index a5b3e45f..1c92725b 100644
+--- a/src/engine/hydraulics/DynamicWave.cpp
++++ b/src/engine/hydraulics/DynamicWave.cpp
+@@ -357,7 +357,10 @@ void DWSolver::applyDPSGeometry(SimulationContext& ctx) {
+         width_mid_[uj] = Ts;
+ 
+         const double L = cached_length_[uj];
+-        const double slot_surf_per_end = 0.25 * Ts * L; // matches SUBCRITICAL: (w+w)·L/4
++        // S6-12 fix candidate: (w+w)·L/4 is w·L/2. The slot volume grows by Ts·L·dyMid =
++        // Ts·L·(dy1 + dy2)/2, so each end must carry Ts·L/2 for the nodes' depth
++        // updates to account for all of it; 0.25·Ts·L carried half.
++        const double slot_surf_per_end = 0.5 * Ts * tile_links_length_[uci]; // S6-13: booking length
+         if (y1 > yf)
+             surf_area1_[uj] = slot_surf_per_end;
+         if (y2 > yf)

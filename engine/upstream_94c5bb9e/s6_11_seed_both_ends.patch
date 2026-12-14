@@ -1,0 +1,16 @@
+diff --git a/src/engine/hydraulics/DynamicWave.cpp b/src/engine/hydraulics/DynamicWave.cpp
+index 4d17bc2d..295291d9 100644
+--- a/src/engine/hydraulics/DynamicWave.cpp
++++ b/src/engine/hydraulics/DynamicWave.cpp
+@@ -1039,7 +1039,10 @@ void DWSolver::seedSurchargedStart(SimulationContext& ctx) {
+         const double y2 =
+             std::max(nodes.depth[static_cast<std::size_t>(n2)] - links.offset2[uj], 0.0);
+         const double y = 0.5 * (y1 + y2);
+-        if (y <= yf)
++        // S6-11: seed only where both ends are above the crown; with one end
++        // below it the mean of the end depths overstates the slot water the
++        // saving run held (hot start) or the first step books.
++        if (y1 <= yf || y2 <= yf)
+             continue;
+         double area = af;
+         if (surcharge_method == SurchargeMethod::SLOT) {

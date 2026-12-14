@@ -1,0 +1,34 @@
+--- epa524/src/solver/dwflow.c	2026-12-09 19:56:40.282922853 +0500
++++ epa524vol/src/solver/dwflow.c	2026-12-13 22:28:29.722698089 +0500
+@@ -32,6 +32,7 @@
+ #define _CRT_SECURE_NO_DEPRECATE
+ 
+ #include <math.h>
++#include <stdlib.h>
+ #include "headers.h"
+ 
+ static const  double MAXVELOCITY =  50.;     // max. allowable velocity (ft/sec)
+@@ -174,7 +175,7 @@
+         Link[j].dqdh  = GRAVITY * dt * aMid / length * barrels;
+         Link[j].froude = 0.0;
+         Link[j].newDepth = MIN(yMid, Link[j].xsect.yFull);
+-        Link[j].newVolume = Conduit[k].a1 * link_getLength(j) * barrels;
++        Link[j].newVolume = Conduit[k].a1 * (getenv("VOL_MOD_LENGTH") ? Conduit[k].modLength : link_getLength(j)) * barrels;
+         Link[j].newFlow = 0.0;
+         return;
+     }
+@@ -288,7 +289,13 @@
+     aMid = (a1 + a2) / 2.0;
+ //  aMid = MIN(aMid, xsect->aFull);  //Slot can have aMid > aFull 
+     Conduit[k].fullState = link_getFullState(a1, a2, xsect->aFull);
+-    Link[j].newVolume = aMid * link_getLength(j) * barrels;
++    // Diagnostic (VOL_MOD_LENGTH): book the volume over the length the surface
++    // areas and momentum use (modLength), not the input length.
++    {
++        static int volMod = -1;
++        if (volMod < 0) volMod = getenv("VOL_MOD_LENGTH") != NULL;
++        Link[j].newVolume = aMid * (volMod ? Conduit[k].modLength : link_getLength(j)) * barrels;
++    }
+     Link[j].newFlow = q * barrels;
+ }
+ 

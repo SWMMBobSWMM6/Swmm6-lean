@@ -1,0 +1,69 @@
+== 22: continuity imbalance under 1 ft3 reported as 0.000% (lab flume)
+  lab flume                                                  5.2.4: reported 0.0% (inflow row 0.0 10^6 L) SWMM6: reported 0.0% (inflow row 0.0 10^6 L)
+== 20, 21: negative evaporation adjustment; Hargreaves at high latitude
+  adj0                                                       5.2.4: evap 0.022 ha-m, cont -0.144% SWMM6: evap 0.022 ha-m, cont -0.144%
+  adjneg                                                     5.2.4: evap -0.108 ha-m, cont -0.128% SWMM6: evap -0.108 ha-m, cont -0.128%
+  harg60                                                     5.2.4: evap 0.058 ha-m, cont -0.148% SWMM6: evap 0.055 ha-m, cont -0.147%
+  harg70                                                     5.2.4: evap nan ha-m, cont None% NaN in report SWMM6: evap 0.058 ha-m, cont -0.149%
+== 28: kinematic wave conduit above full flow (CUTOFF divider deck, 30 s)
+  peak 0.5                                                   5.2.4: routing 0.226%               SWMM6: routing 0.295%
+  peak 0.8                                                   5.2.4: routing -2.033%              SWMM6: routing -2.024%
+  peak 1.8                                                   5.2.4: routing -2.0%                SWMM6: routing -2.002%
+== 31: on-sag street inlet under dynamic wave
+  GRATE ON_SAG two-sided street                              5.2.4: routing -37.185%             SWMM6: routing -37.183%
+  CURB ON_SAG two-sided street                               5.2.4: routing -2.38%               SWMM6: routing -2.394%
+  COMBO ON_SAG two-sided street                              5.2.4: routing -40.91%              SWMM6: routing -40.912%
+  GRATE ON_GRADE two-sided street                            5.2.4: routing -0.163%              SWMM6: routing -0.163%
+== 29: snow plowed to a subcatchment of a different size
+  plow to S3 at 20 ha                                        5.2.4: runoff -1.331%               SWMM6: runoff -1.331%
+  equal areas (control)                                      5.2.4: runoff -0.005%               SWMM6: runoff -0.005%
+== 14: mitered culvert slope term (code 5, slope 2%); code 1 control. Peak headwater, m
+  code 5                                                     5.2.4: peak depth 3.03 m            SWMM6: peak depth 3.03 m
+  code 1                                                     5.2.4: peak depth 2.52 m            SWMM6: peak depth 2.52 m
+== 12: rooftop disconnection with surface roughness 0 (LID deck, RD only)
+  roughness 0.1 (control): LID row mm                        5.2.4: 1648.77 38.32 0.00 1553.84 16.39 SWMM6: 1648.75 38.32 0.00 1553.81 16.40
+  roughness 0.1 (control): runoff continuity                 5.2.4: -0.285%                      SWMM6: -0.284%
+  roughness 0: LID row mm                                    5.2.4: 1648.77 38.32 0.00 0.00 0.00 SWMM6: 1648.75 38.32 0.00 0.00 0.00
+  roughness 0: runoff continuity                             5.2.4: -0.285%                      SWMM6: -0.284%
+== 9: Green-Ampt seepage from a storage pond at a 10 s routing step
+  pond exfiltration (10^6 L) and routing continuity          5.2.4: 1.237, 0.002%                SWMM6: 1.237, 0.002%
+== 2: rect-triangular with a triangle taller than the section (accepted? full area)
+  RECT_TRIANGULAR 1.0 x 2.0, triangle 1.5                    5.2.4: full area 0.50 m2            SWMM6: full area 0.50 m2
+== 11: groundwater books end-of-step fluxes (continuity error by DRY_STEP)
+  DRY_STEP 01:00:00                                          5.2.4: groundwater 6.463%           SWMM6: groundwater 6.463%
+  DRY_STEP 00:01:00                                          5.2.4: groundwater 0.218%           SWMM6: groundwater 0.218%
+== 15: IF SIMULATION TIME = T between rule evaluations (control actions taken)
+  RULE_STEP 0, TIME = 0.1 h                                  5.2.4: actions 1, R1 summary max flow 0.344 SWMM6: actions 1, R1 summary max flow 0.344
+  RULE_STEP 00:05:00, TIME = 0.1 h                           5.2.4: actions 0, R1 summary max flow 0.344 SWMM6: actions 0, R1 summary max flow 0.344
+  RULE_STEP 00:05:00, TIME = 0.25 h                          5.2.4: actions 1, R1 summary max flow 0.344 SWMM6: actions 1, R1 summary max flow 0.344
+== 17: PID holding a pond at 2 m, by RULE_STEP (pond depth at 3 h and at 12 h, m)
+  RULE_STEP 0                                                5.2.4: 2.102 / 2.021                SWMM6: 2.102 / 2.021
+  RULE_STEP 00:05:00                                         5.2.4: 0.842 / 1.534                SWMM6: 0.842 / 1.534
+  RULE_STEP 00:15:00                                         5.2.4: 0.579 / 1.131                SWMM6: 0.579 / 1.131
+== 10, 23: RDII volumes (report RDII inflow, m3, against the RTK triangles integrated by hand)
+  control                                                    5.2.4: 500.0 (hand 500.0)           SWMM6: 500.0 (hand 500.0)
+  hourly_1h                                                  5.2.4: 250.0 (hand 500.0)           SWMM6: 250.0 (hand 500.0)
+  three_tri                                                  5.2.4: 513.0 (hand 427.5)           SWMM6: 513.0 (hand 427.5)
+  three_tri_5m                                               5.2.4: 428.0 (hand 427.5)           SWMM6: 428.0 (hand 427.5)
+  month_edge                                                 5.2.4: 550.0 (hand 600.0)           SWMM6: 550.0 (hand 600.0)
+== 30: treatment at a storage unit, 100 mg/L in (outfall TSS at the end, mg/L; hand: REMOVAL 40, CONCEN 25)
+  REMOVAL, routing step 5 s                                  5.2.4: 40.000                       SWMM6: 40.000
+  REMOVAL, routing step 30 s                                 5.2.4: 40.000                       SWMM6: 40.000
+  CONCEN, routing step 5 s                                   5.2.4: 0.073                        SWMM6: 0.073
+  CONCEN, routing step 30 s                                  5.2.4: 0.431                        SWMM6: 0.431
+== 19, 13: submerged bottom orifice chatter. reversals of the orifice flow larger than 1 L/s, 1 s report steps over 6 h
+  tailwater 0.2 m above crest, EXPLICIT                      5.2.4: 470 reversals, peak 0.2795 m3/s, routing 0.0% SWMM6: 470 reversals, peak 0.2795 m3/s, routing 0.0%
+  tailwater 0.2 m above crest, SEMI_IMPLICIT                 5.2.4: (option not in 5.2.4)        SWMM6: 0 reversals, peak 0.2795 m3/s, routing 0.001%
+== 8: evaporation and infiltration both charged for the last ponded water (runoff continuity)
+  runoff_horton                                              5.2.4: runoff -0.153%               SWMM6: runoff -0.152%
+  runoff_ga                                                  5.2.4: runoff -0.15%                SWMM6: runoff -0.15%
+  runoff_cn                                                  5.2.4: runoff -0.125%               SWMM6: runoff -0.125%
+== 13: side orifice and surcharging weir as the upstream level rises through the crown (flow reversals > 1 L/s, 1 s report, 12 h)
+  ORIFICE, tailwater 0.15 m, EXPLICIT                        5.2.4: 765 reversals                SWMM6: 765 reversals
+  ORIFICE, tailwater 0.15 m, SEMI_IMPLICIT                   5.2.4: (option not in 5.2.4)        SWMM6: 747 reversals
+  ORIFICE, tailwater -0.3 m, EXPLICIT                        5.2.4: 0 reversals                  SWMM6: 0 reversals
+  ORIFICE, tailwater -0.3 m, SEMI_IMPLICIT                   5.2.4: (option not in 5.2.4)        SWMM6: 0 reversals
+  WEIR, tailwater 0.15 m, EXPLICIT                           5.2.4: 642 reversals                SWMM6: 642 reversals
+  WEIR, tailwater 0.15 m, SEMI_IMPLICIT                      5.2.4: (option not in 5.2.4)        SWMM6: 628 reversals
+  WEIR, tailwater -0.3 m, EXPLICIT                           5.2.4: 0 reversals                  SWMM6: 0 reversals
+  WEIR, tailwater -0.3 m, SEMI_IMPLICIT                      5.2.4: (option not in 5.2.4)        SWMM6: 0 reversals

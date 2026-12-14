@@ -1,0 +1,51 @@
+S6-12/S6-13 trace on NCIMM_ROUTING/outletdividers.inp (OpenSWMM 6.0.0-alpha.4, ec9f139f)
+DYNAMIC_SLOT routing continuity error (%), EXPLICIT / SEMI_IMPLICIT. EXTRAN (stock): 0.053.
+
+Which piece moves the deck (each build alone, DYNAMIC_SLOT):
+  stock            0.967 / 0.451
+  half width only  1.340 / 1.817
+  S6-10 only       0.967 / 0.458
+  half + S6-10     1.340 / 1.825
+  s6_all_with_dps  1.340 / 1.825
+
+Credit rules, all on top of s6_all_with_dps (dps_credit_modes.patch, DPS_CREDIT_MODE):
+mode                              Small_Pump_FM     pump_exam       Hazen-Williams    outletdividers    usgs_miami
+0 half, lengthened L (S6-12)      0.943/0.924       0.039/0.085     -0.067/-0.071     1.340/1.825       -0.509/1.498
+1 n_above/4 both ends (dV/dy)    -0.191/-0.459     -4.627/-4.610    -0.184/-0.214     0.614/1.253       -0.119/2.336
+2 half, none while yMid<=yf       0.698/0.944       0.043/0.083     -0.068/-0.072     2.596/2.689       -0.538/1.229
+3 n_above/4 crowned ends         -0.357/-0.194     -4.790/-4.750    -0.182/-0.214     0.631/1.166       -0.288/1.654
+4 mode 3, none while yMid<=yf     0.683/3.814      -4.785/-4.740    -0.182/-0.214     0.753/1.221       -0.212/1.856
+5 mode 1 at input length         -0.191/-0.459     -4.627/-4.610    -0.184/-0.214     0.485/1.746
+6 half, input length (S6-13)      0.943/0.924       0.039/0.085     -0.067/-0.071     0.441/1.735
+6 + DPS_DIV=1                                                                         -1.019/-0.152
+
+Lengthening on outletdividers (LENGTHENING_STEP 7): credited length / input length
+  SML2195W0C 79.185 / 22.569 ft (3.51x), SML2195W0D 143.180 / 38.952 ft (3.68x),
+  SML2195W11 226.052 / 58.000 ft (3.90x). The only surcharged node, DIV-10, is a DIVIDER,
+  which S6-10's candidate skips (JUNCTION only).
+
+Lengthened decks in the 258-deck DPS sample: 44 (dps_length_results.csv). Mode 6 against
+mode 0 moves two: outletdividers (EXPLICIT 1.340 -> 0.441, SEMI 1.825 -> 1.735) and
+simple_two_pump_model (EXPLICIT -12.205 -> -12.438, SEMI -10.688 -> -10.918; stock -10.557 / -12.074).
+
+Follow-up (Keep going, 2026-12-13): on top of s6_all_with_dps_v2 (dps_book_ledger_diag.patch)
+DYNAMIC_SLOT, EXPLICIT / SEMI_IMPLICIT        v2              DPS_BOOK (slot as L*As)   DPS_KEEP_AS        both
+  outletdividers                              0.441/1.735     0.391/1.646               -3.548/-1.983      -5.263/-3.659
+  pump_exam                                   0.039/0.085     0.321/0.362               0.024/0.054        0.317/0.330
+  Small_Pump_FM                               0.943/0.924     0.924/0.811               -0.717/-0.627      -0.938/-0.832
+  Hazen-Williams                             -0.067/-0.071   -0.068/-0.067             -0.068/-0.072      -0.071/-0.067
+  Exercise4_usgs_miami                       -0.509/1.498    -0.332/1.803              -0.768/4.637       -0.877/3.753
+  Jutras2_v12                                 1.170/1.171     1.287/1.288               1.170/1.171        1.287/1.288
+
+outletdividers with LENGTHENING_STEP 0 (stock / s6_all_with_dps / v2):
+  EXTRAN       -0.000 / -0.000 / -0.000      0.000 / 0.000 / 0.000
+  SLOT         -1.086 / -1.086 / -1.086     -0.498 / -0.496 / -0.496
+  DYNAMIC_SLOT -0.625 / -0.625 / -0.625     -0.728 / -0.715 / -0.715
+outletdividers, v2 with node surface areas over the input length (SURF_TRUE_LENGTH=1):
+  EXTRAN 1.249 / -29.630   SLOT 0.845 / 1.461   DYNAMIC_SLOT -1.800 / -0.319
+
+Node ledger (DPS_LEDGER, v2, SEMI_IMPLICIT): total received-minus-booked 55,414 ft3 at t = 80,135 s
+(the report's 1.735%). SPMH_2195W11 +57,452, SMH2195W12 -29,840, DIV-10 +27,270 ft3.
+SPMH_2195W11 (DPS_LEDGER_NODE): mean node surface area 808-848 ft2 while DIV-10 is below its
+crown, 425-471 ft2 while it is crowned, at mean depths 3.2-3.75 ft; sum A*dy rising +476,723 /
+falling -191,070 (DIV below), +288,418 / -497,272 (DIV crowned).

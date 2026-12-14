@@ -1,0 +1,11 @@
+EPA 5.2.4  MIN_SURFAREA 12.557 step deck cont   44.091%  unbooked 1263 ft3
+EPA 5.2.4  MIN_SURFAREA 1.0    step 0.25 cont    0.631%  unbooked    0 ft3
+EPA 5.2.4  MIN_SURFAREA 0.5    step 0.1  cont    0.688%  unbooked    0 ft3
+OpenSWMM 6 MIN_SURFAREA 12.557 step deck cont   45.854%  unbooked 1350 ft3  Lean prediction    1329 ft3
+OpenSWMM 6 MIN_SURFAREA 1.0    step 0.25 cont    0.513%  unbooked    0 ft3  Lean prediction       0 ft3
+OpenSWMM 6 MIN_SURFAREA 0.5    step 0.1  cont    0.411%  unbooked    0 ft3  Lean prediction       0 ft3
+# volumes from the .rpt ledger, printed to 0.001 acre-ft (44 ft3); unbooked = inflow + initial - outflow - final
+# junction depth (ft) at 25/50/75/100% of the run, OpenSWMM 6, deck MIN_SURFAREA:
+#   EXTRAN Junction1 55.94 102.13 53.12 54.17   SLOT Junction1 26.83 53.41 60.83 61.56
+#   EXTRAN Junction2 55.94  81.50 53.12 54.17   SLOT Junction2 23.76 52.83 60.56 60.79
+# under SLOT the junctions fill like 12.557 ft2 standpipes and stay full; under EXTRAN they jump at once

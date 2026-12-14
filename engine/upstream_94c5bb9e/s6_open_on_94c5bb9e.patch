@@ -1,0 +1,90 @@
+diff --git a/src/engine/hydraulics/DynamicWave.cpp b/src/engine/hydraulics/DynamicWave.cpp
+index 4d17bc2d..bda2cb58 100644
+--- a/src/engine/hydraulics/DynamicWave.cpp
++++ b/src/engine/hydraulics/DynamicWave.cpp
+@@ -358,7 +358,12 @@ void DWSolver::applyDPSGeometry(SimulationContext& ctx) {
+         width_mid_[uj] = Ts;
+ 
+         const double L = cached_length_[uj];
+-        const double slot_surf_per_end = 0.25 * Ts * L; // matches SUBCRITICAL: (w+w)·L/4
++        // S6-12 fix candidate: (w+w)·L/4 is w·L/2. The slot volume grows by Ts·L·dyMid =
++        // Ts·L·(dy1 + dy2)/2, so each end must carry Ts·L/2 for the nodes' depth
++        // updates to account for all of it; 0.25·Ts·L carried half.
++        // S6-13: the conduit books its volume over the input length (tile_links_length_,
++        // legacy dwflow.c:288), not the lengthened one, so the credit must use it too.
++        const double slot_surf_per_end = 0.5 * Ts * tile_links_length_[uci];
+         if (y1 > yf)
+             surf_area1_[uj] = slot_surf_per_end;
+         if (y2 > yf)
+@@ -4918,10 +4923,25 @@ void DWSolver::setNodeDepth(SimulationContext& ctx, int node_idx, double dt, int
+             phi = std::exp(-15.0 * (y_last - yCrown) / yCrown);
+             a_node = surf_area * phi;
+         }
+-        const double dv_eff = phi * dV + (1.0 - phi) * dQ * dt;
++        double dv_eff = phi * dV + (1.0 - phi) * dQ * dt;
+         double denom = a_node + (0.5 * phi + (1.0 - phi)) * dt * xnode_.sumdqdh[ui];
+         if (nodes.storage_area[ui] == 0.0)
+             denom = std::max(denom, min_surf_area_);
++        // S6-10 fix candidate (SEMI_IMPLICIT): under a slot a junction sealed above its crown
++        // for the whole step stores only the slot (As, booked in the conduits' volumes), so
++        // its capacitance is As, not the MIN_SURFAREA floor. The update is then the same
++        // Newton step the EXPLICIT candidate takes.
++        if ((surcharge_method == SurchargeMethod::SLOT || surcharge_method == SurchargeMethod::DYNAMIC_SLOT) && !is_storage && t.is_virtual == 0 && nodes.storage_area[ui] == 0.0 &&
++            nodes.type[ui] == NodeType::JUNCTION && !(ui < ctx.inlet_capture_node.size() && ctx.inlet_capture_node[ui] != 0) &&
++            !(ui < ctx.nodes.is_inlet.size() && ctx.nodes.is_inlet[ui] != 0) && !is_ponded && yCrown > 0.0 &&
++            y_old > yCrown && y_last > yCrown) {
++            const double as = std::max(xnode_.new_surf_area[ui], 0.0);
++            if (as > 0.0 && as + 0.5 * dt * xnode_.sumdqdh[ui] > 0.0) {
++                a_node = as;
++                dv_eff = dV;
++                denom = as + 0.5 * dt * xnode_.sumdqdh[ui];
++            }
++        }
+ 
+         y_new = y_last + (a_node * (y_old - y_last) + dv_eff) / denom;
+ 
+@@ -4967,6 +4987,31 @@ void DWSolver::setNodeDepth(SimulationContext& ctx, int node_idx, double dt, int
+             double dy = dV / surf_area;
+             y_new = y_old + dy;
+ 
++            // S6-10 fix candidate: a plain junction sealed above its crown for the whole step
++            // under SLOT books only the slot's storage (As, no MIN_SURFAREA floor). Take a
++            // Newton step on R(y) = As*(y - y_old) - dV(y), dR/dy = As + 0.5*dt*sumdqdh: its
++            // fixed point books exactly the water that moved the node, and the dq/dh term keeps
++            // it bounded as As vanishes (the job the floor did).
++            if ((surcharge_method == SurchargeMethod::SLOT || surcharge_method == SurchargeMethod::DYNAMIC_SLOT) && !is_storage && t.is_virtual == 0 &&
++                nodes.storage_area[ui] == 0.0 && nodes.type[ui] == NodeType::JUNCTION &&
++                !(ui < ctx.inlet_capture_node.size() && ctx.inlet_capture_node[ui] != 0) &&
++                !(ui < ctx.nodes.is_inlet.size() && ctx.nodes.is_inlet[ui] != 0) &&
++                !is_ponded && yCrown > 0.0 && y_old > yCrown && y_last > yCrown) {
++                const double as = std::max(xnode_.new_surf_area[ui], 0.0);
++                const double jac = as + 0.5 * dt * xnode_.sumdqdh[ui];
++                // A junction with no slot at all (only orifices, weirs, pumps or open
++                // channels) stores nothing above the crown, and taking its head to
++                // equilibrium lets it hand back water it never held: keep the stock rule.
++                if (as > 0.0 && jac > 0.0) {
++                    y_new = y_last + (dV - as * (y_last - y_old)) / jac;
++                    // Below the crown the junction is no longer sealed: stop there, as
++                    // EXTRAN's surcharge branch does, and let the next iteration's
++                    // free-surface update take the node down.
++                    if (y_new < yCrown)
++                        y_new = yCrown - FUDGE;
++                }
++            }
++
+             // Save non-ponded surface area for use in surcharge algorithm
+             if (!is_ponded) {
+                 xnode_.old_surf_area[ui] = surf_area;
+@@ -5226,7 +5271,12 @@ void DWSolver::commitNodeDepthState(SimulationContext& ctx, int node_idx, double
+     // surcharged below the rim, the step's storage the legacy volume does not take; at the rim,
+     // what it held. Plain junctions only (no storage, chamber, wet well, LID or inlet node). The
+     // explicit surcharge branch drives the net flow to zero instead.
++    // S6-10 fix candidate: under a slot the conduits' volumes already book the slot water a
++    // surcharged junction's net inflow fills; holding it at the node as well counted it twice.
+     const bool holds_surcharge = node_continuity == NodeContinuity::SEMI_IMPLICIT &&
++                                 ((surcharge_method != SurchargeMethod::SLOT &&
++                                   surcharge_method != SurchargeMethod::DYNAMIC_SLOT) ||
++                                  !(xnode_.new_surf_area[ui] > 0.0)) &&
+                                  !t.is_storage && t.rpt_full_volume == 0.0 && t.y_crown > 0.0 &&
+                                  nodes.storage_area[ui] == 0.0 && !is_inlet_node &&
+                                  !lidnode::active(ctx, node_idx);

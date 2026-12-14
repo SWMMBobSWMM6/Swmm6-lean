@@ -1,0 +1,60 @@
+# slot_newton.patch (SWMM6) and slot_newton_524.patch (EPA 5.2.4): corpus sample, EXPLICIT, deck step, 20 s limit
+## SWMM6 (newton_patch_results.txt; unclamped first version in newton_noclamp_results.txt)
+within 0.05 points 399, moved 112
+  no result: Hydraulics/10000FootSurchargeDepth.inp SLOT 88.387 timeout
+  no result: Hydraulics/pump_exam.inp DYNAMIC_SLOT 62.951 timeout
+  no result: Training/Exercise8_Interceptor.inp SLOT 0.622 timeout
+  no result: Training/Exercise8_Interceptor.inp DYNAMIC_SLOT 0.36 timeout
+better 72, worse 36, no result 4
+within 1% before, 1% or more after: 13
+   ('EPA/High_Low_Flow.inp', 'SLOT', -0.783, -1.525)
+   ('EPA/High_Low_Flow.inp', 'DYNAMIC_SLOT', -0.764, -1.512)
+   ('EPA/master_extran_with_storage.inp', 'SLOT', -0.762, -1.252)
+   ('EPA/master_extran_with_storage.inp', 'DYNAMIC_SLOT', -0.761, -1.107)
+   ('Training/Exercise1_InflowOrificeRule.inp', 'DYNAMIC_SLOT', -0.726, -1.111)
+   ('Simon_EPA/Session61_Cycling_pumps.inp', 'SLOT', -0.726, -1.098)
+   ('Simon_EPA/Session61_Cycling_pumps.inp', 'DYNAMIC_SLOT', -0.723, -1.089)
+   ('EPA/air_release_valve.inp', 'SLOT', -0.478, -5.244)
+   ('EPA/Sewer Model.inp', 'DYNAMIC_SLOT', 0.439, 1.017)
+   ('NCIMM_Training/Session_4_50_Examples/Session28_One_Sub_Pump_Model.inp', 'DYNAMIC_SLOT', -0.23, -8.875)
+   ('Hydraulics/One_Sub_Pump_Model.inp', 'DYNAMIC_SLOT', -0.23, -8.875)
+   ('EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/revisions/CoS-Reduced-Inlets.inp', 'DYNAMIC_SLOT', 0.202, -195.217)
+   ('LEW_CHI_SWMM5.2/Tests_CHI/Example7-Inlets.inp', 'DYNAMIC_SLOT', 0.004, -4.134)
+10% or more before, under 1% after: 17
+   ('OpenSWMM_Code_Review_2026/6-api/API-12-max-route-step-returns-min/API-12_variable-step.inp', 'SLOT', -605.082, -0.048)
+   ('OWA_ROUTING/routing_allow_ponding.inp', 'SLOT', -465.57, -0.008)
+   ('OWA_EXTRAN/extran1_control_rules.inp', 'SLOT', -67.389, -0.706)
+   ('EPA/Small_Pump_FM.inp', 'DYNAMIC_SLOT', 49.742, -0.696)
+   ('SWMM5_NCIMM/Small_Pump_FM.inp', 'DYNAMIC_SLOT', 49.742, -0.696)
+   ('EPA/Small_Pump_FM.inp', 'SLOT', 45.854, 0.305)
+   ('SWMM5_NCIMM/Small_Pump_FM.inp', 'SLOT', 45.854, 0.305)
+   ('OWA_ROUTING/routing_inertial_full.inp', 'SLOT', 23.853, -0.003)
+   ('OWA_ROUTING/routing_outfall_gated.inp', 'SLOT', 22.391, -0.008)
+   ('OWA_ROUTING/test1.inp', 'SLOT', 22.391, -0.008)
+   ('OWA_ROUTING/routing_surcharge_extran.inp', 'SLOT', 22.391, -0.008)
+   ('OWA_ROUTING/routing_cms_units.inp', 'SLOT', 22.255, -0.014)
+   ('OWA_ROUTING/routing_inertial_partial.inp', 'SLOT', 21.989, -0.005)
+   ('OWA_ROUTING/routing_init_flow.inp', 'SLOT', 21.43, 0.005)
+   ('OWA_ROUTING/routing_init_flow.inp', 'DYNAMIC_SLOT', 19.293, -0.161)
+   ('OWA_ROUTING/routing_culvert_codes.inp', 'SLOT', 17.027, -0.012)
+   ('OWA_ROUTING/routing_normal_froude.inp', 'SLOT', 11.208, -0.008)
+## EPA 5.2.4 (newton_524_results.txt; SLOT only, 5.2.4 has no DYNAMIC_SLOT)
+within 0.05 points 198, moved 58
+better 39, worse 19, no result 0
+within 1% before, 1% or more after: 7
+   ('EPA/master_extran_with_storage.inp', 'SLOT', -0.796, -1.152)
+   ('EPA/High_Low_Flow.inp', 'SLOT', -0.788, -1.519)
+   ('Training/Exercise1_InflowOrificeRule.inp', 'SLOT', -0.779, -1.047)
+   ('Simon_EPA/Session61_Cycling_pumps.inp', 'SLOT', -0.758, -1.121)
+   ('EPA/5_H&H_Elements(1).inp', 'SLOT', -0.665, -1.113)
+   ('Hydraulics/5_H&H_Elements.inp', 'SLOT', -0.665, -1.113)
+   ('OWA_ROUTING/routing_skip_steady.inp', 'SLOT', 0.113, 3.62)
+10% or more before, under 1% after: 6
+   ('OWA_ROUTING/routing_allow_ponding.inp', 'SLOT', -814.346, -0.008)
+   ('OpenSWMM_Code_Review_2026/6-api/API-12-max-route-step-returns-min/API-12_variable-step.inp', 'SLOT', -695.791, -0.054)
+   ('Hydraulics/pump_exam.inp', 'SLOT', 55.621, 0.889)
+   ('EPA/Small_Pump_FM.inp', 'SLOT', 44.091, -0.595)
+   ('SWMM5_NCIMM/Small_Pump_FM.inp', 'SLOT', 44.091, -0.595)
+   ('Hydrology/miami_usgs_rdii_runon.inp', 'SLOT', -28.623, 0.194)
+# time-limit cases: Exercise8_Interceptor SLOT finishes at 0.613% (clean 0.622%) in 20 s
+# air_release_valve fails under EXTRAN as written (-84.2% in both engines); 5.2.4 patched SLOT -98.999%

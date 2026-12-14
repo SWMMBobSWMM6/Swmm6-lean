@@ -1,0 +1,105 @@
+---
+name: SWMM6 Slot Findings
+file: swmm6-slot-findings.html
+version: 1.1.0
+date: 2026-12-14
+author: Robert Dickinson
+links: {netlify: none yet, artifact: see the About tab, repo: none (the work is in swmm6-lean.zip)}
+engines:
+  - {name: OpenSWMM, version: 6.0.0-alpha.4, branch: swmm6_rel, commit: ec9f139f, license: Apache-2.0}
+  - {name: OpenSWMM recheck, version: 6.0.0-alpha.4, branch: swmm6_rel, commit: 94c5bb9e, date: 2026-12-14, license: Apache-2.0}
+  - {name: EPA SWMM, version: 5.2.4, source: tag v5.2.4, license: public domain}
+proofs: {tool: Lean 4.24.0, library: core only, theorems: 172, sorry: 0, native_decide: 0}
+units: SI, with US customary in brackets; the Lab switches both ways
+ai_use: built with Claude (Anthropic); see AI use
+---
+
+# SWMM6 Slot Findings: sixteen findings on how OpenSWMM 6 surcharges pipes
+
+In one sentence: Sixteen findings on OpenSWMM 6's surcharge methods, traced to source lines, proved in Lean and run on both engines; the largest, a surface-area floor, leaves 45.854% of a force main's inflow unaccounted, and a one-step fix cuts it to 0.305%.
+
+In one paragraph: OpenSWMM 6 adds new ways to handle pipes that run full: a static slot, a dynamic slot, semi-implicit node updates and Anderson acceleration. Each piece of that code was copied into Lean, a proof checker, and proved to do what it does, then the compiled engine was run beside EPA SWMM 5.2.4 on 43 to 259 models from Bob's corpus. Most SWMM5 behavior carries over unchanged. The new findings cluster on the slots: junctions above their crown rising on a minimum surface area nobody books, a dynamic slot that credits its nodes with half its growth, and hot starts that restore the wrong slot water. Fixes were tested for three of them. At Caleb's 14 December head the floor and half credit remain; the start-up seed is fixed.
+
+## What it does
+
+A single-page reader for the SWMM6 half of Bob's Lean findings. It runs no hydraulic engine. Tabs: Overview (finding cards by status), Findings (claim, source lines, Lean theorems, runs, patch), Charts (seven charts of measured runs, each with CSV), Lab (four calculators of the proved formulas, SI or US), SWMM5 in SWMM6 (the 31 SWMM5 findings rechecked), Evidence, About, Doc (essay, also as .docx).
+
+## How it computes
+
+The Lab evaluates the proved formulas directly (labmath.js, embedded):
+
+- Floor: `dy = dV / max(A_s, A_min)`; unbooked `= (max(A_s, A_min) - A_s) * dy`. Lean: slot_floor_unbooked, slot_no_floor_all_booked.
+- Newton candidate: `y_new = y_last + (dV - A_s*(y_last - y_old)) / (A_s + J)`; for outflow `C*y`, the settled depth is `(A*y_old + dt*Q_in) / (A + dt*C)`. Lean: slotNewton_fixed_iff, slotNewton_one_step.
+- Dynamic slot credit: booked `= L*Ts*(dy1 + dy2)/2` (both ends crowned) or `/4` (one end); credit by rule: stock `0.25*Ts*L_mod` at crowned ends, `0.5*Ts*L_mod`, `0.5*Ts*L`, or `L*Ts*n/4` at both ends. Lean: dps_half_exact, dps_quarter_half, dps_length_gap, dps_one_end_consistent.
+- Crown crossing jump `= L*As/2` (crossing_jump_stock); lengthening gap `= (r - 1)*(V_end - V_start)` (lengthened_gap_telescopes).
+
+Default MIN_SURFAREA 1.167 m2 (12.566 ft2). The page's formulas were checked in Node against the theorem statements (tools/labmath.js test, 12 of 12).
+
+## Inputs and outputs
+
+Reads nothing. Writes CSV: findings, the SWMM5 table, each chart's data, the Lab results. Makes a GIF (or WebM) walkthrough.
+
+## Checked again at 94c5bb9e (14 December 2026)
+
+Caleb Buahin's 175 commits after ec9f139f, built the same way (Release; 2D, GPU, HDF5, GeoPackage off) and run on the same decks. "Patch" is s6_open_on_94c5bb9e.patch (S6-10 under SLOT and DYNAMIC_SLOT, S6-12/13), which applies cleanly.
+
+| Finding | At 94c5bb9e | Measured |
+|---|---|---|
+| S6-3 | Fixed (e686a129, seedSurchargedStart) | chain started full: DYNAMIC_SLOT -0.608% to -0.013%; SLOT -0.195% to 0.001% |
+| S6-1 | Fixed for variable step only (PR #245 limiter) | SLOT EXPLICIT 20 s, VARIABLE_STEP 0.75: 4.628% to -0.077%; fixed 20 s unchanged at 9.099% |
+| S6-10 | Open; DynamicWave.cpp 4576-4578, 4967-4968 | SLOT EXPLICIT Small_Pump_FM / pump_exam / Hazen-Williams 45.854 / 59.292 / 49.135%; patch 0.305 / 0.518 / 0.000% |
+| S6-10 | Open, DYNAMIC_SLOT | 49.742 / 63.127 / 51.408%; patch 0.943 / 0.163 / 0.566% |
+| S6-12/13 | Open; DynamicWave.cpp 361 | outletdividers DYNAMIC_SLOT EXPLICIT 0.967 to 0.441%; SEMI_IMPLICIT 0.451 to 1.735% |
+| S6-11 | Changed, open; seed from the mean of end-node depths (DynamicWave.cpp 1041) runs after a hot start | 49 decks restart below / above / equal to saved: ec9f139f 31 / 6 / 12, 94c5bb9e 6 / 27 / 16; median gap 2.41% to 1.08%; both-ends rule 1.52% |
+| S6-9 | Open | unwritable SAVE HOTSTART path: exit 12, report lost |
+| S6-7 | Open | VJ with SEMI_IMPLICIT, surcharged chain: 0.637% |
+
+Scripts: engine/slots/hotstart_check.py, engine/dps/s63_start.py, engine/vj/vj_run.py, and upstream_94c5bb9e/fm.py, s63_empty.py; results in upstream_94c5bb9e/.
+
+## Checks
+
+All numbers come from runs recorded in swmm6-lean.zip (engine/slots/*.csv, *.tsv, *.txt) and the Lean build:
+
+| Finding | Check | Result |
+|---|---|---|
+| S6-10 | Small_Pump_FM, pump_exam, Hazen-Williams, SWMM6 SLOT EXPLICIT, stock / candidate | 45.854 / 0.305%; 59.273 / 0.383%; 48.627 / -1.452% |
+| S6-10 | 259 decks, SWMM6 EXPLICIT: better / worse / 10%+ to under 1% | 37 / 12 / 14 |
+| S6-10 | 259 decks, SWMM6 SEMI_IMPLICIT; EPA 5.2.4 | 16 / 17 / 0; 39 / 12 / 6 |
+| S6-10 | Lean function on logged engine updates | 1,124,536 updates, largest difference 6.7e-14 ft |
+| S6-11 | Median restart continuity, stock / rebuild, SWMM6; 5.2.4 | 5.743 / 0.191%; 1.458 / 0.220% |
+| S6-12 | DYNAMIC_SLOT EXPLICIT, stock / set: Small_Pump_FM, pump_exam, Hazen-Williams | 49.742 / 0.943%; 62.951 / 0.039%; 46.353 / -0.067% |
+| S6-13 | outletdividers EXPLICIT, half width lengthened / input length | 1.340 / 0.441% (stock 0.967, EXTRAN 0.053) |
+| S6-14 | 87 lengthened decks, 5.2.4 EXTRAN median with / without lengthening | 0.627 / 1.183% |
+| S6-15 | pump_exam slot books, credit minus booked, S6-13 / exact | -7.22 / +0.17 m3; extran1_control_rules exact: -28.939% |
+| S6-16 | Candidate at dividers, 43 decks | 6 distinct models moved, both directions |
+| Lean | lake build; check_axioms.lean | 172 theorems; axioms propext, Classical.choice, Quot.sound only |
+| Complexity | SWMM App Complexity Meter (HydroCouple = 100) | not measured in this build; raw counts in the Doc tab |
+
+Human review: none of the patches has been reviewed line by line by a person or by the OpenSWMM team.
+
+## What this does not show
+
+1. Proofs are about transcriptions at one commit (ec9f139f); later commits can change them. The 94c5bb9e recheck reran engines only; the corpus samples were not rerun there.
+2. Corpus studies are samples (43 to 259 decks) with 20 to 40 s run limits; runs that hit the limit count as no result.
+3. The yardstick is the routing continuity error, which is necessary, not sufficient.
+4. No measured flows or depths were used.
+5. TPA, the finite-volume router, 2D and multispecies transport are not covered.
+6. Known regressions with the S6-10 candidate: Exercise1_small_pump_fm_model EXPLICIT -25,744% to -130,596%; a virtual-junction chain at 20 s EXPLICIT -35.9% to -689%.
+7. S6-15's exact credit and S6-16's divider extension were tested and not adopted.
+
+## How to reproduce
+
+Unpack swmm6-lean.zip. Lean: `cd swmm6 && lake build`. Engines: OpenSWMM 6 at swmm6_rel ec9f139f (Release; 2D, GPU, HDF5, GeoPackage off); EPA SWMM 5.2.4 from tag v5.2.4 with -D_FORTIFY_SOURCE=0. Apply the patches in engine/slots/ and run the scripts named in the findings document's reproduce table.
+
+## Credits and licenses
+
+Caleb Buahin and the OpenSWMM team (HydroCouple) wrote OpenSWMM 6 (Apache-2.0); quoted source lines are theirs. Lewis Rossman and the US EPA wrote SWMM 5.2.4. Preissmann slot (Preissmann 1961); dynamic slot after Sharior et al. (2023). Decks from SWMMBobSWMM6/1729-SWMM5-Models-2030. No license has been set for this page.
+
+## AI use
+
+This app and its findings were made with Claude, Anthropic's AI model, in December 2026, at the direction of Robert (Bob) Dickinson, who chose the problem, supplied the corpus and asked for each round of work. Claude read the OpenSWMM 6 and EPA SWMM 5.2.4 source, wrote the Lean proofs, the patches and the scripts, compiled and ran the engines at both commits, chose most of the individual tests, wrote this page, its essay, the .md and the .docx. The checks are mechanical: Lean's kernel for the proofs, logged engine calls for the tie, reported continuity errors for the runs. No person has reviewed the patches line by line. Responsibility for the work is Bob's.
+
+## Changes
+
+- `1.1.0 (2026-12-14)`: rechecked at Caleb's 94c5bb9e: S6-3 fixed upstream, S6-1 fixed for variable step, S6-11 changed direction, S6-9/10/12/13 open; new patch s6_open_on_94c5bb9e.patch.
+- `1.0.0 (2026-12-14)`: first version, findings S6-1 to S6-16.

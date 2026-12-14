@@ -1,0 +1,51 @@
+decks 43
+
+6|SLOT|EXPLICIT: ran 22, moved 8, better 0, worse 4
+   Hydrology/28_Sub_266_Link_USA_Units.inp                        7.406 ->     7.405   EXTRAN 7.551
+   NCIMM_ROUTING/outletdividers.inp                              -1.369 ->     7.081   EXTRAN 0.053
+   NCIMM_Training/Session_4_50_Examples/Session52_looped_fm.i    -0.560 ->    -0.720   EXTRAN -0.529
+   SWMM5_NCIMM/1200_Nodes.inp                                    -4.449 ->    -4.448   EXTRAN -4.521
+   Simon_EPA/Session52_looped_fm.inp                             -0.560 ->    -0.720   EXTRAN -0.529
+   Simon_EPA/Session66_InfoSewer_ICM.inp                         -0.090 ->     0.049   EXTRAN -0.687
+   Training/Exercise2_looped_fm.inp                              -0.560 ->    -0.720   EXTRAN -0.529
+   Training/Exercise6_InfoSewer_ICM.inp                          -0.090 ->     0.049   EXTRAN -0.687
+
+6|SLOT|SEMI_IMPLICIT: ran 22, moved 8, better 0, worse 0
+   EPA/looped_fm.inp                                             -1.262 ->    -1.302   EXTRAN -1.344
+   Hydraulics/looped_fm.inp                                      -1.262 ->    -1.302   EXTRAN -1.344
+   NCIMM_Training/Session_4_50_Examples/Session52_looped_fm.i    -1.020 ->    -0.977   EXTRAN -0.529
+   SWMM5_NCIMM/1200_Nodes.inp                                    -4.433 ->    -4.434   EXTRAN -4.521
+   Simon_EPA/Session52_looped_fm.inp                             -1.020 ->    -0.977   EXTRAN -0.529
+   Simon_EPA/Session66_InfoSewer_ICM.inp                         -0.047 ->     0.076   EXTRAN -0.687
+   Training/Exercise2_looped_fm.inp                              -1.020 ->    -0.977   EXTRAN -0.529
+   Training/Exercise6_InfoSewer_ICM.inp                          -0.047 ->     0.076   EXTRAN -0.687
+
+6|DYNAMIC_SLOT|EXPLICIT: ran 21, moved 9, better 5, worse 2
+   EPA/looped_fm.inp                                             -1.402 ->    -1.407   EXTRAN -1.344
+   Hydraulics/looped_fm.inp                                      -1.402 ->    -1.407   EXTRAN -1.344
+   Hydrology/28_Sub_266_Link_USA_Units.inp                        4.834 ->     5.880   EXTRAN 7.551
+   NCIMM_ROUTING/outletdividers.inp                               0.441 ->    -1.019   EXTRAN 0.053
+   NCIMM_Training/Session_4_50_Examples/Session52_looped_fm.i    -1.673 ->    -1.123   EXTRAN -0.529
+   Simon_EPA/Session52_looped_fm.inp                             -1.673 ->    -1.123   EXTRAN -0.529
+   Simon_EPA/Session66_InfoSewer_ICM.inp                         -0.091 ->    -0.032   EXTRAN -0.687
+   Training/Exercise2_looped_fm.inp                              -1.673 ->    -1.123   EXTRAN -0.529
+   Training/Exercise6_InfoSewer_ICM.inp                          -0.091 ->    -0.032   EXTRAN -0.687
+
+6|DYNAMIC_SLOT|SEMI_IMPLICIT: ran 21, moved 8, better 1, worse 2
+   EPA/looped_fm.inp                                             -1.376 ->    -1.375   EXTRAN -1.344
+   Hydraulics/looped_fm.inp                                      -1.376 ->    -1.375   EXTRAN -1.344
+   NCIMM_ROUTING/outletdividers.inp                               1.735 ->    -0.152   EXTRAN 0.053
+   NCIMM_Training/Session_4_50_Examples/Session52_looped_fm.i    -1.257 ->    -1.271   EXTRAN -0.529
+   Simon_EPA/Session52_looped_fm.inp                             -1.257 ->    -1.271   EXTRAN -0.529
+   Simon_EPA/Session66_InfoSewer_ICM.inp                          0.000 ->     0.176   EXTRAN -0.687
+   Training/Exercise2_looped_fm.inp                              -1.257 ->    -1.271   EXTRAN -0.529
+   Training/Exercise6_InfoSewer_ICM.inp                           0.000 ->     0.176   EXTRAN -0.687
+
+524|SLOT|-: ran 24, moved 7, better 3, worse 3
+   NCIMM_ROUTING/outletdividers.inp                               5.290 ->    -4.261   EXTRAN 0.053
+   NCIMM_Training/Session_4_50_Examples/Session52_looped_fm.i    -1.001 ->    -1.192   EXTRAN -0.529
+   SWMM5_NCIMM/1200_Nodes.inp                                    -4.461 ->    -4.470   EXTRAN -4.516
+   Simon_EPA/Session52_looped_fm.inp                             -1.001 ->    -1.192   EXTRAN -0.529
+   Simon_EPA/Session66_InfoSewer_ICM.inp                         -0.472 ->    -0.310   EXTRAN -0.687
+   Training/Exercise2_looped_fm.inp                              -1.001 ->    -1.192   EXTRAN -0.529
+   Training/Exercise6_InfoSewer_ICM.inp                          -0.472 ->    -0.310   EXTRAN -0.687

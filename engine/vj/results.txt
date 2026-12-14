@@ -1,0 +1,52 @@
+== peak 0.3, outfall free, 5 s
+  EXTRAN       EXPLICIT      VJ none : cont  -0.147%  J1 max  0.370 m  C1 max 0.3010  C3 max 0.3000 m3/s  it 2.0
+  EXTRAN       EXPLICIT      VJ BASIC: cont  -0.160%  J1 max  0.370 m  C1 max 0.3010  C3 max 0.3000 m3/s  it 2.0
+  EXTRAN       EXPLICIT      VJ FULL : cont  -0.160%  J1 max  0.370 m  C1 max 0.3010  C3 max 0.3000 m3/s  it 2.0
+  EXTRAN       SEMI_IMPLICIT VJ none : cont  -0.146%  J1 max  0.370 m  C1 max 0.3010  C3 max 0.3000 m3/s  it 2.0
+  EXTRAN       SEMI_IMPLICIT VJ BASIC: cont  -0.159%  J1 max  0.370 m  C1 max 0.3010  C3 max 0.3000 m3/s  it 2.0
+  EXTRAN       SEMI_IMPLICIT VJ FULL : cont  -0.159%  J1 max  0.370 m  C1 max 0.3010  C3 max 0.3000 m3/s  it 2.0
+  DYNAMIC_SLOT EXPLICIT      VJ none : cont  -0.147%  J1 max  0.370 m  C1 max 0.3010  C3 max 0.3000 m3/s  it 2.0
+  DYNAMIC_SLOT EXPLICIT      VJ BASIC: cont  -0.160%  J1 max  0.370 m  C1 max 0.3010  C3 max 0.3000 m3/s  it 2.0
+  DYNAMIC_SLOT EXPLICIT      VJ FULL : cont  -0.160%  J1 max  0.370 m  C1 max 0.3010  C3 max 0.3000 m3/s  it 2.0
+  DYNAMIC_SLOT SEMI_IMPLICIT VJ none : cont  -0.146%  J1 max  0.370 m  C1 max 0.3010  C3 max 0.3000 m3/s  it 2.0
+  DYNAMIC_SLOT SEMI_IMPLICIT VJ BASIC: cont  -0.159%  J1 max  0.370 m  C1 max 0.3010  C3 max 0.3000 m3/s  it 2.0
+  DYNAMIC_SLOT SEMI_IMPLICIT VJ FULL : cont  -0.159%  J1 max  0.370 m  C1 max 0.3010  C3 max 0.3000 m3/s  it 2.0
+== peak 0.9, outfall free, 5 s
+  EXTRAN       EXPLICIT      VJ none : cont  -0.063%  J1 max  5.490 m  C1 max 0.9000  C3 max 0.9010 m3/s  it 2.74
+  EXTRAN       EXPLICIT      VJ BASIC: cont  -0.075%  J1 max  5.490 m  C1 max 0.9000  C3 max 0.9010 m3/s  it 2.74
+  EXTRAN       EXPLICIT      VJ FULL : cont  -0.075%  J1 max  5.490 m  C1 max 0.9000  C3 max 0.9010 m3/s  it 2.74
+  EXTRAN       SEMI_IMPLICIT VJ none : cont  -0.078%  J1 max  5.470 m  C1 max 0.9000  C3 max 0.9010 m3/s  it 2.71
+  EXTRAN       SEMI_IMPLICIT VJ BASIC: cont  -0.059%  J1 max  5.440 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.82
+  EXTRAN       SEMI_IMPLICIT VJ FULL : cont  -0.059%  J1 max  5.440 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.82
+  DYNAMIC_SLOT EXPLICIT      VJ none : cont  -0.074%  J1 max  5.530 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.02
+  DYNAMIC_SLOT EXPLICIT      VJ BASIC: cont  -0.090%  J1 max  5.540 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.55
+  DYNAMIC_SLOT EXPLICIT      VJ FULL : cont  -0.090%  J1 max  5.540 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.55
+  DYNAMIC_SLOT SEMI_IMPLICIT VJ none : cont  -0.080%  J1 max  5.530 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.2
+  DYNAMIC_SLOT SEMI_IMPLICIT VJ BASIC: cont  -0.082%  J1 max  5.540 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.46
+  DYNAMIC_SLOT SEMI_IMPLICIT VJ FULL : cont  -0.082%  J1 max  5.540 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.46
+== peak 0.9, outfall 101.0, 5 s
+  EXTRAN       EXPLICIT      VJ none : cont  -0.046%  J1 max  7.490 m  C1 max 0.9000  C3 max 0.9010 m3/s  it 3.26
+  EXTRAN       EXPLICIT      VJ BASIC: cont  -0.002%  J1 max  7.490 m  C1 max 0.9000  C3 max 0.9010 m3/s  it 3.22
+  EXTRAN       EXPLICIT      VJ FULL : cont  -0.002%  J1 max  7.490 m  C1 max 0.9000  C3 max 0.9010 m3/s  it 3.22
+  EXTRAN       SEMI_IMPLICIT VJ none : cont  -0.113%  J1 max  7.460 m  C1 max 0.9000  C3 max 0.9010 m3/s  it 3.23
+  EXTRAN       SEMI_IMPLICIT VJ BASIC: cont   0.637%  J1 max  7.440 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 3.27
+  EXTRAN       SEMI_IMPLICIT VJ FULL : cont   0.637%  J1 max  7.440 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 3.27
+  DYNAMIC_SLOT EXPLICIT      VJ none : cont  -0.620%  J1 max  7.440 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.08
+  DYNAMIC_SLOT EXPLICIT      VJ BASIC: cont  -0.558%  J1 max  7.450 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 3.02
+  DYNAMIC_SLOT EXPLICIT      VJ FULL : cont  -0.558%  J1 max  7.450 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 3.02
+  DYNAMIC_SLOT SEMI_IMPLICIT VJ none : cont  -0.890%  J1 max  7.440 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.32
+  DYNAMIC_SLOT SEMI_IMPLICIT VJ BASIC: cont  -0.518%  J1 max  7.450 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.81
+  DYNAMIC_SLOT SEMI_IMPLICIT VJ FULL : cont  -0.518%  J1 max  7.450 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.81
+== peak 0.9, outfall free, 20 s
+  EXTRAN       EXPLICIT      VJ none : cont  -0.078%  J1 max  5.450 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.81
+  EXTRAN       EXPLICIT      VJ BASIC: cont  -0.108%  J1 max  5.450 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.81
+  EXTRAN       EXPLICIT      VJ FULL : cont  -0.108%  J1 max  5.450 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.81
+  EXTRAN       SEMI_IMPLICIT VJ none : cont  -0.080%  J1 max  5.450 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.81
+  EXTRAN       SEMI_IMPLICIT VJ BASIC: cont  -0.074%  J1 max  5.440 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 3.05
+  EXTRAN       SEMI_IMPLICIT VJ FULL : cont  -0.074%  J1 max  5.440 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 3.05
+  DYNAMIC_SLOT EXPLICIT      VJ none : cont   0.528%  J1 max 16.000 m  C1 max 2.3930  C3 max 2.1910 m3/s  it 3.7
+  DYNAMIC_SLOT EXPLICIT      VJ BASIC: cont  -0.117%  J1 max  5.540 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.81
+  DYNAMIC_SLOT EXPLICIT      VJ FULL : cont  -0.117%  J1 max  5.540 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.81
+  DYNAMIC_SLOT SEMI_IMPLICIT VJ none : cont  -0.098%  J1 max  5.530 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.81
+  DYNAMIC_SLOT SEMI_IMPLICIT VJ BASIC: cont  -0.109%  J1 max  5.540 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.81
+  DYNAMIC_SLOT SEMI_IMPLICIT VJ FULL : cont  -0.109%  J1 max  5.540 m  C1 max 0.9000  C3 max 0.9000 m3/s  it 2.81

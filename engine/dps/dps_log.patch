@@ -1,0 +1,9 @@
+--- a/src/engine/hydraulics/DynamicWave.cpp
++++ b/src/engine/hydraulics/DynamicWave.cpp
+@@ updateDPSState, the depressurised branch @@
+             dps_.P_hat[uci] = dps_.P_hat_0[uci];
++            if (dps_.As[uci] > 0.0 && std::getenv("DPS_LOG"))
++                std::fprintf(stderr, "DPSDROP %.3f %d %.9e %.9e %.9e %.9e %.9e %.9e %.9e\n", sim_time_, j,
++                             dps_.As[uci], depth1_[uj], depth2_[uj], depth_mid_[uj], yf,
++                             cached_length_[uj], links.volume[uj]);
+             dps_.As[uci] = 0.0;

@@ -1,0 +1,11 @@
+--- epa524fix/src/solver/dynwave.c	2026-12-13 15:39:26.039452330 +0500
++++ epa524div/src/solver/dynwave.c	2026-12-14 00:54:09.230758530 +0500
+@@ -700,7 +700,7 @@
+         //     whole step under SLOT books only the slot's storage, so take a
+         //     Newton step on As*(y - yOld) - dV(y) instead of using the
+         //     MinSurfArea floor
+-        if ( SurchargeMethod == SLOT && Node[i].type == JUNCTION && !isPonded &&
++        if ( SurchargeMethod == SLOT && (Node[i].type == JUNCTION || (getenv("S610_DIV") && Node[i].type == DIVIDER)) && !isPonded &&
+              yCrown > 0.0 && yOld > yCrown && yLast > yCrown )
+         {
+             double as  = MAX(Xnode[i].newSurfArea, 0.0);

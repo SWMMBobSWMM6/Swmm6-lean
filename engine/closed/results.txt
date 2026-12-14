@@ -1,0 +1,14 @@
+== closed for good from 1.25 h
+  peak 0.3 EXTRAN       5.2.4: 0.177% (in 1.62, out 0.648, flood 0.927 10^6 L)      SWMM6: 0.177% (in 1.62, out 0.648, flood 0.927 10^6 L)
+  peak 0.3 SLOT         5.2.4: 1.648% (in 1.62, out 0.645, flood 0.892 10^6 L)      SWMM6: 1.658% (in 1.62, out 0.645, flood 0.889 10^6 L)
+  peak 0.3 DYNAMIC_SLOT 5.2.4: —                                                    SWMM6: 1.549% (in 1.62, out 0.645, flood 0.893 10^6 L)
+  peak 0.9 EXTRAN       5.2.4: -0.27% (in 3.779, out 1.72, flood 2.027 10^6 L)      SWMM6: -0.27% (in 3.779, out 1.72, flood 2.027 10^6 L)
+  peak 0.9 SLOT         5.2.4: 0.654% (in 3.779, out 1.696, flood 2.002 10^6 L)     SWMM6: 0.723% (in 3.779, out 1.691, flood 2.002 10^6 L)
+  peak 0.9 DYNAMIC_SLOT 5.2.4: —                                                    SWMM6: 0.765% (in 3.779, out 1.695, flood 2.002 10^6 L)
+== closed 1.25-2.5 h
+  peak 0.3 EXTRAN       5.2.4: -0.18% (in 1.62, out 0.951, flood 0.657 10^6 L)      SWMM6: -0.18% (in 1.62, out 0.951, flood 0.657 10^6 L)
+  peak 0.3 SLOT         5.2.4: -2.043% (in 1.62, out 1.016, flood 0.622 10^6 L)     SWMM6: -0.337% (in 1.62, out 0.991, flood 0.619 10^6 L)
+  peak 0.3 DYNAMIC_SLOT 5.2.4: —                                                    SWMM6: -0.987% (in 1.62, out 0.998, flood 0.624 10^6 L)
+  peak 0.9 EXTRAN       5.2.4: -0.422% (in 3.779, out 2.024, flood 1.757 10^6 L)    SWMM6: -0.422% (in 3.779, out 2.024, flood 1.757 10^6 L)
+  peak 0.9 SLOT         5.2.4: -0.928% (in 3.779, out 2.067, flood 1.733 10^6 L)    SWMM6: -0.132% (in 3.779, out 2.037, flood 1.733 10^6 L)
+  peak 0.9 DYNAMIC_SLOT 5.2.4: —                                                    SWMM6: -0.399% (in 3.779, out 2.047, flood 1.733 10^6 L)

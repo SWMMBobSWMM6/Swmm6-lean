@@ -1,0 +1,376 @@
+diff --git a/src/engine/core/SWMMEngine.cpp b/src/engine/core/SWMMEngine.cpp
+index b89bcac7..3164d2ec 100644
+--- a/src/engine/core/SWMMEngine.cpp
++++ b/src/engine/core/SWMMEngine.cpp
+@@ -137,6 +137,36 @@ static constexpr int SWMM_ERR_MEMORY = 1;         // public SWMM_ERR_NOMEM
+ static constexpr int SWMM_ERR_FILE_NOT_FOUND = 2; // public SWMM_ERR_INPFILE
+ static constexpr int SWMM_ERR_WRONG_STATE = 6;    // public SWMM_ERR_LIFECYCLE
+ 
++
++namespace {
++// S6-11 fix candidate helpers: the static Sjoberg slot of DynamicWave.cpp (isOpenShape,
++// slotArea), repeated so a hot start can book a surcharged conduit's slot water.
++bool hsSlotOpenShape(openswmm::XsectShape shape) {
++    using S = openswmm::XsectShape;
++    switch (shape) {
++    case S::DUMMY: case S::RECT_OPEN: case S::TRAPEZOIDAL: case S::TRIANGULAR:
++    case S::PARABOLIC: case S::POWER: case S::IRREGULAR: case S::STREET_XSECT:
++        return true;
++    default:
++        return false;
++    }
++}
++double hsSlotArea(double y, double y_full, double w_max) {
++    const int n = 8;
++    const double eta = std::min(y / y_full, 1.78);
++    const double dx = (eta - 1.0) / n;
++    double sum = 0.0;
++    for (int i = 0; i <= n; ++i) {
++        const double f = std::exp(-std::pow(1.0 + i * dx, 2.4));
++        sum += (i == 0 || i == n) ? f : (i % 2 == 1 ? 4.0 * f : 2.0 * f);
++    }
++    double a = y_full * w_max * 0.5423 * sum * dx / 3.0;
++    if (y > 1.78 * y_full)
++        a += (y - 1.78 * y_full) * 0.01 * w_max;
++    return a;
++}
++} // namespace
++
+ namespace openswmm {
+ 
+ static std::string plugin_io_error(const PluginFactory& plugins, const char* fallback) {
+@@ -1911,6 +1941,29 @@ int SWMMEngine::initialize() noexcept {
+                         std::max((cr >= 0) ? CD.barrels[static_cast<std::size_t>(cr)] : 1, 1);
+                     double len = (cr >= 0) ? CD.true_length[static_cast<std::size_t>(cr)] : 0.0;
+                     double vol = xsect::getAofY(xs, y) * len * barrels;
++                    // S6-11 fix candidate: a hot start carries link depth only up to the
++                    // crown, but under SURCHARGE_METHOD SLOT the conduit below surcharged
++                    // nodes also holds slot water, which the run that saved the file had
++                    // booked (dwflow.c: aMid may exceed aFull). Rebuild that volume from the
++                    // restored end-node heads, as the dynamic wave does on its first step,
++                    // so the ledger opens with the water the last run closed with.
++                    if (ctx_.options.routing_model == RoutingModel::DYNWAVE &&
++                        ctx_.options.surcharge_method == 1 && xs.y_full > 0.0 &&
++                        !hsSlotOpenShape(ctx_.links.xsect_shape[uj])) {
++                        const auto un1 = static_cast<std::size_t>(ctx_.links.node1[uj]);
++                        const auto un2 = static_cast<std::size_t>(ctx_.links.node2[uj]);
++                        const double y1 =
++                            std::max(ctx_.nodes.depth[un1] - ctx_.links.offset1[uj], 0.0);
++                        const double y2 =
++                            std::max(ctx_.nodes.depth[un2] - ctx_.links.offset2[uj], 0.0);
++                        const double y_mid = 0.5 * (y1 + y2);
++                        // Only a conduit full at both ends, where the solver's end depths are
++                        // the node heads. At a free end it uses critical or normal depth, which
++                        // a legacy file does not carry, so such a conduit is left as before.
++                        if (y1 > xs.y_full && y2 > xs.y_full)
++                            vol = (xs.a_full + hsSlotArea(y_mid, xs.y_full, xs.w_max)) * len *
++                                  barrels;
++                    }
+                     ctx_.links.volume[uj] = vol;
+                     ctx_.links.old_volume[uj] = vol;
+                 }
+diff --git a/src/engine/hydraulics/DynamicWave.cpp b/src/engine/hydraulics/DynamicWave.cpp
+index a5b3e45f..cdfe36ec 100644
+--- a/src/engine/hydraulics/DynamicWave.cpp
++++ b/src/engine/hydraulics/DynamicWave.cpp
+@@ -281,6 +281,15 @@ static double slotStepWidth(const XSectParams& xs, double y, double y_old, doubl
+ // the conservation property the original DPS formulation was designed for.
+ // ============================================================================
+ 
++static bool dpsSeparateBooking() {
++    static const bool v = std::getenv("DPS_BOOK") != nullptr;
++    return v;
++}
++static bool dpsKeepAs() {
++    static const bool v = std::getenv("DPS_KEEP_AS") != nullptr;
++    return v;
++}
++
+ void DWSolver::applyDPSGeometry(SimulationContext& ctx) {
+     auto& links = ctx.links;
+ 
+@@ -308,7 +317,7 @@ void DWSolver::applyDPSGeometry(SimulationContext& ctx) {
+         // for the increment computation; the As decrement comes from a
+         // negative dhs in that case, which the clamp below handles.
+         const double hs_iter = (yMid > yf) ? (yMid - yf) : 0.0;
+-        const double hs_prev = dps_.hs_prev_iter[uci];
++        const double hs_prev = (dps_.hs_prev_iter[uci] < 0.0) ? hs_iter : dps_.hs_prev_iter[uci];
+         const double dhs = hs_iter - hs_prev;
+ 
+         // Dynamic slot top width — Eq. 19 inverted: T_s = g·A_C·P²/c_pT².
+@@ -332,7 +341,7 @@ void DWSolver::applyDPSGeometry(SimulationContext& ctx) {
+         dps_.hs[uci] = hs_iter;
+         dps_.hs_prev_iter[uci] = hs_iter;
+ 
+-        if (!slot_active) {
++        if (!slot_active || (dpsKeepAs() && hs_iter <= 0.0)) {
+             // Below-crown — no slot override.  area_mid/width_mid from the
+             // batch XSect call apply unchanged.
+             continue;
+@@ -357,11 +366,32 @@ void DWSolver::applyDPSGeometry(SimulationContext& ctx) {
+         width_mid_[uj] = Ts;
+ 
+         const double L = cached_length_[uj];
+-        const double slot_surf_per_end = 0.25 * Ts * L; // matches SUBCRITICAL: (w+w)·L/4
++        // S6-12 fix candidate: (w+w)·L/4 is w·L/2. The slot volume grows by Ts·L·dyMid =
++        // Ts·L·(dy1 + dy2)/2, so each end must carry Ts·L/2 for the nodes' depth
++        // updates to account for all of it; 0.25·Ts·L carried half.
++        // S6-13: the conduit books its volume over the input length (tile_links_length_,
++        // legacy dwflow.c:288), not the lengthened one, so the credit must use it too.
++        const double slot_surf_per_end = 0.5 * Ts * tile_links_length_[uci];
++        if (dpsSeparateBooking()) {
++            // S6-14 candidate: V = L·(min(a1,af) + min(a2,af))/2 + L·As, and As moves by
++            // Ts·dyMid only while yMid is above the crown, so dV/dy_end has L·Ts/2 at BOTH
++            // ends then and none otherwise. A crowned end's capped area is constant, so it
++            // takes the slot part alone; an end below the crown adds it to its own area.
++            const double sp = (hs_iter > 0.0) ? slot_surf_per_end : 0.0;
++            if (y1 > yf)
++                surf_area1_[uj] = sp;
++            else
++                surf_area1_[uj] += sp;
++            if (y2 > yf)
++                surf_area2_[uj] = sp;
++            else
++                surf_area2_[uj] += sp;
++        } else {
+         if (y1 > yf)
+             surf_area1_[uj] = slot_surf_per_end;
+         if (y2 > yf)
+             surf_area2_[uj] = slot_surf_per_end;
++        }
+ 
+         // Friction excludes slot — hydraulic radius stays at full-pipe value.
+         hrad_mid_[uj] = rf;
+@@ -601,9 +631,17 @@ void DWSolver::updateDPSState(SimulationContext& ctx, double dt) {
+             // a clean baseline.  hs_prev_iter must be cleared too — otherwise
+             // the first iter of the next surcharge would see a phantom dhs.
+             dps_.P_hat[uci] = dps_.P_hat_0[uci];
+-            dps_.As[uci] = 0.0;
++            // S6-14 candidate (DPS_KEEP_AS): the leftover As is water the nodes paid into the
++            // slot (Ts was larger going up than coming down); clearing it deletes it from the
++            // booking. Keep it, and let the next surcharge start from it.
++            if (!dpsKeepAs())
++                dps_.As[uci] = 0.0;
+             dps_.hs[uci] = 0.0;
+-            dps_.hs_prev_iter[uci] = 0.0;
++            // Datum for the next episode: the crown if the conduit has drained, or the
++            // head it holds now if it is still above the crown with no slot area (a
++            // conduit seeded at a surcharged start). Resetting to 0 in the second case
++            // booked T_s_target * P^2 * hs of slot area on the next pass with no water.
++            dps_.hs_prev_iter[uci] = std::max(depth_mid_[uj] - yf, 0.0);
+         }
+ 
+         dps_.surcharged[uci] = now_surcharged ? 1 : 0;
+@@ -976,7 +1014,12 @@ void DWSolver::init(int n_nodes, int n_links, const XSectGroups& groups,
+             dps_.P[uci] = dps_.P_hat[uci] = dps_.P_hat_0[uci];
+             dps_.As[uci] = 0.0;
+             dps_.hs[uci] = 0.0;
+-            dps_.hs_prev_iter[uci] = 0.0;
++            // Not yet seeded: the first geometry pass takes the surcharge head the
++            // conduit starts with as its datum, so slot area accumulates only from
++            // head changes that node continuity moved water for. The initial stored
++            // volume books the closed section only; seeding at 0 instead booked
++            // T_s_target * P_hat_0^2 * hs of slot area that no water filled.
++            dps_.hs_prev_iter[uci] = -1.0;
+ 
+             // T_s_target = g · A_C / c_pT².  This is the slot top width at
+             // steady-state (P = 1) and follows directly from inverting Eq. 19
+@@ -1788,6 +1831,87 @@ int DWSolver::execute(SimulationContext& ctx, double dt,
+         }
+     }
+ 
++    // Diagnostic ledger (DPS_LEDGER): per node, water received minus volume booked.
++    {
++        static const bool ledger = std::getenv("DPS_LEDGER") != nullptr;
++        if (ledger) {
++            static std::vector<double> R, RV, RL;
++            static long steps = 0;
++            auto& nd = ctx.nodes;
++            if (R.empty()) { R.assign(n_nodes_, 0.0); RV.assign(n_nodes_, 0.0); RL.assign(n_nodes_, 0.0); }
++            for (int i = 0; i < n_nodes_; ++i) {
++                auto ui = static_cast<std::size_t>(i);
++                if (node_tile_[ui].is_outfall) continue;
++                const double dVn = 0.5 * (nd.old_net_inflow[ui] + nd.inflow[ui] - nd.outflow[ui]) * dt
++                                   - nd.overflow[ui] * dt;
++                const double bk = (nd.volume[ui] - nd.old_volume[ui]) + (nd.held_volume[ui] - nd.old_held_volume[ui]);
++                R[ui] += dVn - bk; RV[ui] += dVn;
++                // M: water received minus what the depth change holds at max(surf, floor),
++                // split by where the node sat: 0 below every link invert, 1 below crown, 2 above.
++                static std::vector<double> M0, M1, M2, minoff;
++                if (M0.empty()) {
++                    M0.assign(n_nodes_, 0.0); M1.assign(n_nodes_, 0.0); M2.assign(n_nodes_, 0.0);
++                    minoff.assign(n_nodes_, 1e30);
++                    for (int j = 0; j < n_links_; ++j) {
++                        minoff[ctx.links.node1[j]] = std::min(minoff[ctx.links.node1[j]], ctx.links.offset1[j]);
++                        minoff[ctx.links.node2[j]] = std::min(minoff[ctx.links.node2[j]], ctx.links.offset2[j]);
++                    }
++                }
++                const double A = (nd.storage_area[ui] > 0.0) ? xnode_.new_surf_area[ui]
++                                                             : std::max(xnode_.new_surf_area[ui], min_surf_area_);
++                const double m = dVn - A * (nd.depth[ui] - nd.old_depth[ui]);
++                const double yo = nd.old_depth[ui];
++                if (yo <= minoff[ui] + 1e-9) M0[ui] += m;
++                else if (yo <= node_tile_[ui].y_crown) M1[ui] += m;
++                else M2[ui] += m;
++                if (steps % 5000 == 4999 && std::abs(R[ui]) > 1e3)
++                    std::fprintf(stderr, "LEDGERM %s sump %.4e belowcrown %.4e abovecrown %.4e minoff %.3f crown %.3f\n",
++                                 ctx.node_names.name_of(i).c_str(), M0[ui], M1[ui], M2[ui], minoff[ui], node_tile_[ui].y_crown);
++            }
++            for (int j = 0; j < n_links_; ++j) {
++                auto uj = static_cast<std::size_t>(j);
++                const double dVl = ctx.links.volume[uj] - ctx.links.old_volume[uj];
++                const int n1 = ctx.links.node1[uj], n2 = ctx.links.node2[uj];
++                const bool o1 = node_tile_[n1].is_outfall, o2 = node_tile_[n2].is_outfall;
++                if (o1 && o2) continue;
++                if (o1) { R[n2] -= dVl; RL[n2] += dVl; }
++                else if (o2) { R[n1] -= dVl; RL[n1] += dVl; }
++                else { R[n1] -= 0.5 * dVl; R[n2] -= 0.5 * dVl; RL[n1] += 0.5 * dVl; RL[n2] += 0.5 * dVl; }
++            }
++            {
++                static const char* tn = std::getenv("DPS_LEDGER_NODE");
++                static int tnode = -2;
++                if (tnode == -2) {
++                    tnode = -1;
++                    if (tn) for (int i = 0; i < n_nodes_; ++i) if (ctx.node_names.name_of(i) == tn) tnode = i;
++                }
++                if (tnode >= 0) {
++                    auto ui = static_cast<std::size_t>(tnode);
++                    const double dVn = 0.5 * (nd.old_net_inflow[ui] + nd.inflow[ui] - nd.outflow[ui]) * dt;
++                    std::fprintf(stderr, "NODE %.3f %.9e %.9e %.9e %.9e", sim_time_, nd.old_depth[ui], nd.depth[ui], dVn,
++                                 xnode_.new_surf_area[ui]);
++                    for (int k = csr_row_[ui]; k < csr_row_[ui + 1]; ++k) {
++                        const int j = csr_link_[k]; auto uj = static_cast<std::size_t>(j);
++                        const bool up = ctx.links.node1[j] == tnode;
++                        std::fprintf(stderr, " | L%d %d %.6e %.6e %.6e %.6e %.6e %.6e %.6e", j, static_cast<int>(ctx.links.flow_class[uj]),
++                                     up ? surf_area1_[uj] : surf_area2_[uj], depth1_[uj], depth2_[uj], depth_mid_[uj],
++                                     ctx.links.volume[uj] - ctx.links.old_volume[uj], ctx.links.flow[uj], ctx.links.xsect_y_full[uj]);
++                    }
++                    std::fprintf(stderr, "\n");
++                }
++            }
++            if (++steps % 5000 == 0) {
++                double tot = 0.0;
++                for (int i = 0; i < n_nodes_; ++i) tot += R[i];
++                std::fprintf(stderr, "LEDGER t=%.1f total %.6e\n", sim_time_, tot);
++                for (int i = 0; i < n_nodes_; ++i)
++                    if (std::abs(R[i]) > 1e-6)
++                        std::fprintf(stderr, "LEDGER t=%.1f %s %.6e recv %.6e linkshare %.6e\n", sim_time_,
++                                     ctx.node_names.name_of(i).c_str(), R[i], RV[i], RL[i]);
++            }
++        }
++    }
++
+     // Post-Picard: update DPS temporal state (P decay, surcharge tracking)
+     if (surcharge_method == SurchargeMethod::DYNAMIC_SLOT) {
+         updateDPSState(ctx, dt);
+@@ -2282,7 +2406,10 @@ void DWSolver::computeLinkGeometry(SimulationContext& ctx) {
+         double y2 = depth2_[uj];
+         double h1 = h1_[uj];
+         double h2 = h2_[uj];
+-        double length = tile_length_[uci];
++        // Diagnostic (SURF_TRUE_LENGTH): node surface areas over the input length the
++        // conduit volume is booked over, not the lengthened one (legacy dwflow.c:136).
++        static const bool surf_true = std::getenv("SURF_TRUE_LENGTH") != nullptr;
++        double length = surf_true ? tile_links_length_[uci] : tile_length_[uci];
+ 
+         double surfArea1 = 0.0, surfArea2 = 0.0;
+         FlowClass fc = FlowClass::SUBCRITICAL;
+@@ -2960,7 +3087,12 @@ void DWSolver::momentumKernels(SimulationContext& ctx, double dt, int step) {
+             if (y2 < FUDGE)
+                 a2 = chamberEndArea(ctx, static_cast<int>(uj), y2);
+             // Wetting-depth geometry conditions momentum, never inventory.
+-            links.volume[uj] = .5 * (a1 + a2) * tile_links_length_[uci] * tile_barrels_d_[uci];
++            double a_book = .5 * (a1 + a2);
++            if (dpsSeparateBooking() && !is_open_[uj] && dps_.As[uci] > 0.0) {
++                const double af = links.xsect_a_full[uj];
++                a_book = .5 * (std::min(a1, af) + std::min(a2, af)) + dps_.As[uci];
++            }
++            links.volume[uj] = a_book * tile_links_length_[uci] * tile_barrels_d_[uci];
+         }
+ 
+         // UF reads neighboring flow/area in this loop. Its ordered path
+@@ -3166,6 +3298,12 @@ void DWSolver::applyFlowLimits(SimulationContext& ctx, double dt, int step, std:
+     // Update link depth and volume
+     links.depth[uj] = std::min(depth_mid_[uj], yf);
+     double aMidAvg = (area1_[uj] + area2_[uj]) * 0.5;
++    // S6-14 candidate: book the dynamic slot as L·As apart from the end areas, each end
++    // capped at the full area, so an end crossing the crown moves the booking continuously.
++    if (dpsSeparateBooking() && !is_open_[uj] && dps_.As[uci] > 0.0) {
++        const double af = ctx.links.xsect_a_full[uj];
++        aMidAvg = 0.5 * (std::min(area1_[uj], af) + std::min(area2_[uj], af)) + dps_.As[uci];
++    }
+     // Volume uses RAW user-input length (matching legacy `dwflow.c:288`:
+     // `Link[j].newVolume = aMid * link_getLength(j) * barrels`).
+     // `link_getLength` returns the raw `Conduit[k].length`, not the
+@@ -4768,10 +4906,25 @@ void DWSolver::setNodeDepth(SimulationContext& ctx, int node_idx, double dt, int
+             phi = std::exp(-15.0 * (y_last - yCrown) / yCrown);
+             a_node = surf_area * phi;
+         }
+-        const double dv_eff = phi * dV + (1.0 - phi) * dQ * dt;
++        double dv_eff = phi * dV + (1.0 - phi) * dQ * dt;
+         double denom = a_node + (0.5 * phi + (1.0 - phi)) * dt * xnode_.sumdqdh[ui];
+         if (nodes.storage_area[ui] == 0.0)
+             denom = std::max(denom, min_surf_area_);
++        // S6-10 fix candidate (SEMI_IMPLICIT): under a slot a junction sealed above its crown
++        // for the whole step stores only the slot (As, booked in the conduits' volumes), so
++        // its capacitance is As, not the MIN_SURFAREA floor. The update is then the same
++        // Newton step the EXPLICIT candidate takes.
++        if ((surcharge_method == SurchargeMethod::SLOT || surcharge_method == SurchargeMethod::DYNAMIC_SLOT) && !is_storage && t.is_virtual == 0 && nodes.storage_area[ui] == 0.0 &&
++            nodes.type[ui] == NodeType::JUNCTION && !(ui < ctx.inlet_capture_node.size() && ctx.inlet_capture_node[ui] != 0) &&
++            !(ui < ctx.nodes.is_inlet.size() && ctx.nodes.is_inlet[ui] != 0) && !is_ponded && yCrown > 0.0 &&
++            y_old > yCrown && y_last > yCrown) {
++            const double as = std::max(xnode_.new_surf_area[ui], 0.0);
++            if (as > 0.0 && as + 0.5 * dt * xnode_.sumdqdh[ui] > 0.0) {
++                a_node = as;
++                dv_eff = dV;
++                denom = as + 0.5 * dt * xnode_.sumdqdh[ui];
++            }
++        }
+ 
+         y_new = y_last + (a_node * (y_old - y_last) + dv_eff) / denom;
+ 
+@@ -4817,6 +4970,31 @@ void DWSolver::setNodeDepth(SimulationContext& ctx, int node_idx, double dt, int
+             double dy = dV / surf_area;
+             y_new = y_old + dy;
+ 
++            // S6-10 fix candidate: a plain junction sealed above its crown for the whole step
++            // under SLOT books only the slot's storage (As, no MIN_SURFAREA floor). Take a
++            // Newton step on R(y) = As*(y - y_old) - dV(y), dR/dy = As + 0.5*dt*sumdqdh: its
++            // fixed point books exactly the water that moved the node, and the dq/dh term keeps
++            // it bounded as As vanishes (the job the floor did).
++            if ((surcharge_method == SurchargeMethod::SLOT || surcharge_method == SurchargeMethod::DYNAMIC_SLOT) && !is_storage && t.is_virtual == 0 &&
++                nodes.storage_area[ui] == 0.0 && nodes.type[ui] == NodeType::JUNCTION &&
++                !(ui < ctx.inlet_capture_node.size() && ctx.inlet_capture_node[ui] != 0) &&
++                !(ui < ctx.nodes.is_inlet.size() && ctx.nodes.is_inlet[ui] != 0) &&
++                !is_ponded && yCrown > 0.0 && y_old > yCrown && y_last > yCrown) {
++                const double as = std::max(xnode_.new_surf_area[ui], 0.0);
++                const double jac = as + 0.5 * dt * xnode_.sumdqdh[ui];
++                // A junction with no slot at all (only orifices, weirs, pumps or open
++                // channels) stores nothing above the crown, and taking its head to
++                // equilibrium lets it hand back water it never held: keep the stock rule.
++                if (as > 0.0 && jac > 0.0) {
++                    y_new = y_last + (dV - as * (y_last - y_old)) / jac;
++                    // Below the crown the junction is no longer sealed: stop there, as
++                    // EXTRAN's surcharge branch does, and let the next iteration's
++                    // free-surface update take the node down.
++                    if (y_new < yCrown)
++                        y_new = yCrown - FUDGE;
++                }
++            }
++
+             // Save non-ponded surface area for use in surcharge algorithm
+             if (!is_ponded) {
+                 xnode_.old_surf_area[ui] = surf_area;
+@@ -5034,7 +5212,12 @@ void DWSolver::commitNodeDepthState(SimulationContext& ctx, int node_idx, double
+     // surcharged below the rim, the step's storage the legacy volume does not take; at the rim,
+     // what it held. Plain junctions only (no storage, chamber, wet well, LID or inlet node). The
+     // explicit surcharge branch drives the net flow to zero instead.
++    // S6-10 fix candidate: under a slot the conduits' volumes already book the slot water a
++    // surcharged junction's net inflow fills; holding it at the node as well counted it twice.
+     const bool holds_surcharge = node_continuity == NodeContinuity::SEMI_IMPLICIT &&
++                                 ((surcharge_method != SurchargeMethod::SLOT &&
++                                   surcharge_method != SurchargeMethod::DYNAMIC_SLOT) ||
++                                  !(xnode_.new_surf_area[ui] > 0.0)) &&
+                                  !t.is_storage && t.rpt_full_volume == 0.0 && t.y_crown > 0.0 &&
+                                  nodes.storage_area[ui] == 0.0 && !is_inlet_node &&
+                                  !lidnode::active(ctx, node_idx);

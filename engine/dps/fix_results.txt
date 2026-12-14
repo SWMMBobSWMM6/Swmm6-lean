@@ -1,0 +1,42 @@
+== started full, outfall 101 m
+  EXTRAN       EXPLICIT      stock   0.000% stored    85->   85 m3 J1 7.49 C3 0.901 | patched   0.000% stored    85->   85 m3 J1 7.49 C3 0.901 | identical .out
+  EXTRAN       SEMI_IMPLICIT stock  -0.002% stored    85->   85 m3 J1 7.46 C3 0.901 | patched  -0.002% stored    85->   85 m3 J1 7.46 C3 0.901 | identical .out
+  SLOT         EXPLICIT      stock  -0.195% stored    85->   92 m3 J1 7.44 C3 0.900 | patched  -0.195% stored    85->   92 m3 J1 7.44 C3 0.900 | identical .out
+  SLOT         SEMI_IMPLICIT stock  -0.208% stored    85->   93 m3 J1 7.44 C3 0.900 | patched  -0.208% stored    85->   93 m3 J1 7.44 C3 0.900 | identical .out
+  DYNAMIC_SLOT EXPLICIT      stock  -0.608% stored    85->  109 m3 J1 7.44 C3 0.900 | patched  -0.016% stored    85->   86 m3 J1 7.44 C3 0.900 | differs
+  DYNAMIC_SLOT SEMI_IMPLICIT stock  -0.621% stored    85->  109 m3 J1 7.44 C3 0.900 | patched  -0.032% stored    85->   86 m3 J1 7.44 C3 0.900 | differs
+== filled from empty, outfall 101 m
+  EXTRAN       EXPLICIT      stock  -0.046% stored    14->   85 m3 J1 7.49 C3 0.901 | patched  -0.046% stored    14->   85 m3 J1 7.49 C3 0.901 | identical .out
+  EXTRAN       SEMI_IMPLICIT stock  -0.113% stored    14->   91 m3 J1 7.46 C3 0.901 | patched  -0.113% stored    14->   91 m3 J1 7.46 C3 0.901 | identical .out
+  SLOT         EXPLICIT      stock  -0.274% stored    14->   92 m3 J1 7.44 C3 0.900 | patched  -0.274% stored    14->   92 m3 J1 7.44 C3 0.900 | identical .out
+  SLOT         SEMI_IMPLICIT stock  -0.655% stored    14->  108 m3 J1 7.44 C3 0.900 | patched  -0.655% stored    14->  108 m3 J1 7.44 C3 0.900 | identical .out
+  DYNAMIC_SLOT EXPLICIT      stock  -0.620% stored    14->   97 m3 J1 7.44 C3 0.900 | patched  -0.508% stored    14->   93 m3 J1 7.44 C3 0.900 | differs
+  DYNAMIC_SLOT SEMI_IMPLICIT stock  -0.890% stored    14->  109 m3 J1 7.44 C3 0.900 | patched  -0.777% stored    14->  104 m3 J1 7.44 C3 0.900 | differs
+== free outfall, 0.9 m3/s
+  EXTRAN       EXPLICIT      stock  -0.063% stored     0->   15 m3 J1 5.49 C3 0.901 | patched  -0.063% stored     0->   15 m3 J1 5.49 C3 0.901 | identical .out
+  EXTRAN       SEMI_IMPLICIT stock  -0.078% stored     0->   15 m3 J1 5.47 C3 0.901 | patched  -0.078% stored     0->   15 m3 J1 5.47 C3 0.901 | identical .out
+  SLOT         EXPLICIT      stock  -0.059% stored     0->   15 m3 J1 5.53 C3 0.900 | patched  -0.059% stored     0->   15 m3 J1 5.53 C3 0.900 | identical .out
+  SLOT         SEMI_IMPLICIT stock  -0.068% stored     0->   15 m3 J1 5.53 C3 0.900 | patched  -0.068% stored     0->   15 m3 J1 5.53 C3 0.900 | identical .out
+  DYNAMIC_SLOT EXPLICIT      stock  -0.074% stored     0->   15 m3 J1 5.53 C3 0.900 | patched  -0.074% stored     0->   15 m3 J1 5.53 C3 0.900 | identical .out
+  DYNAMIC_SLOT SEMI_IMPLICIT stock  -0.080% stored     0->   15 m3 J1 5.53 C3 0.900 | patched  -0.080% stored     0->   15 m3 J1 5.53 C3 0.900 | identical .out
+== free outfall, 1.5 m3/s
+  EXTRAN       EXPLICIT      stock  -0.041% stored     0->   15 m3 J1 16.00 C3 1.458 | patched  -0.041% stored     0->   15 m3 J1 16.00 C3 1.458 | identical .out
+  EXTRAN       SEMI_IMPLICIT stock  -0.051% stored     0->   15 m3 J1 16.00 C3 1.458 | patched  -0.051% stored     0->   15 m3 J1 16.00 C3 1.458 | identical .out
+  SLOT         EXPLICIT      stock  -0.042% stored     0->   15 m3 J1 16.00 C3 1.458 | patched  -0.042% stored     0->   15 m3 J1 16.00 C3 1.458 | identical .out
+  SLOT         SEMI_IMPLICIT stock  -0.048% stored     0->   15 m3 J1 16.00 C3 1.458 | patched  -0.048% stored     0->   15 m3 J1 16.00 C3 1.458 | identical .out
+  DYNAMIC_SLOT EXPLICIT      stock  -0.052% stored     0->   15 m3 J1 16.00 C3 1.458 | patched  -0.052% stored     0->   15 m3 J1 16.00 C3 1.458 | identical .out
+  DYNAMIC_SLOT SEMI_IMPLICIT stock  -0.055% stored     0->   15 m3 J1 16.00 C3 1.458 | patched  -0.055% stored     0->   15 m3 J1 16.00 C3 1.458 | identical .out
+== free outfall, 0.9 m3/s, 20 s
+  EXTRAN       EXPLICIT      stock  -0.078% stored     0->   15 m3 J1 5.45 C3 0.900 | patched  -0.078% stored     0->   15 m3 J1 5.45 C3 0.900 | identical .out
+  EXTRAN       SEMI_IMPLICIT stock  -0.080% stored     0->   15 m3 J1 5.45 C3 0.900 | patched  -0.080% stored     0->   15 m3 J1 5.45 C3 0.900 | identical .out
+  SLOT         EXPLICIT      stock   9.099% stored     0->   15 m3 J1 10.53 C3 2.132 | patched   9.099% stored     0->   15 m3 J1 10.53 C3 2.132 | identical .out
+  SLOT         SEMI_IMPLICIT stock  -0.072% stored     0->   15 m3 J1 5.53 C3 0.900 | patched  -0.072% stored     0->   15 m3 J1 5.53 C3 0.900 | identical .out
+  DYNAMIC_SLOT EXPLICIT      stock   0.528% stored     0->   15 m3 J1 16.00 C3 2.191 | patched   0.528% stored     0->   15 m3 J1 16.00 C3 2.191 | identical .out
+  DYNAMIC_SLOT SEMI_IMPLICIT stock  -0.098% stored     0->   15 m3 J1 5.53 C3 0.900 | patched  -0.098% stored     0->   15 m3 J1 5.53 C3 0.900 | identical .out
+== started full, 1 s
+  EXTRAN       EXPLICIT      stock   0.000% stored    85->   85 m3 J1 7.50 C3 0.900 | patched   0.000% stored    85->   85 m3 J1 7.50 C3 0.900 | identical .out
+  EXTRAN       SEMI_IMPLICIT stock  -0.008% stored    85->   85 m3 J1 7.45 C3 0.900 | patched  -0.008% stored    85->   85 m3 J1 7.45 C3 0.900 | identical .out
+  SLOT         EXPLICIT      stock  -0.195% stored    85->   92 m3 J1 7.44 C3 0.900 | patched  -0.195% stored    85->   92 m3 J1 7.44 C3 0.900 | identical .out
+  SLOT         SEMI_IMPLICIT stock  -0.216% stored    85->   93 m3 J1 7.44 C3 0.900 | patched  -0.216% stored    85->   93 m3 J1 7.44 C3 0.900 | identical .out
+  DYNAMIC_SLOT EXPLICIT      stock  -0.597% stored    85->  108 m3 J1 7.44 C3 0.900 | patched  -0.015% stored    85->   85 m3 J1 7.44 C3 0.900 | differs
+  DYNAMIC_SLOT SEMI_IMPLICIT stock  -0.618% stored    85->  109 m3 J1 7.44 C3 0.900 | patched  -0.032% stored    85->   86 m3 J1 7.44 C3 0.900 | differs

@@ -1,0 +1,8 @@
+imbalance m3 (in - out - stored), 1 s steps
+00:00:10 EXTR/EXPL     0 | SLOT/EXPL    -3 | SLOT/SEMI    -3 | DYNA/EXPL    -3 | DYNA/SEMI    -3
+00:00:30 EXTR/EXPL     0 | SLOT/EXPL    -8 | SLOT/SEMI    -8 | DYNA/EXPL    -9 | DYNA/SEMI    -9
+00:01:00 EXTR/EXPL    -1 | SLOT/EXPL    -3 | SLOT/SEMI   -13 | DYNA/EXPL    -7 | DYNA/SEMI   -15
+00:02:00 EXTR/EXPL     0 | SLOT/EXPL    -4 | SLOT/SEMI   -21 | DYNA/EXPL   -11 | DYNA/SEMI   -25
+00:05:00 EXTR/EXPL     0 | SLOT/EXPL    -8 | SLOT/SEMI   -25 | DYNA/EXPL   -14 | DYNA/SEMI   -26
+full 4 h, 5 s steps, junctions started at the outfall level (101 m): continuity %
+EXTR/EXPL   0.000% (0 m3) | SLOT/EXPL  -0.195% (-7 m3) | SLOT/SEMI  -0.208% (-8 m3) | DYNA/EXPL  -0.608% (-24 m3) | DYNA/SEMI  -0.621% (-24 m3)

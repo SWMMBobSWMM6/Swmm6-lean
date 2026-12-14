@@ -1,0 +1,119 @@
+Part 1. Force mains, EXPLICIT, deck step
+  EPA/Small_Pump_FM.inp                                          SLOT         clean 45.854%  patched 0.063%
+  EPA/Small_Pump_FM.inp                                          DYNAMIC_SLOT clean 49.742%  patched 0.271%
+  Hydraulics/pump_exam.inp                                       SLOT         clean 59.273%  patched 0.283%
+  Hydraulics/pump_exam.inp                                       DYNAMIC_SLOT clean 62.951%  patched -177.965%
+  Simon_EPA/Session67_EPANET_SWMM Hazen Williams comparison.inp  SLOT         clean 48.627%  patched -1.455%
+  Simon_EPA/Session67_EPANET_SWMM Hazen Williams comparison.inp  DYNAMIC_SLOT clean 46.353%  patched -27.428%
+Part 2. Corpus regression, EXPLICIT, deck step
+  runs within 0.05 points: 402; changed: 107
+  Training/Exercise1_small_pump_fm_model.inp                     SLOT         clean -25744.048%  patched -131615.113%
+  OWA_ROUTING/routing_allow_ponding.inp                          DYNAMIC_SLOT clean -673.804%  patched -768.301%
+  OpenSWMM_Code_Review_2026/6-api/API-12-max-route-step-returns-min/API-12_variable-step.inp SLOT         clean -605.082%  patched -605.254%
+  OWA_ROUTING/routing_allow_ponding.inp                          SLOT         clean -465.57%  patched -620.784%
+  Orifices/bottom_vs_side_orifice_test.inp                       SLOT         clean -167.978%  patched -3.689%
+  Hydraulics/10000FootSurchargeDepth.inp                         DYNAMIC_SLOT clean 89.55%  patched -5.57%
+  Hydraulics/10000FootSurchargeDepth.inp                         SLOT         clean 88.387%  patched timeout%
+  Hydraulics/pump_exam.inp                                       DYNAMIC_SLOT clean 62.951%  patched timeout%
+  EPA/Small_Pump_FM.inp                                          DYNAMIC_SLOT clean 49.742%  patched 0.271%
+  SWMM5_NCIMM/Small_Pump_FM.inp                                  DYNAMIC_SLOT clean 49.742%  patched 0.271%
+  Simon_EPA/Session67_EPANET_SWMM Hazen Williams comparison.inp  SLOT         clean 48.627%  patched -1.455%
+  Simon_EPA/Session67_EPANET_SWMM Hazen Williams comparison.inp  DYNAMIC_SLOT clean 46.353%  patched -27.428%
+  EPA/Small_Pump_FM.inp                                          SLOT         clean 45.854%  patched 0.063%
+  SWMM5_NCIMM/Small_Pump_FM.inp                                  SLOT         clean 45.854%  patched 0.063%
+  NCIMM_ROUTING/FM_OFFSET_ISSUE.inp                              DYNAMIC_SLOT clean 28.224%  patched 6.419%
+  NCIMM_ROUTING/FM_OFFSET_ISSUE.inp                              SLOT         clean 24.055%  patched 6.233%
+  OWA_ROUTING/routing_inertial_full.inp                          SLOT         clean 23.853%  patched 36.659%
+  OWA_ROUTING/routing_inertial_full.inp                          DYNAMIC_SLOT clean 23.397%  patched 27.502%
+  OWA_ROUTING/routing_inertial_partial.inp                       DYNAMIC_SLOT clean 23.172%  patched 25.491%
+  OWA_ROUTING/routing_cms_units.inp                              DYNAMIC_SLOT clean 22.737%  patched 27.386%
+  OWA_ROUTING/routing_outfall_gated.inp                          SLOT         clean 22.391%  patched 35.789%
+  OWA_ROUTING/test1.inp                                          SLOT         clean 22.391%  patched 35.789%
+  OWA_ROUTING/routing_surcharge_extran.inp                       SLOT         clean 22.391%  patched 35.789%
+  OWA_ROUTING/routing_cms_units.inp                              SLOT         clean 22.255%  patched 36.997%
+  OWA_ROUTING/routing_inertial_partial.inp                       SLOT         clean 21.989%  patched 36.006%
+  OWA_ROUTING/routing_outfall_gated.inp                          DYNAMIC_SLOT clean 21.605%  patched 27.245%
+  OWA_ROUTING/test1.inp                                          DYNAMIC_SLOT clean 21.605%  patched 27.245%
+  OWA_ROUTING/routing_surcharge_extran.inp                       DYNAMIC_SLOT clean 21.605%  patched 27.245%
+  OWA_ROUTING/routing_init_flow.inp                              SLOT         clean 21.43%  patched 35.961%
+  OWA_ROUTING/routing_init_flow.inp                              DYNAMIC_SLOT clean 19.293%  patched 26.7%
+  NCIMM_Training/Session_4_50_Examples/Session14_usgs_miami.inp  SLOT         clean 18.996%  patched -3.803%
+  Training/Exercise4_usgs_miami.inp                              SLOT         clean 18.996%  patched -3.803%
+  OWA_ROUTING/routing_normal_froude.inp                          DYNAMIC_SLOT clean 18.856%  patched 18.908%
+  OWA_ROUTING/routing_culvert_codes.inp                          SLOT         clean 17.027%  patched 14.291%
+  NCIMM_Training/Session_4_50_Examples/Session28_One_Sub_Pump_Model.inp SLOT         clean 13.622%  patched 18.147%
+  Hydraulics/One_Sub_Pump_Model.inp                              SLOT         clean 13.622%  patched 18.147%
+  OWA_ROUTING/routing_culvert_codes.inp                          DYNAMIC_SLOT clean 13.575%  patched 22.295%
+  NCIMM_ROUTING/Existing System 2008.inp                         DYNAMIC_SLOT clean -13.216%  patched -13.364%
+  Training/Exercise3_Clocktime_Pump_Rules.inp                    SLOT         clean -11.64%  patched None%
+  NCIMM_Training/Session_4_50_Examples/Session43_Clocktime_Pump_Rules.inp SLOT         clean -11.64%  patched None%
+  Training/Exercise3_Clocktime_Pump_Rules.inp                    DYNAMIC_SLOT clean -11.409%  patched None%
+  NCIMM_Training/Session_4_50_Examples/Session43_Clocktime_Pump_Rules.inp DYNAMIC_SLOT clean -11.409%  patched None%
+  OWA_ROUTING/routing_normal_froude.inp                          SLOT         clean 11.208%  patched 18.067%
+  Hydraulics/simple_two_pump_model.inp                           DYNAMIC_SLOT clean -10.557%  patched -11.329%
+  NCIMM_ROUTING/Existing System 2008.inp                         SLOT         clean -8.476%  patched -8.596%
+  Hydrology/miami_usgs_rdii_runon.inp                            SLOT         clean 4.99%  patched 6.798%
+  LEW_update_v5115/Engine_Change_3.inp                           SLOT         clean -4.226%  patched -4.644%
+  NCIMM_ROUTING/small_si_transects.inp                           SLOT         clean 4.047%  patched 8.113%
+  OWA_ROUTING/routing_skip_steady.inp                            DYNAMIC_SLOT clean 3.8%  patched 1.77%
+  LEW_update_v5115/Engine_Change_3.inp                           DYNAMIC_SLOT clean -2.543%  patched -8.197%
+  Training/Exercise1_small_pump_fm_model.inp                     DYNAMIC_SLOT clean 1.835%  patched 33.284%
+  OWA_ROUTING/routing_skip_steady.inp                            SLOT         clean 1.421%  patched 2.761%
+  Hydraulics/looped_fm.inp                                       SLOT         clean -1.379%  patched -41.946%
+  NCIMM_ROUTING/outletdividers.inp                               SLOT         clean -1.369%  patched -1.251%
+  Hydraulics/PID extran_master_swmm34_example_SW5.inp            DYNAMIC_SLOT clean -1.233%  patched None%
+  Hydraulics/PID extran_master_swmm34_example_SW5.inp            SLOT         clean -1.203%  patched None%
+  NCIMM_ROUTING/outletdividers.inp                               DYNAMIC_SLOT clean 0.967%  patched 1.621%
+  AD_SSF/ForceMains.inp                                          DYNAMIC_SLOT clean 0.79%  patched 0.687%
+  EPA/High_Low_Flow.inp                                          SLOT         clean -0.783%  patched None%
+  Training/Exercise3_looped_example_1.inp                        DYNAMIC_SLOT clean 0.766%  patched 0.669%
+  NCIMM_Training/Session_4_50_Examples/Session53_looped_example_1.inp DYNAMIC_SLOT clean 0.766%  patched 0.669%
+  EPA/High_Low_Flow.inp                                          DYNAMIC_SLOT clean -0.764%  patched None%
+  EPA/master_extran_with_storage.inp                             SLOT         clean -0.762%  patched None%
+  EPA/master_extran_with_storage.inp                             DYNAMIC_SLOT clean -0.761%  patched None%
+  Training/Exercise1_InflowOrificeRule.inp                       SLOT         clean -0.732%  patched None%
+  Training/Exercise1_InflowOrificeRule.inp                       DYNAMIC_SLOT clean -0.726%  patched None%
+  Simon_EPA/Session61_Cycling_pumps.inp                          SLOT         clean -0.726%  patched None%
+  Simon_EPA/Session61_Cycling_pumps.inp                          DYNAMIC_SLOT clean -0.723%  patched None%
+  AD_SSF/Siphon.inp                                              DYNAMIC_SLOT clean 0.677%  patched 0.091%
+  LEW_update_v5113/739300withStorage.inp                         DYNAMIC_SLOT clean -0.644%  patched -0.876%
+  Hydrology/miami_usgs_rdii_runon.inp                            DYNAMIC_SLOT clean 0.508%  patched -0.087%
+  EPA/air_release_valve.inp                                      SLOT         clean -0.478%  patched -3777.22%
+  EPA/Sewer Model.inp                                            DYNAMIC_SLOT clean 0.439%  patched 0.734%
+  EPA/air_release_valve.inp                                      DYNAMIC_SLOT clean 0.401%  patched 1.466%
+  Training/Exercise8_Interceptor.inp                             DYNAMIC_SLOT clean 0.36%  patched timeout%
+  EPA/5_H&H_Elements(1).inp                                      DYNAMIC_SLOT clean 0.314%  patched 0.114%
+  Hydraulics/5_H&H_Elements.inp                                  DYNAMIC_SLOT clean 0.314%  patched 0.114%
+  NCIMM_Training/Session_4_50_Examples/Session66_InfoSewer_ICM.inp DYNAMIC_SLOT clean -0.305%  patched 5.986%
+  Training/Exercise3_looped_example_1.inp                        SLOT         clean 0.252%  patched 38.252%
+  NCIMM_Training/Session_4_50_Examples/Session53_looped_example_1.inp SLOT         clean 0.252%  patched 38.252%
+  OWA_USER/user1_gothic.inp                                      DYNAMIC_SLOT clean -0.251%  patched -0.071%
+  NCIMM_Training/Session_4_50_Examples/Session28_One_Sub_Pump_Model.inp DYNAMIC_SLOT clean -0.23%  patched 18.41%
+  Hydraulics/One_Sub_Pump_Model.inp                              DYNAMIC_SLOT clean -0.23%  patched 18.41%
+  EPA_PYSWMM_Additions/EPA_nrtestsuite_v2.5.0-dev/revisions/CoS-Reduced-Inlets.inp DYNAMIC_SLOT clean 0.202%  patched 3.816%
+  OWA_ROUTING/test3.inp                                          DYNAMIC_SLOT clean -0.161%  patched -0.231%
+  OpenSWMM_Code_Review_2026/2-conceptual/CON-01-surcharged-storage-volume-pinned/CON-01_slot-tank.inp DYNAMIC_SLOT clean 0.104%  patched -0.035%
+  OpenSWMM_Code_Review_2026/2-conceptual/CON-01-surcharged-storage-volume-pinned/CON-01_slot-tank.inp SLOT         clean 0.1%  patched -0.02%
+  Semi_Real_Models/43a_H&H_Elements(2).inp                       SLOT         clean -0.077%  patched 0.073%
+  Semi_Real_Models/43a_H&H_Elements(1).inp                       SLOT         clean -0.077%  patched 0.073%
+  Semi_Real_Models/43a_H&H_Elements.inp                          SLOT         clean -0.077%  patched 0.073%
+  OWA_USER/user1_gothic.inp                                      SLOT         clean -0.07%  patched -0.148%
+  OWA_USER/user1_horiz_ellipse_varied.inp                        DYNAMIC_SLOT clean 0.043%  patched 0.219%
+  Simon_EPA/Session66_InfoSewer_ICM.inp                          SLOT         clean -0.041%  patched 0.698%
+  EPA/5_H&H_Elements(1).inp                                      SLOT         clean -0.038%  patched -0.332%
+  Hydraulics/5_H&H_Elements.inp                                  SLOT         clean -0.038%  patched -0.332%
+  EPA/extran1_catenary.inp                                       DYNAMIC_SLOT clean -0.026%  patched 0.072%
+  NCIMM_Training/Session_4_50_Examples/Session14_usgs_miami.inp  DYNAMIC_SLOT clean -0.025%  patched 0.745%
+  Training/Exercise4_usgs_miami.inp                              DYNAMIC_SLOT clean -0.025%  patched 0.745%
+  OpenSWMM_Code_Review_2026/3-boundary/BND-20-summary-nan-without-routing-step/BND-20_no-step.inp DYNAMIC_SLOT clean -0.022%  patched 0.418%
+  OWA_USER/user1.inp                                             DYNAMIC_SLOT clean 0.015%  patched 0.308%
+  Viewer-Demo-Results/user1.inp                                  DYNAMIC_SLOT clean 0.015%  patched 0.308%
+  Simon_EPA/Session66_InfoSewer_ICM.inp                          DYNAMIC_SLOT clean 0.011%  patched 1.347%
+  Hydrology/Horton_Continuous_Model.inp                          SLOT         clean 0.005%  patched 0.352%
+  LEW_CHI_SWMM5.2/Tests_CHI/Example7-Inlets.inp                  DYNAMIC_SLOT clean 0.004%  patched -5.252%
+  LEW_CHI_SWMM5.2/Tests_CHI/Example7-Inlets.inp                  SLOT         clean 0.003%  patched 0.5%
+  Simple Test Models/swmm5_60s_dwell_control_test_hydraulic.inp  SLOT         clean 0.0%  patched 0.241%
+  Simple Test Models/swmm5_60s_dwell_control_test_hydraulic.inp  DYNAMIC_SLOT clean 0.0%  patched 0.241%
+# Summary (Part 2): 518 runs that finished clean; 402 within 0.05 points; of 107 moved: 28 better, 62 worse,
+# 17 no result = 14 ERROR 14 (routing diverged, NaN head; EXTRAN example network copies) + 3 timeouts (20 s).
+# 11 runs within 1% clean go above 1% patched. The patch is a diagnosis, not a fix.

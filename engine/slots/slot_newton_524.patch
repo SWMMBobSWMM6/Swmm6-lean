@@ -1,0 +1,27 @@
+--- a/src/solver/dynwave.c	2026-12-09 19:56:40.282922853 +0500
++++ b/src/solver/dynwave.c	2026-12-13 15:39:26.039452330 +0500
+@@ -696,6 +696,24 @@
+         dy = dV / surfArea;
+         yNew = yOld + dy;
+ 
++        // --- S6-10 fix candidate: a junction sealed above its crown for the
++        //     whole step under SLOT books only the slot's storage, so take a
++        //     Newton step on As*(y - yOld) - dV(y) instead of using the
++        //     MinSurfArea floor
++        if ( SurchargeMethod == SLOT && Node[i].type == JUNCTION && !isPonded &&
++             yCrown > 0.0 && yOld > yCrown && yLast > yCrown )
++        {
++            double as  = MAX(Xnode[i].newSurfArea, 0.0);
++            double jac = as + 0.5 * dt * Xnode[i].sumdqdh;
++            // --- a junction with no slot at all stores nothing above the
++            //     crown; keep the stock rule there
++            if ( as > 0.0 && jac > 0.0 )
++            {
++                yNew = yLast + (dV - as * (yLast - yOld)) / jac;
++                if ( yNew < yCrown ) yNew = yCrown - FUDGE;
++            }
++        }
++
+         // --- save non-ponded surface area for use in surcharge algorithm
+         if ( !isPonded ) Xnode[i].oldSurfArea = surfArea;
+ 

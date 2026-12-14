@@ -1,0 +1,40 @@
+diff --git a/src/engine/hydraulics/DynamicWave.cpp b/src/engine/hydraulics/DynamicWave.cpp
+index a5b3e45f..0a3206b7 100644
+--- a/src/engine/hydraulics/DynamicWave.cpp
++++ b/src/engine/hydraulics/DynamicWave.cpp
+@@ -308,7 +308,7 @@ void DWSolver::applyDPSGeometry(SimulationContext& ctx) {
+         // for the increment computation; the As decrement comes from a
+         // negative dhs in that case, which the clamp below handles.
+         const double hs_iter = (yMid > yf) ? (yMid - yf) : 0.0;
+-        const double hs_prev = dps_.hs_prev_iter[uci];
++        const double hs_prev = (dps_.hs_prev_iter[uci] < 0.0) ? hs_iter : dps_.hs_prev_iter[uci];
+         const double dhs = hs_iter - hs_prev;
+ 
+         // Dynamic slot top width — Eq. 19 inverted: T_s = g·A_C·P²/c_pT².
+@@ -603,7 +603,11 @@ void DWSolver::updateDPSState(SimulationContext& ctx, double dt) {
+             dps_.P_hat[uci] = dps_.P_hat_0[uci];
+             dps_.As[uci] = 0.0;
+             dps_.hs[uci] = 0.0;
+-            dps_.hs_prev_iter[uci] = 0.0;
++            // Datum for the next episode: the crown if the conduit has drained, or the
++            // head it holds now if it is still above the crown with no slot area (a
++            // conduit seeded at a surcharged start). Resetting to 0 in the second case
++            // booked T_s_target * P^2 * hs of slot area on the next pass with no water.
++            dps_.hs_prev_iter[uci] = std::max(depth_mid_[uj] - yf, 0.0);
+         }
+ 
+         dps_.surcharged[uci] = now_surcharged ? 1 : 0;
+@@ -976,7 +980,12 @@ void DWSolver::init(int n_nodes, int n_links, const XSectGroups& groups,
+             dps_.P[uci] = dps_.P_hat[uci] = dps_.P_hat_0[uci];
+             dps_.As[uci] = 0.0;
+             dps_.hs[uci] = 0.0;
+-            dps_.hs_prev_iter[uci] = 0.0;
++            // Not yet seeded: the first geometry pass takes the surcharge head the
++            // conduit starts with as its datum, so slot area accumulates only from
++            // head changes that node continuity moved water for. The initial stored
++            // volume books the closed section only; seeding at 0 instead booked
++            // T_s_target * P_hat_0^2 * hs of slot area that no water filled.
++            dps_.hs_prev_iter[uci] = -1.0;
+ 
+             // T_s_target = g · A_C / c_pT².  This is the slot top width at
+             // steady-state (P = 1) and follows directly from inverting Eq. 19

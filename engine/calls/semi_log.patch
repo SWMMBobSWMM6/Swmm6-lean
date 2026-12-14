@@ -1,0 +1,14 @@
+--- a/src/engine/hydraulics/DynamicWave.cpp   (swmm6_rel ec9f139f)
++++ b/src/engine/hydraulics/DynamicWave.cpp
+@@ setNodeDepth, SEMI_IMPLICIT branch, after line 4776 @@
+         y_new = y_last + (a_node * (y_old - y_last) + dv_eff) / denom;
++        if (std::getenv("SEMI_LOG"))
++            std::fprintf(stderr, "SEMI %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g %d %.17g %.17g\n",
++                         surf_area, phi, dt, xnode_.sumdqdh[ui], y_old, y_last, dV, dQ,
++                         nodes.storage_area[ui] == 0.0 ? 1 : 0, min_surf_area_, y_new);
+@@ Anderson block, after the dr2 > 1e-30 branch (line 4318) @@
+                     // else: keep g_k (standard Picard result from setNodeDepth)
+                 }
++                if (std::getenv("SEMI_LOG"))
++                    std::fprintf(stderr, "AA %.17g %.17g %.17g %.17g %.17g\n", g_k, aa_g_prev_[ui], r_k,
++                                 r_km1, nodes.depth[ui]);

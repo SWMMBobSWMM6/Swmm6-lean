@@ -1,0 +1,4 @@
+name = "Swmm6"
+defaultTargets = ["Swmm6"]
+[[lean_lib]]
+name = "Swmm6"

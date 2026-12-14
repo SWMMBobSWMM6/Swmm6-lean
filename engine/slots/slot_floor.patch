@@ -1,0 +1,19 @@
+diff --git a/src/engine/hydraulics/DynamicWave.cpp b/src/engine/hydraulics/DynamicWave.cpp
+index a5b3e45f..623dcac8 100644
+--- a/src/engine/hydraulics/DynamicWave.cpp
++++ b/src/engine/hydraulics/DynamicWave.cpp
+@@ -4425,8 +4425,13 @@ void DWSolver::setNodeDepth(SimulationContext& ctx, int node_idx, double dt, int
+     // below takes over, as for EXTRAN.
+     const bool tpa_sealed =
+         surcharge_method == SurchargeMethod::TPA && !is_ponded && yCrown > 0.0 && y_last > yCrown;
++    // S6-10 test patch: a junction above its crown under a slot books only the slot's
++    // storage, so the floor would move its depth for water it never books.
++    const bool slot_sealed = (surcharge_method == SurchargeMethod::SLOT ||
++                              surcharge_method == SurchargeMethod::DYNAMIC_SLOT) &&
++                             !is_ponded && yCrown > 0.0 && y_last > yCrown;
+     if (t.is_virtual == 0 && nodes.storage_area[ui] == 0.0 &&
+-        !(tpa_sealed && node_continuity == NodeContinuity::SEMI_IMPLICIT))
++        !(tpa_sealed && node_continuity == NodeContinuity::SEMI_IMPLICIT) && !slot_sealed)
+         surf_area = std::max(surf_area, min_surf_area_);
+     else if (t.is_virtual != 0 && nodes.lat_flow[ui] != 0.0 && ui < vj_wet_floor_.size())
+         surf_area = std::max(surf_area, vj_wet_floor_[ui]);
