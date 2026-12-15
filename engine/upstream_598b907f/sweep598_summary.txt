@@ -1,0 +1,44 @@
+== stock 94c5 -> stock 598b (what Caleb changed)
+SLOT         EXPLICIT      n 258 better  14 worse   8 same 231 10%+->under1%  0 under1%->over1%  1 no result 5
+     worse: OWA_EXTRAN/EXAM2_WITH_TIDE_SW5.inp 0.689% -> 12.05%
+     worse: NCIMM_ROUTING/Existing System 2008.inp -6.914% -> -7.319%
+     worse: Viewer-Demo-Results/extran8a.inp -1.006% -> 1.287%
+SLOT         SEMI_IMPLICIT n 258 better  15 worse   7 same 232 10%+->under1%  1 under1%->over1%  3 no result 4
+     worse: OWA_EXTRAN/EXAM2_WITH_TIDE_SW5.inp 0.697% -> 12.057%
+     worse: Hydraulics/5000_Links_linear_links.inp -3.043% -> -6.235%
+     worse: NCIMM_ROUTING/Existing System 2008.inp -7.288% -> -7.695%
+DYNAMIC_SLOT EXPLICIT      n 258 better  14 worse  11 same 229 10%+->under1%  0 under1%->over1%  1 no result 4
+     worse: OWA_EXTRAN/EXAM2_WITH_TIDE_SW5.inp 0.693% -> 12.053%
+     worse: NCIMM_ROUTING/Existing System 2008.inp -1.064% -> -6.98%
+     worse: Hydraulics/5000_Links_linear_links.inp 1.217% -> -1.991%
+DYNAMIC_SLOT SEMI_IMPLICIT n 258 better  13 worse  11 same 231 10%+->under1%  0 under1%->over1%  4 no result 3
+     worse: OWA_EXTRAN/EXAM2_WITH_TIDE_SW5.inp 0.7% -> 12.06%
+     worse: NCIMM_ROUTING/Existing System 2008.inp -1.403% -> -7.338%
+     worse: Hydraulics/5000_Links_linear_links.inp 0.142% -> -3.102%
+== stock 598b -> v2 598b
+SLOT         EXPLICIT      n 258 better  28 worse  15 same 212 10%+->under1% 14 under1%->over1%  3 no result 3
+     worse: EPA/air_release_valve.inp -0.487% -> -5.232%
+     worse: OWA_ROUTING/routing_skip_steady.inp 1.421% -> 4.408%
+     worse: LEW_update_v5115/Engine_Change_3.inp -3.4% -> -4.212%
+SLOT         SEMI_IMPLICIT n 258 better  15 worse  18 same 221 10%+->under1%  0 under1%->over1%  3 no result 4
+     worse: NCIMM_ROUTING/FM_OFFSET_ISSUE.inp -2.675% -> 6.452%
+     worse: Matt_Anderson_Teams/Storage units vs junctions for surcharged conduits.inp 0.152% -> 3.24%
+     worse: OWA_EXTRAN/exam1_negative_flow_examples.inp 0.115% -> 1.788%
+DYNAMIC_SLOT EXPLICIT      n 258 better  41 worse  18 same 195 10%+->under1% 14 under1%->over1%  1 no result 4
+     worse: Hydraulics/simple_two_pump_model.inp -10.557% -> -12.438%
+     worse: LEW_update_v5113/Jutras2_v12.inp 0.196% -> 1.17%
+     worse: Training/Exercise4_usgs_miami.inp -0.025% -> -0.509%
+DYNAMIC_SLOT SEMI_IMPLICIT n 258 better  22 worse  21 same 211 10%+->under1%  0 under1%->over1%  5 no result 4
+     worse: NCIMM_ROUTING/FM_OFFSET_ISSUE.inp 1.188% -> 9.944%
+     worse: NCIMM_ROUTING/outletdividers.inp 0.451% -> 1.735%
+     worse: EPA/air_release_valve.inp -0.008% -> 1.088%
+== v2 94c5 -> v2 598b
+SLOT         EXPLICIT      n 258 better   0 worse   0 same   0 10%+->under1%  0 under1%->over1%  0 no result 258
+SLOT         SEMI_IMPLICIT n 258 better   0 worse   0 same   0 10%+->under1%  0 under1%->over1%  0 no result 258
+DYNAMIC_SLOT EXPLICIT      n 258 better   0 worse   0 same   0 10%+->under1%  0 under1%->over1%  0 no result 258
+DYNAMIC_SLOT SEMI_IMPLICIT n 258 better   0 worse   0 same   0 10%+->under1%  0 under1%->over1%  0 no result 258
+== decks with |error| > 1%
+SLOT         EXPLICIT      stock94c5  60  stock598b  60  v2-598b  47
+SLOT         SEMI_IMPLICIT stock94c5  49  stock598b  47  v2-598b  44
+DYNAMIC_SLOT EXPLICIT      stock94c5  60  stock598b  60  v2-598b  42
+DYNAMIC_SLOT SEMI_IMPLICIT stock94c5  43  stock598b  43  v2-598b  40

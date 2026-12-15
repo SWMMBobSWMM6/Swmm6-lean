@@ -1,0 +1,9 @@
+00:10:00 epa    Initial Stored Volume .... 4.959 1.616| Continuity Error (%) ..... -87.934|
+00:10:00 new    Initial Stored Volume .... 4.959 1.616| Continuity Error (%) ..... -87.934|
+00:10:00 s598   Initial Stored Volume .... 9.917 3.232| Continuity Error (%) ..... 1.015|
+02:00:00 epa    Initial Stored Volume .... 4.959 1.616| Continuity Error (%) ..... -8.241|
+02:00:00 new    Initial Stored Volume .... 4.959 1.616| Continuity Error (%) ..... -8.239|
+02:00:00 s598   Initial Stored Volume .... 9.917 3.232| Continuity Error (%) ..... 9.219|
+08:00:00 epa    Initial Stored Volume .... 4.959 1.616| Continuity Error (%) ..... 0.733|
+08:00:00 new    Initial Stored Volume .... 4.959 1.616| Continuity Error (%) ..... 0.733|
+08:00:00 s598   Initial Stored Volume .... 9.917 3.232| Continuity Error (%) ..... 12.089|

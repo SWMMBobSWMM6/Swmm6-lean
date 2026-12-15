@@ -8,22 +8,30 @@
 - Trust base: the Lean kernel. No `sorry`, no `native_decide`. `#print axioms` (`check_axioms.lean`) shows only `propext`, `Classical.choice` and `Quot.sound` for all 172 theorems.
 - Build: `lake build` (about 40 s); `lake env lean check_axioms.lean` prints the axioms of every theorem
 
-## Status at OpenSWMM 94c5bb9e (14 December 2026)
+## Status at OpenSWMM 598b907f (15 December 2026)
 
-The findings were made at `ec9f139f` and rechecked at `94c5bb9e`, after 175 more commits.
+The findings were made at `ec9f139f`. They were rechecked at `94c5bb9e` (175 commits later) and again at `598b907f` (14 commits after that).
 
-| Finding | At 94c5bb9e | Measured |
+| Finding | At 598b907f | Measured |
 |---|---|---|
-| S6-3, conduit started above its crown | Fixed upstream (e686a129) | chain started full: DYNAMIC_SLOT −0.608% to −0.013%, SLOT −0.195% to 0.001% |
-| S6-1, EXPLICIT at long steps | Fixed for variable step (PR #245) | SLOT EXPLICIT, 20 s, VARIABLE_STEP 0.75: 4.628% to −0.077%; fixed steps unchanged |
-| S6-10, MIN_SURFAREA floor under SLOT | Open | force mains, SLOT EXPLICIT: 45.854 / 59.292 / 49.135%; with `engine/slots/s6_open_v2_on_94c5bb9e.patch` 0.305 / 0.518 / 0.000% |
-| S6-12/13, dynamic slot end credit | Open | outletdividers DYNAMIC_SLOT EXPLICIT 0.967% to 0.441% with the patch (SEMI_IMPLICIT 0.451% to 1.735%) |
-| S6-11, SLOT hot start | Changed; follows S6-10 | 27 of 49 decks now restart with more slot water than was saved; with the S6-10 patch the median gap is 0.00% |
-| S6-9, unwritable SAVE HOTSTART path | Open | exit 12, report lost |
+| S6-3: conduit started above its crown | Fixed upstream (e686a129; the opening rule was rewritten in 598b907f) | Chain started full: DYNAMIC_SLOT −0.608% to −0.013%, SLOT −0.195% to 0.001% |
+| S6-1: EXPLICIT at long steps | Fixed for variable step (PR #245) | SLOT EXPLICIT, 20 s, VARIABLE_STEP 0.75: 4.628% to −0.077%; fixed steps unchanged |
+| S6-7: virtual junctions under SEMI_IMPLICIT | Fixed upstream (bd3be254, issue #268, which cites this repo) | VJ chain under a 101 m outfall: +0.637% to −0.011% |
+| S6-11: SLOT hot start | Mostly fixed upstream (598b907f) | 49 decks: median restart continuity 0.820% stock, 0.097% with the S6-10 patch; 4 decks still restart with more water than was saved |
+| S6-10: MIN_SURFAREA floor under SLOT | Open (DynamicWave.cpp:4662) | Force mains, SLOT EXPLICIT: 45.854 / 59.278 / 49.135%; with `engine/slots/s6_open_v2_on_94c5bb9e.patch` (applies cleanly at 598b907f) 0.305 / 0.447 / 0.000% |
+| S6-12/13: dynamic slot end credit | Open (DynamicWave.cpp:361) | outletdividers DYNAMIC_SLOT EXPLICIT: 0.967%, and 0.441% with the patch (SEMI_IMPLICIT 0.451% to 1.735%) |
+| S6-9: unwritable SAVE HOTSTART path | Open | Exit 12, report lost |
 
-On the 258-deck corpus sample the v2 patch makes SLOT EXPLICIT 27 decks better and 15 worse, with 14 going from over 10% to under 1%, and DYNAMIC_SLOT EXPLICIT 39 better and 19 worse; under SEMI_IMPLICIT it is a wash. v2 leaves junctions with an orifice, weir or outlet on the stock update: the first version sent One_Sub_Pump_Model from 1.477% to −11.691% by letting an orifice-fed junction oscillate on the slot's area alone.
+v2 at 598b907f, on the 258-deck corpus sample:
+- **SLOT EXPLICIT:** 28 decks better and 15 worse. 14 go from over 10% to under 1%, and decks over 1% fall from 60 to 47.
+- **DYNAMIC_SLOT EXPLICIT:** 41 better and 18 worse. Again 14 go from over 10% to under 1%, and decks over 1% fall from 60 to 42.
+- **SEMI_IMPLICIT:** about even.
 
-Details, scripts and CSV files: `engine/upstream_94c5bb9e/`.
+v2 leaves junctions with an orifice, weir or outlet on the stock update. The first version sent One_Sub_Pump_Model from 1.477% to −11.691% by letting an orifice-fed junction oscillate on the slot's area alone.
+
+New at 598b907f: the ledger now opens with the volume the first step holds. That is right at the first step: EXAM2_WITH_TIDE at 10 minutes goes from −87.934% (EPA 5.2.4 as well) to 1.015%. It also exposes a term that the old opening hid. A tidal outfall's stage sets conduit storage that no flow books, so the same deck reads 12.089% at 8 h, against 0.733% under 5.2.4, where the two errors cancel.
+
+Details, scripts and CSV files: `engine/upstream_598b907f/` and `engine/upstream_94c5bb9e/`.
 
 ## Example files (`examples/`)
 
@@ -125,7 +133,7 @@ Claude (Anthropic, Opus 5.5) read the OpenSWMM 6 and EPA 5.2.4 source, wrote the
 
 The Lean files, scripts, decks written here, documents and app: MIT License, Copyright (c) 2026 Robert Dickinson. See [LICENSE](LICENSE). The OpenSWMM patches and quoted OpenSWMM source lines are not covered by it; they stay under Apache-2.0, as below.
 
-OpenSWMM Engine: Copyright 2026 HydroCouple Developers, licensed under the Apache License, Version 2.0. See [LICENSES/Apache-2.0-OpenSWMM.txt](LICENSES/Apache-2.0-OpenSWMM.txt) and [NOTICE](NOTICE). Source: https://github.com/HydroCouple/openswmm.engine, branch `swmm6_rel`, commits `ec9f139f` and `94c5bb9e`. The `*.patch` files under `engine/` modify OpenSWMM source files and stay under Apache-2.0. Portions of OpenSWMM and all of EPA SWMM 5.2.4 derive from the USEPA Storm Water Management Model, which is in the public domain under 17 USC § 105. Neither the USEPA nor HydroCouple endorses this repository.
+OpenSWMM Engine: Copyright 2026 HydroCouple Developers, licensed under the Apache License, Version 2.0. See [LICENSES/Apache-2.0-OpenSWMM.txt](LICENSES/Apache-2.0-OpenSWMM.txt) and [NOTICE](NOTICE). Source: https://github.com/HydroCouple/openswmm.engine, branch `swmm6_rel`, commits `ec9f139f`, `94c5bb9e` and `598b907f`. The `*.patch` files under `engine/` modify OpenSWMM source files and stay under Apache-2.0. Portions of OpenSWMM and all of EPA SWMM 5.2.4 derive from the USEPA Storm Water Management Model, which is in the public domain under 17 USC § 105. Neither the USEPA nor HydroCouple endorses this repository.
 
 Thanks to Caleb Buahin and the OpenSWMM team for the engine, and for fixing S6-3 on 11 December 2026.
 
