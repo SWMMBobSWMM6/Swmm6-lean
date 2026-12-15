@@ -47,7 +47,7 @@ The four force-main and divider decks come from Bob's corpus, [SWMMBobSWMM6/1729
 
 ## Findings app (`app/`)
 
-`app/index.html` is a single-page reader of the sixteen findings (S6-1 to S6-16): source lines, Lean theorems, measured runs, charts, calculators of the proved formulas, and an essay, also as `app/swmm6-slot-findings.docx`. `app/swmm6-slot-findings.md` is the technical summary. The full write-up is `docs/SWMM6 Lean Findings.docx`.
+`app/index.html` is a single-page reader of the seventeen findings (S6-1 to S6-17): source lines, Lean theorems, measured runs, charts, calculators of the proved formulas, and an essay, also as `app/swmm6-slot-findings.docx`. `app/swmm6-slot-findings.md` is the technical summary. The full write-up is `docs/SWMM6 Lean Findings.docx`.
 
 ## Files
 

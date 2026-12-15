@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>SWMM6 Slot Findings</title>
-<meta name="claude:search" content="A findings reader for the OpenSWMM 6 stormwater engine: sixteen findings on how it handles pipes that run full, each with source lines, Lean proofs, measured runs and patches. Readers browse finding cards, charts of corpus runs and small calculators of the proved formulas. Dark technical report with charts; a code review, verification report and engineering essay in one.">
-<meta name="description" content="Sixteen findings on how OpenSWMM 6 surcharges pipes, proved in Lean and run beside EPA SWMM 5.2.4.">
+<meta name="claude:search" content="A findings reader for the OpenSWMM 6 stormwater engine: seventeen findings on how it handles pipes that run full, each with source lines, Lean proofs, measured runs and patches. Readers browse finding cards, charts of corpus runs and small calculators of the proved formulas. Dark technical report with charts; a code review, verification report and engineering essay in one.">
+<meta name="description" content="Seventeen findings on how OpenSWMM 6 surcharges pipes, proved in Lean and run beside EPA SWMM 5.2.4.">
 <link rel="alternate" type="text/markdown" href="swmm6-slot-findings.md" title="Technical summary">
 <style>
 :root{
@@ -151,7 +151,7 @@ table.t tr:hover td{background:var(--row-hover)}
 <body>
 <header>
  <div class="hrow">
-  <div class="brand"><h1>SWMM6 Slot Findings</h1><p>Sixteen findings on how OpenSWMM 6 surcharges pipes, proved in Lean and run beside EPA SWMM 5.2.4</p></div>
+  <div class="brand"><h1>SWMM6 Slot Findings</h1><p>Seventeen findings on how OpenSWMM 6 surcharges pipes, proved in Lean and run beside EPA SWMM 5.2.4</p></div>
   <div class="ctl">
    <div class="seg" id="unit-toggle" role="group" aria-label="Units"><button data-u="SI" class="on">SI</button><button data-u="US">US</button></div>
    <div class="seg" id="theme-toggle" role="group" aria-label="Colour theme"><button data-t="dark" class="on">Dark</button><button data-t="light">Light</button><button data-t="auto">Auto</button></div>
@@ -201,7 +201,7 @@ table.t tr:hover td{background:var(--row-hover)}
 <div class="modal" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wt">
  <div class="mbox">
   <h2 id="wt">How to use this app</h2>
-  <p>This app collects sixteen findings on how OpenSWMM 6 handles pipes that run full. Each one was proved in Lean and run on the compiled engines beside EPA SWMM 5.2.4.</p>
+  <p>This app collects seventeen findings on how OpenSWMM 6 handles pipes that run full. Each one was proved in Lean and run on the compiled engines beside EPA SWMM 5.2.4.</p>
   <ol>
    <li><b>Overview</b>: the findings as cards, filtered by what to do with them.</li>
    <li><b>Findings</b>: the source lines, theorems, runs and patch for each.</li>
@@ -217,19 +217,19 @@ table.t tr:hover td{background:var(--row-hover)}
 
 <script type="application/json" id="essay-data">{
  "title": "SWMM6 Slot Findings",
- "subtitle": "Sixteen findings on how OpenSWMM 6 surcharges pipes, proved in Lean and run beside EPA SWMM 5.2.4",
- "byline": "Robert (Bob) Dickinson, SWMM Enablement. 14 December 2026. Built with Claude (Anthropic); see AI use.",
- "unique": "As far as we know, no other public review of OpenSWMM 6 checks its surcharge code twice: with machine-checked proofs of the source lines, and with the compiled engine on hundreds of real models. Caleb Buahin's OpenSWMM Benchmarks compare engines run by run; this app explains why some of those runs differ. The software is ordinary: a page of findings, charts and small calculators. The content is not: sixteen findings traced to the lines that cause them, 172 Lean theorems, patches tested on both OpenSWMM 6 and EPA SWMM 5.2.4, and the failed fixes kept beside the good ones.",
+ "subtitle": "Seventeen findings on how OpenSWMM 6 surcharges pipes, proved in Lean and run beside EPA SWMM 5.2.4",
+ "byline": "Robert (Bob) Dickinson, SWMM Enablement. 15 December 2026. Built with Claude (Anthropic); see AI use.",
+ "unique": "As far as we know, no other public review of OpenSWMM 6 checks its surcharge code twice: with machine-checked proofs of the source lines, and with the compiled engine on hundreds of real models. Caleb Buahin's OpenSWMM Benchmarks compare engines run by run; this app explains why some of those runs differ. The software is ordinary: a page of findings, charts and small calculators. The content is not: seventeen findings traced to the lines that cause them, 172 Lean theorems, patches tested on both OpenSWMM 6 and EPA SWMM 5.2.4, and the failed fixes kept beside the good ones.",
  "summaries": {
-  "one_sentence": "Sixteen findings on OpenSWMM 6's surcharge methods, traced to source lines, proved in Lean and run on both engines; the largest, a surface-area floor, leaves 45.854% of a force main's inflow unaccounted, and a one-step fix cuts it to 0.305%.",
-  "one_paragraph": "OpenSWMM 6 adds new ways to handle pipes that run full: a static slot, a dynamic slot, semi-implicit node updates and Anderson acceleration. Each piece of that code was copied into Lean, a proof checker, and proved to do what it does, then the compiled engine was run beside EPA SWMM 5.2.4 on 43 to 259 models from Bob's corpus. Most SWMM5 behavior carries over unchanged. The new findings cluster on the slots: junctions above their crown rising on a minimum surface area nobody books, a dynamic slot that credits its nodes with half its growth, and hot starts that restore the wrong slot water. Fixes were tested for three of them. At Caleb's 14 December head the floor and half credit remain; the start-up seed is fixed.",
+  "one_sentence": "Seventeen findings on OpenSWMM 6's surcharge methods, traced to source lines, proved in Lean and run on both engines; the largest, a surface-area floor, leaves 45.854% of a force main's inflow unaccounted, and a one-step fix cuts it to 0.305%.",
+  "one_paragraph": "OpenSWMM 6 adds new ways to handle pipes that run full: a static slot, a dynamic slot, semi-implicit node updates and Anderson acceleration. Each piece of that code was copied into Lean, a proof checker, and proved to do what it does, then the compiled engine was run beside EPA SWMM 5.2.4 on 43 to 259 models from Bob's corpus. Most SWMM5 behavior carries over unchanged. The new findings cluster on the slots: junctions above their crown rising on a minimum surface area nobody books, a dynamic slot that credits its nodes with half its growth, and hot starts that restore the wrong slot water. At Caleb's 15 December head the floor and half credit remain; three others are fixed.",
   "one_page": [
    "A force main that loses almost half its water on paper is a strange thing to find in a new engine. Small_Pump_FM, two 4-inch force mains lifting 60 ft, closes with a 45.854% continuity error under OpenSWMM 6's SLOT surcharge method and 44.091% under EPA SWMM 5.2.4. Under EXTRAN it closes. No line of code deletes water. The water is put somewhere the books do not look.",
    "The place is a standpipe made of a floor. Above its crown a junction's depth moves by its surface area, and that area is never allowed below MIN_SURFAREA, 1.167 m² (12.566 ft²). A full 4-inch pipe's slot offers a fraction of that, and a plain junction books no volume at all. So each rise stores water at the floor's width while the report counts only the slot's. Lean proves the unbooked share is exactly the floor minus the slot area, times the rise.",
    "The work went down two roads that had to agree. The OpenSWMM 6 source (swmm6_rel, commit ec9f139f) was transcribed into Lean over exact rationals and 172 theorems proved about it. Separately the engine was compiled, instrumented, and run on corpus decks; its logged node updates were fed back through the Lean functions, and 1,124,536 of them agreed to 6.7e-14 ft.",
    "The candidate fix takes one Newton step on the slot's own area instead of dividing by the floor. On the three force mains it brings SWMM6 SLOT EXPLICIT from 45.854%, 59.273% and 48.627% to 0.305%, 0.383% and −1.452%. On the 259-deck sample it improves 37 decks, worsens 12, and takes 14 from over 10% to under 1%.",
    "Not every fix held. Closing the dynamic slot's books exactly, conduit by conduit, makes extran1_control_rules unstable (−28.939%). Letting the fix act at flow dividers helps some models and hurts others. Both are reported as tried and not taken. The work covers no TPA, no 2D and no measured data; the yardstick throughout is the routing continuity error.",
-   "Rerun on 14 December at Caleb's newest commit, 94c5bb9e, two findings are fixed upstream, three are open, and the hot start now follows the floor; the Overview opens with that check. Read the Findings tab for the claims, the Charts tab for the measured runs, and the Lab for the proved formulas with your own numbers, in SI units."
+   "Rerun on 15 December at Caleb's newest commit, 598b907f, three findings are fixed upstream, the hot start mostly, and three are open; a seventeenth, a tide boundary that moves conduit water no flow books, came out of that check, which the Overview opens with. Read the Findings tab for the claims, the Charts tab for the measured runs, and the Lab for the proved formulas with your own numbers, in SI units."
   ],
   "one_page_image": {
    "figure": "f4",
@@ -253,6 +253,10 @@ table.t tr:hover td{background:var(--row-hover)}
   {
    "q": "Why is lengthening kept even though it costs continuity on some decks?",
    "a": "Because on most decks it helps. Lengthening builds node areas over a longer conduit than the one whose volume is booked, and on outletdividers that gap shows: EXTRAN goes from 0.053% to 0.000% with lengthening off. But on 87 lengthened decks, turning it off made continuity worse about twice as often as better, with 5 to 8 blow-ups per method, and the median EXTRAN error in 5.2.4 rose from 0.627% to 1.183%. Only the slot's own credit should use the input length."
+  },
+  {
+   "q": "Why did a correct change to how the ledger opens make one deck's continuity error jump from 0.7% to 12%?",
+   "a": "Because the old number was two errors cancelling. On EXAM2_WITH_TIDE the first step holds 431,700 ft³ in conduit 1030, and 598b907f now opens the ledger with that; 5.2.4 opened it at 216,000 ft³ and reads −87.934% at 10 minutes. But SWMM books a conduit's volume from its end depths, so as the tide falls the conduit loses water no flow carries out, ending near 217,182 ft³. The old opening matched the end, not the start, and the 8 h error cancelled to 0.733%. The honest opening shows the boundary term: 12.089% (S6-17)."
   }
  ],
  "sections": [
@@ -275,7 +279,7 @@ table.t tr:hover td{background:var(--row-hover)}
   {
    "id": "what",
    "title": "What this app is",
-   "summary": "A page of sixteen findings, the runs behind them, and calculators for the proved formulas.",
+   "summary": "A page of seventeen findings, the runs behind them, and calculators for the proved formulas.",
    "blocks": [
     {
      "p": "This app is the readable end of a longer piece of work: the SWMM6 half of Bob's Lean findings. Each finding names the source lines, the Lean theorems, the engine runs and, where one was tried, the patch. The Findings tab holds the claims; the Charts tab holds the measured runs; the Lab lets you put your own numbers into the formulas that were proved; the SWMM5 tab shows which of the 31 SWMM5 findings still hold in SWMM6. Nothing here runs a hydraulic engine in the browser. Every number came from a run on the compiled engines, recorded in the files listed under Evidence. Caleb Buahin's OpenSWMM Benchmarks compare the engines run by run across the corpus; this app goes after why particular runs differ."
@@ -497,6 +501,69 @@ table.t tr:hover td{background:var(--row-hover)}
    ]
   },
   {
+   "id": "upstream598",
+   "title": "Checked a third time, at 598b907f",
+   "summary": "At 598b907f S6-7 is fixed, S6-11 mostly fixed, S6-9, S6-10 and S6-12/13 open, and a corrected opening exposed S6-17.",
+   "blocks": [
+    {
+     "p": "Caleb did not stop on the 14th. Fourteen more commits landed by the next morning, and two of them were aimed at findings here. So the newest head, 598b907f, was built twice, stock and with the v2 patch, and the whole check was run again: the key decks, the 49 hot starts and the 258-deck sample under both slots and both node updates."
+    },
+    {
+     "table": {
+      "head": [
+       "Finding",
+       "At 598b907f",
+       "Measured"
+      ],
+      "rows": [
+       [
+        "S6-7, virtual junctions",
+        "Fixed (bd3be254, issue #268)",
+        "VJ chain under a 101 m outfall: +0.637% to −0.011%"
+       ],
+       [
+        "S6-11, hot start",
+        "Mostly fixed (598b907f)",
+        "49 decks: 4 restart high, median restart continuity 0.820%; with v2 none, 0.097%"
+       ],
+       [
+        "S6-10, the floor",
+        "Open (line 4662)",
+        "SLOT EXPLICIT 45.854 / 59.278 / 49.135%; with v2 0.305 / 0.447 / 0.000%"
+       ],
+       [
+        "S6-12/13, half credit",
+        "Open (line 361)",
+        "outletdividers DYNAMIC_SLOT EXPLICIT 0.967%; with v2 0.441%"
+       ],
+       [
+        "S6-9, SAVE path",
+        "Open",
+        "Exit 12; the report is lost"
+       ],
+       [
+        "S6-17, stage boundary",
+        "New",
+        "EXAM2_WITH_TIDE 0.733% to 12.089% at 8 h; 10 min −87.934% to 1.015%"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The virtual-junction fix is the one to note first, because the commit that makes it names this work. A surcharged virtual junction under SEMI_IMPLICIT had kept its full surface area; now it fades above the crown as a real junction does. The hot start came the other way round: Caleb rewrote how the ledger opens, so the conduit volume a hot start rebuilds is now the volume the first step holds. With v2 on top, no deck restarts with more water than it saved."
+    },
+    {
+     "p": "The v2 patch applies to 598b907f without a change. On the sample it improves SLOT EXPLICIT on 28 decks and worsens 15, and DYNAMIC_SLOT EXPLICIT on 41 and 18; 14 decks in each go from over 10% to under 1%, and the decks over 1% fall from 60 to 47 and from 60 to 42. Under SEMI_IMPLICIT it is still about even."
+    },
+    {
+     "p": "Then three decks got worse, with no change in their hydraulics at all. EXAM2_WITH_TIDE went from 0.733% to 12.089%, under every surcharge method, EXTRAN included. Only the Initial Stored Volume moved, from 4.959 to 9.917 acre-ft, and the new number is right: at t = 0 a tidal outfall stands 8 ft deep at the end of a dry triangular channel, and the first step holds (A(0) + A(8))/2 times 4500 ft, 431,700 ft³. EPA SWMM 5.2.4 and the old opening used the area at the mean depth, 216,000 ft³. Cut the run to 10 minutes and the old opening reads −87.934%, the new one 1.015%."
+    },
+    {
+     "p": "So where do 8 hours of error come from? From the tide. SWMM books a conduit's volume from its end depths, not from its flow. As the tide falls the outfall end drops, and the conduit's volume falls with it: 17,800 ft³ in the first half hour while the flow in it is 0.00. No flow carries that water anywhere; it simply stops being counted. Over 8 hours the conduit ends at 217,182 ft³, close to where the old opening started, and the two errors cancelled. That is S6-17: a stage boundary adds and removes conduit water that no flow books. Caleb's change did not cause it; it took away the accident that hid it. Existing System 2008 and 5000_Links_linear_links show the same signature: near 0% at one minute with the new opening, near 49% with the old."
+    }
+   ]
+  },
+  {
    "id": "limits",
    "title": "What this does not show",
    "summary": "No TPA, no 2D, no measured data, samples rather than the whole corpus, and two fixes that were tried and set aside.",
@@ -512,7 +579,8 @@ table.t tr:hover td{background:var(--row-hover)}
       "No measured flows or depths were used. A fix that closes the books is not shown to be closer to a real pipe.",
       "TPA surcharge, the finite-volume router, 2D and multispecies transport are not covered.",
       "A virtual-junction chain at a 20 s step under EXPLICIT goes from −35.9% stock to −689% with the S6-10 candidate; at 5 s, and under SEMI_IMPLICIT, it is fine.",
-      "Nothing here has been pushed to the OpenSWMM repositories or reviewed by the OpenSWMM team."
+      "No patch here has been submitted to the OpenSWMM repositories. Caleb fixed S6-7 from the public repo (bd3be254, issue #268); the other findings have not been reviewed by the OpenSWMM team.",
+      "S6-17 is measured on three decks and explained on one; no patch for it has been written."
      ]
     }
    ]
@@ -524,7 +592,7 @@ table.t tr:hover td{background:var(--row-hover)}
    "blocks": [
     {
      "ol": [
-      "Overview: the sixteen findings as cards; filter by status (worth taking, tested and not taken, observation).",
+      "Overview: the seventeen findings as cards; filter by status (worth taking, tested and not taken, observation).",
       "Findings: open a card for the claim, the source lines, the theorems, the runs and the patch.",
       "Charts: the measured runs behind S6-10 to S6-16. Every chart reads from a table you can export as CSV.",
       "Lab: put your own slot area, floor, lengths and depth changes into the proved formulas; units are SI with US in brackets.",
@@ -684,7 +752,7 @@ table.t tr:hover td{background:var(--row-hover)}
   ],
   "patch": "engine/dps/dps_start_seed.patch (superseded upstream)",
   "action": "None; fixed upstream in e686a129, by booking the slot water as initial storage.",
-  "up": "Fixed in e686a129: the chain started full closes to −0.013% (DYNAMIC_SLOT) and 0.001% (SLOT).",
+  "up": "Fixed in e686a129; 598b907f rewrote the opening (seedOpeningVolumes). Chain started full: 0.000 to −0.026%. Empty-start chain under SEMI_IMPLICIT: SLOT −0.236% → −0.622%, DYNAMIC_SLOT −0.217% → −0.640%.",
   "code": ""
  },
  {
@@ -761,10 +829,10 @@ table.t tr:hover td{background:var(--row-hover)}
  {
   "id": "S6-7",
   "title": "Virtual junctions with SEMI_IMPLICIT gain water on a surcharged chain",
-  "status": "open",
-  "sev": "Low to medium",
-  "claim": "Virtual junctions with SEMI_IMPLICIT on a surcharged chain gain 0.64%. One deck; not traced.",
-  "where": "Not traced",
+  "status": "fixed",
+  "sev": "Fixed upstream",
+  "claim": "Virtual junctions with SEMI_IMPLICIT on a surcharged chain gained 0.64%. Caleb traced it to a surcharged virtual junction keeping phi = 1, its full surface area, and fixed it in bd3be254 (issue #268, which cites this assessment).",
+  "where": "DynamicWave.cpp, virtual-junction branch of the SEMI_IMPLICIT node update",
   "lean": [
    "vj_semi_is_semi",
    "vj_semi_fixed",
@@ -774,10 +842,14 @@ table.t tr:hover td{background:var(--row-hover)}
    [
     "Outfall at 101 m, EXTRAN, SEMI_IMPLICIT: without / with VJ",
     "−0.113% / +0.637%"
+   ],
+   [
+    "Same deck at 598b907f, with VJ",
+    "−0.011%"
    ]
   ],
-  "action": "Check VJ models with SEMI_IMPLICIT.",
-  "up": "Unchanged: 0.637%.",
+  "action": "None; fixed upstream in bd3be254.",
+  "up": "Fixed in bd3be254: +0.637% → −0.011%. Issue #268 cites this repo.",
   "code": "",
   "patch": ""
  },
@@ -828,7 +900,7 @@ table.t tr:hover td{background:var(--row-hover)}
    ]
   ],
   "action": "Check [FILES] paths before running moved models.",
-  "up": "Unchanged: exit 12, report lost.",
+  "up": "Unchanged: exit 12, report lost (save call now at SWMMEngine.cpp 9999).",
   "patch": ""
  },
  {
@@ -855,6 +927,18 @@ table.t tr:hover td{background:var(--row-hover)}
    [
     "94c5bb9e SLOT EXPLICIT, Small_Pump_FM / pump_exam / Hazen-Williams",
     "45.854 / 59.292 / 49.135%"
+   ],
+   [
+    "598b907f SLOT EXPLICIT, stock / v2",
+    "45.854 / 59.278 / 49.135% → 0.305 / 0.447 / 0.000%"
+   ],
+   [
+    "258 decks at 598b907f, v2, better / worse / 10%+ to under 1%: SLOT EXPLICIT; DYNAMIC_SLOT EXPLICIT",
+    "28 / 15 / 14; 41 / 18 / 14"
+   ],
+   [
+    "Decks over 1% at 598b907f, stock / v2: SLOT EXPLICIT; DYNAMIC_SLOT EXPLICIT",
+    "60 / 47; 60 / 42"
    ],
    [
     "94c5bb9e with s6_open_on_94c5bb9e.patch",
@@ -923,7 +1007,7 @@ table.t tr:hover td{background:var(--row-hover)}
   ],
   "patch": "engine/slots/s6_open_v2_on_94c5bb9e.patch (SWMM6 at 94c5bb9e); slot_newton.patch (ec9f139f), slot_newton_524.patch (5.2.4)",
   "action": "Take the Newton step for SLOT junctions sealed above the crown with slot area > 0, inlet capture nodes and junctions with an orifice, weir or outlet excluded (v2).",
-  "up": "Not fixed: 45.854 / 59.292 / 49.135% (SLOT EXPLICIT). The patch applies cleanly; 258 decks SLOT EXPLICIT 27 better, 15 worse with v2, which keeps regulator junctions on the stock rule."
+  "up": "Not fixed: line 4662 unchanged. SLOT EXPLICIT 45.854 / 59.278 / 49.135%; v2 applies cleanly: 0.305 / 0.447 / 0.000%. 258 decks: SLOT EXPLICIT 28 better, 15 worse; DYNAMIC_SLOT EXPLICIT 41 better, 18 worse."
  },
  {
   "id": "S6-11",
@@ -938,6 +1022,14 @@ table.t tr:hover td{background:var(--row-hover)}
    "hotstart_drops_slot_pos"
   ],
   "results": [
+   [
+    "49 decks at 598b907f, restart below / above / equal to saved: stock / v2",
+    "16 / 4 / 29; 11 / 0 / 38"
+   ],
+   [
+    "Median restart continuity at 598b907f: stock / v2",
+    "0.820% / 0.097%"
+   ],
    [
     "49 decks, restart below / above / equal to saved: ec9f139f",
     "31 / 6 / 12"
@@ -972,8 +1064,8 @@ table.t tr:hover td{background:var(--row-hover)}
    ]
   ],
   "patch": "engine/slots/hotstart_slot.patch, hotstart_slot_524.patch (ec9f139f only)",
-  "action": "Take S6-10. At 94c5bb9e the S6-11 gap follows the floor: with the S6-10 patch the median gap is 0.00%, so S6-11 needs no patch of its own.",
-  "up": "Changed: 27 of 49 decks restart with too much water (median gap 1.08%); with the S6-10 patch the gap closes (0.00%)."
+  "action": "Mostly fixed upstream in 598b907f. Take S6-10 for the rest: with v2 no deck restarts with more water than was saved, so S6-11 needs no patch of its own.",
+  "up": "Mostly fixed in 598b907f (HotStartManager uses the cold-start rule): 4 of 49 decks restart with too much water, median restart continuity 0.820%; with v2 0 decks and 0.097%."
  },
  {
   "id": "S6-12",
@@ -1015,7 +1107,7 @@ table.t tr:hover td{background:var(--row-hover)}
    ]
   ],
   "patch": "engine/slots/s6_open_v2_on_94c5bb9e.patch (with S6-10 and S6-13); s6_all_with_dps_v2.patch at ec9f139f",
-  "action": "Take 0.5·Ts over the input length, together with S6-10. Unchanged at 94c5bb9e.",
+  "action": "Take 0.5·Ts over the input length, together with S6-10. Unchanged at 598b907f.",
   "up": "Not fixed: line 361 unchanged."
  },
  {
@@ -1037,6 +1129,10 @@ table.t tr:hover td{background:var(--row-hover)}
    "area_cycle_gap"
   ],
   "results": [
+   [
+    "598b907f outletdividers DYNAMIC_SLOT EXPLICIT, stock / v2",
+    "0.967% / 0.441%"
+   ],
    [
     "94c5bb9e outletdividers DYNAMIC_SLOT, stock / patch: EXPLICIT; SEMI_IMPLICIT",
     "0.967 → 0.441%; 0.451 → 1.735%"
@@ -1170,6 +1266,49 @@ table.t tr:hover td{background:var(--row-hover)}
   "patch": "engine/slots/s610_divider_diag.patch, s610_divider_524_diag.patch (diagnostic)",
   "action": "Keep S6-10 at junctions only.",
   "up": "Code unchanged."
+ },
+ {
+  "id": "S6-17",
+  "title": "A stage boundary adds and removes conduit water that no flow books",
+  "status": "open",
+  "sev": "Medium",
+  "claim": "A conduit's volume is booked from its end depths, (A(y1)+A(y2))/2 times its length, not from its flow. When an outfall stage sets one end's depth, the conduit gains or loses volume with the stage and no link flow carries it. Since 598b907f opens the ledger with the volume the first step holds, the full-run error shows: EXAM2_WITH_TIDE reads 12.089% at 8 h (0.733% before and in 5.2.4, where the old opening cancelled it).",
+  "where": "Conduit volume, DynamicWave.cpp (links.volume from end areas); stage outfalls (setAllOutfallDepths); EPA SWMM 5.2.4 dwflow.c",
+  "code": "/* EXAM2_WITH_TIDE_SW5, conduit 1030: TRIANGULAR 9 x 54 ft, 4500 ft, A(y) = 3y^2 */\n/* t = 0: junction 10309 dry, tidal outfall 10208 at 8 ft */\n/* first step holds  (A(0) + A(8)) / 2 * 4500 = 431,700 ft3 (the .out) */\n/* old opening       A((0 + 8) / 2) * 4500   = 216,000 ft3 (5.2.4) */\n/* t = 0.5 h: Q1030 = 0.00, volume 413,894 ft3 (17,800 ft3 gone, no flow) */\n/* t = 8 h:   volume 217,182 ft3 */",
+  "lean": [],
+  "results": [
+   [
+    "EXAM2_WITH_TIDE as written (EXTRAN), 5.2.4 / 598b907f: 10 min",
+    "−87.934% / 1.015%"
+   ],
+   [
+    "Same, 2 h",
+    "−8.241% / 9.219%"
+   ],
+   [
+    "Same, 8 h",
+    "0.733% / 12.089%"
+   ],
+   [
+    "Initial Stored Volume, 5.2.4 / 598b907f",
+    "4.959 / 9.917 acre-ft"
+   ],
+   [
+    "Flap gate removed",
+    "no change"
+   ],
+   [
+    "Existing System 2008 DYNAMIC_SLOT EXPLICIT, 1 min / full run: old / 598b907f opening",
+    "49.882% / 0.000%; −1.064% / −6.980%"
+   ],
+   [
+    "5000_Links_linear_links SLOT SEMI_IMPLICIT, 1 min / full run: old / new",
+    "48.437% / −0.548%; −3.043% / −6.235%"
+   ]
+  ],
+  "action": "Keep 598b907f's opening; it is right at the first step. Book the volume a stage boundary adds or removes (or credit it to the outfall) so the full run closes. Not traced to a patch yet.",
+  "up": "New at 598b907f: the corrected opening exposes it.",
+  "patch": ""
  }
 ]</script>
 <script type="application/json" id="carry-data">[
@@ -1342,29 +1481,30 @@ table.t tr:hover td{background:var(--row-hover)}
   "SWMM6 is a separate C++ build"
  ]
 ]</script>
-<script type="application/json" id="figs-data">{"f1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 345\" font-family=\"IBM Plex Sans, Segoe UI, sans-serif\" role=\"img\" aria-label=\"A junction above its crown rising like a standpipe\">\n<rect width=\"700\" height=\"345\" fill=\"var(--fface, #ffffff)\"/>\n<text x=\"20\" y=\"26\" font-size=\"15\" font-weight=\"700\" fill=\"currentColor\">A sealed junction under SLOT: the floor sets how fast it rises<\/text>\n<line x1=\"20\" y1=\"70\" x2=\"680\" y2=\"70\" stroke=\"var(--fdim, #6b7280)\" stroke-dasharray=\"5 4\"/>\n<text x=\"24\" y=\"64\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">ground<\/text>\n<rect x=\"20\" y=\"230\" width=\"190\" height=\"40\" fill=\"var(--fwater, #93c5fd)\" stroke=\"currentColor\"/>\n<rect x=\"370\" y=\"230\" width=\"90\" height=\"40\" fill=\"var(--fwater, #93c5fd)\" stroke=\"currentColor\"/>\n<line x1=\"20\" y1=\"228\" x2=\"210\" y2=\"228\" stroke=\"var(--fd, #dc2626)\" stroke-width=\"2.5\"/>\n<line x1=\"370\" y1=\"228\" x2=\"460\" y2=\"228\" stroke=\"var(--fd, #dc2626)\" stroke-width=\"2.5\"/>\n<text x=\"24\" y=\"290\" font-size=\"11\" fill=\"currentColor\">force main, full: only the slot (red line) can store more<\/text>\n<rect x=\"210\" y=\"80\" width=\"160\" height=\"190\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n<rect x=\"211\" y=\"150\" width=\"158\" height=\"119\" fill=\"var(--fwater, #93c5fd)\" opacity=\"0.85\"/>\n<rect x=\"211\" y=\"150\" width=\"158\" height=\"22\" fill=\"var(--fc, #d97706)\" opacity=\"0.6\"/>\n<rect x=\"284\" y=\"150\" width=\"12\" height=\"120\" fill=\"var(--fa, #2563eb)\" opacity=\"0.95\"/>\n<line x1=\"210\" y1=\"230\" x2=\"370\" y2=\"230\" stroke=\"currentColor\" stroke-dasharray=\"3 3\"/>\n<text x=\"374\" y=\"224\" font-size=\"11\" fill=\"currentColor\">crown<\/text>\n<text x=\"216\" y=\"100\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">the floor acts<\/text>\n<text x=\"216\" y=\"114\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">as a standpipe<\/text>\n<line x1=\"372\" y1=\"152\" x2=\"470\" y2=\"112\" stroke=\"currentColor\"/>\n<text x=\"474\" y=\"104\" font-size=\"12\" fill=\"currentColor\">depth step dy = dV / max(A_s, A_min)<\/text>\n<text x=\"474\" y=\"120\" font-size=\"12\" fill=\"var(--fdim, #6b7280)\">A_min = 1.167 m² (12.566 ft²)<\/text>\n<line x1=\"296\" y1=\"160\" x2=\"470\" y2=\"158\" stroke=\"var(--fa, #2563eb)\"/>\n<text x=\"474\" y=\"162\" font-size=\"12\" fill=\"var(--fa, #2563eb)\">booked: A_s · dy (the slot)<\/text>\n<line x1=\"240\" y1=\"162\" x2=\"470\" y2=\"190\" stroke=\"var(--fc, #d97706)\"/>\n<text x=\"474\" y=\"194\" font-size=\"12\" fill=\"var(--fc, #d97706)\">not booked: (A_min − A_s) · dy<\/text>\n<text x=\"20\" y=\"314\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">Not to scale. On Small_Pump_FM's Junction1 more than 91% of each rise is water no volume holds (Lean:<\/text>\n<text x=\"20\" y=\"329\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">slot_floor_unbooked).<\/text>\n<\/svg>", "f2": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 320\" font-family=\"IBM Plex Sans, Segoe UI, sans-serif\" role=\"img\" aria-label=\"From source line to finding\">\n<rect width=\"700\" height=\"320\" fill=\"var(--fface, #ffffff)\"/>\n<text x=\"20\" y=\"26\" font-size=\"15\" font-weight=\"700\" fill=\"currentColor\">From a line of C++ to a finding: two roads that must agree<\/text>\n<defs><marker id=\"ar2\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/><\/marker><\/defs>\n<g font-size=\"12\">\n<rect x=\"20\" y=\"130\" width=\"150\" height=\"58\" rx=\"8\" fill=\"var(--fpanel, #eff6ff)\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"32\" y=\"153\" fill=\"currentColor\" font-weight=\"600\">OpenSWMM 6 source<\/text><text x=\"32\" y=\"172\" fill=\"var(--fdim, #6b7280)\">swmm6_rel ec9f139f<\/text>\n<rect x=\"215\" y=\"50\" width=\"170\" height=\"58\" rx=\"8\" fill=\"var(--fpanel, #eff6ff)\" stroke=\"var(--fa, #2563eb)\"/>\n<text x=\"227\" y=\"73\" fill=\"currentColor\" font-weight=\"600\">Lean transcription<\/text><text x=\"227\" y=\"92\" fill=\"var(--fdim, #6b7280)\">exact rationals, no sorry<\/text>\n<rect x=\"430\" y=\"50\" width=\"170\" height=\"58\" rx=\"8\" fill=\"var(--fpanel, #eff6ff)\" stroke=\"var(--fa, #2563eb)\"/>\n<text x=\"442\" y=\"73\" fill=\"currentColor\" font-weight=\"600\">172 theorems<\/text><text x=\"442\" y=\"92\" fill=\"var(--fdim, #6b7280)\">what the code does<\/text>\n<rect x=\"215\" y=\"210\" width=\"170\" height=\"58\" rx=\"8\" fill=\"var(--fpanel, #eff6ff)\" stroke=\"var(--fb, #16a34a)\"/>\n<text x=\"227\" y=\"233\" fill=\"currentColor\" font-weight=\"600\">Compiled engines<\/text><text x=\"227\" y=\"252\" fill=\"var(--fdim, #6b7280)\">SWMM6 and EPA 5.2.4<\/text>\n<rect x=\"430\" y=\"210\" width=\"170\" height=\"58\" rx=\"8\" fill=\"var(--fpanel, #eff6ff)\" stroke=\"var(--fb, #16a34a)\"/>\n<text x=\"442\" y=\"233\" fill=\"currentColor\" font-weight=\"600\">Corpus runs<\/text><text x=\"442\" y=\"252\" fill=\"var(--fdim, #6b7280)\">43 to 259 decks a study<\/text>\n<line x1=\"170\" y1=\"150\" x2=\"213\" y2=\"90\" stroke=\"currentColor\" marker-end=\"url(#ar2)\"/>\n<line x1=\"170\" y1=\"170\" x2=\"213\" y2=\"228\" stroke=\"currentColor\" marker-end=\"url(#ar2)\"/>\n<line x1=\"385\" y1=\"79\" x2=\"428\" y2=\"79\" stroke=\"currentColor\" marker-end=\"url(#ar2)\"/>\n<line x1=\"385\" y1=\"239\" x2=\"428\" y2=\"239\" stroke=\"currentColor\" marker-end=\"url(#ar2)\"/>\n<line x1=\"300\" y1=\"108\" x2=\"300\" y2=\"208\" stroke=\"var(--fc, #d97706)\" stroke-dasharray=\"4 3\"/>\n<text x=\"308\" y=\"140\" fill=\"var(--fc, #d97706)\" font-weight=\"600\">tie: logged calls<\/text><text x=\"308\" y=\"156\" fill=\"var(--fc, #d97706)\">1,124,536 node updates,<\/text><text x=\"308\" y=\"172\" fill=\"var(--fc, #d97706)\">largest difference 6.7e-14 ft<\/text>\n<\/g>\n<text x=\"20\" y=\"296\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">A proof says what the transcription does; the logged calls say the engine does the same; the corpus says how<\/text>\n<text x=\"20\" y=\"311\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">much it matters.<\/text>\n<\/svg>", "f3": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 290\" font-family=\"IBM Plex Sans, Segoe UI, sans-serif\" role=\"img\" aria-label=\"The Newton step candidate\">\n<rect width=\"700\" height=\"290\" fill=\"var(--fface, #ffffff)\"/>\n<text x=\"20\" y=\"26\" font-size=\"15\" font-weight=\"700\" fill=\"currentColor\">The S6-10 candidate: one Newton step on the slot's own area<\/text>\n<text x=\"40\" y=\"130\" font-size=\"26\" fill=\"currentColor\" font-family=\"IBM Plex Mono, monospace\">y<tspan font-size=\"16\" dy=\"6\">new<\/tspan><tspan dy=\"-6\"> = y<\/tspan><tspan font-size=\"16\" dy=\"6\">last<\/tspan><tspan dy=\"-6\"> +<\/tspan><\/text>\n<text x=\"290\" y=\"110\" font-size=\"24\" fill=\"currentColor\" font-family=\"IBM Plex Mono, monospace\">dV − A<tspan font-size=\"15\" dy=\"6\">s<\/tspan><tspan dy=\"-6\">·(y<\/tspan><tspan font-size=\"15\" dy=\"6\">last<\/tspan><tspan dy=\"-6\"> − y<\/tspan><tspan font-size=\"15\" dy=\"6\">old<\/tspan><tspan dy=\"-6\">)<\/tspan><\/text>\n<line x1=\"285\" y1=\"123\" x2=\"660\" y2=\"123\" stroke=\"currentColor\" stroke-width=\"2\"/>\n<text x=\"410\" y=\"157\" font-size=\"24\" fill=\"currentColor\" font-family=\"IBM Plex Mono, monospace\">A<tspan font-size=\"15\" dy=\"6\">s<\/tspan><tspan dy=\"-6\"> + J<\/tspan><\/text>\n<g font-size=\"12\">\n<line x1=\"300\" y1=\"92\" x2=\"230\" y2=\"66\" stroke=\"var(--fb, #16a34a)\"/><text x=\"60\" y=\"62\" fill=\"var(--fb, #16a34a)\">net inflow volume this step<\/text>\n<line x1=\"368\" y1=\"92\" x2=\"440\" y2=\"62\" stroke=\"var(--fa, #2563eb)\"/><text x=\"444\" y=\"58\" fill=\"var(--fa, #2563eb)\">slot area at the node, no floor<\/text>\n<line x1=\"440\" y1=\"164\" x2=\"420\" y2=\"200\" stroke=\"var(--fc, #d97706)\"/><text x=\"250\" y=\"214\" fill=\"var(--fc, #d97706)\">J: how the link flows change with the head<\/text>\n<\/g>\n<text x=\"20\" y=\"246\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">Its fixed point is A_s·(y − y_old) = dV(y): the junction stores exactly the slot water the conduits book<\/text>\n<text x=\"20\" y=\"261\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">(slotNewton_fixed_iff). It is the same step as SEMI_IMPLICIT's update with A_s as the node area<\/text>\n<text x=\"20\" y=\"276\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">(slotNewton_eq_semiNew).<\/text>\n<\/svg>", "f4": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 345\" font-family=\"IBM Plex Sans, Segoe UI, sans-serif\" role=\"img\" aria-label=\"Force main continuity error before and after the candidate\">\n<rect width=\"700\" height=\"345\" fill=\"var(--fface, #ffffff)\"/>\n<text x=\"20\" y=\"26\" font-size=\"15\" font-weight=\"700\" fill=\"currentColor\">Three force mains, SWMM6 SLOT EXPLICIT: stock against the candidate<\/text>\n<line x1=\"80\" y1=\"250.0\" x2=\"640\" y2=\"250.0\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"72\" y=\"254.0\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--fdim, #6b7280)\">0%<\/text>\n<line x1=\"80\" y1=\"218.3\" x2=\"640\" y2=\"218.3\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"72\" y=\"222.3\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--fdim, #6b7280)\">10%<\/text>\n<line x1=\"80\" y1=\"186.7\" x2=\"640\" y2=\"186.7\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"72\" y=\"190.7\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--fdim, #6b7280)\">20%<\/text>\n<line x1=\"80\" y1=\"155.0\" x2=\"640\" y2=\"155.0\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"72\" y=\"159.0\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--fdim, #6b7280)\">30%<\/text>\n<line x1=\"80\" y1=\"123.3\" x2=\"640\" y2=\"123.3\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"72\" y=\"127.3\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--fdim, #6b7280)\">40%<\/text>\n<line x1=\"80\" y1=\"91.7\" x2=\"640\" y2=\"91.7\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"72\" y=\"95.7\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--fdim, #6b7280)\">50%<\/text>\n<line x1=\"80\" y1=\"60.0\" x2=\"640\" y2=\"60.0\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"72\" y=\"64.0\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--fdim, #6b7280)\">60%<\/text>\n<text x=\"18\" y=\"155.0\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\" transform=\"rotate(-90 18 155.0)\" text-anchor=\"middle\">continuity error, %<\/text>\n<rect x=\"127.3\" y=\"104.8\" width=\"44\" height=\"145.2\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"149.3\" y=\"98.8\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"600\">45.854%<\/text>\n<rect x=\"175.3\" y=\"249.0\" width=\"44\" height=\"1.5\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"197.3\" y=\"243.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"600\">0.305%<\/text>\n<text x=\"173.3\" y=\"284\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">Small_Pump_FM<\/text>\n<rect x=\"314.0\" y=\"62.3\" width=\"44\" height=\"187.7\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"336.0\" y=\"56.3\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"600\">59.273%<\/text>\n<rect x=\"362.0\" y=\"248.8\" width=\"44\" height=\"1.5\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"384.0\" y=\"242.8\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"600\">0.383%<\/text>\n<text x=\"360.0\" y=\"284\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">pump_exam<\/text>\n<rect x=\"500.7\" y=\"96.0\" width=\"44\" height=\"154.0\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"522.7\" y=\"90.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"600\">48.627%<\/text>\n<rect x=\"548.7\" y=\"250.0\" width=\"44\" height=\"4.6\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"570.7\" y=\"267.6\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"600\">-1.452%<\/text>\n<text x=\"546.7\" y=\"284\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">Hazen-Williams<\/text>\n<line x1=\"80\" y1=\"250.0\" x2=\"640\" y2=\"250.0\" stroke=\"currentColor\"/>\n<rect x=\"410\" y=\"40\" width=\"12\" height=\"12\" fill=\"var(--fc, #d97706)\"/><text x=\"428\" y=\"50\" font-size=\"12\" fill=\"currentColor\">stock<\/text>\n<rect x=\"490\" y=\"40\" width=\"12\" height=\"12\" fill=\"var(--fb, #16a34a)\"/><text x=\"508\" y=\"50\" font-size=\"12\" fill=\"currentColor\">with the candidate<\/text>\n<text x=\"20\" y=\"306\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">Measured at each deck's own step (findings document, S6-10). On Small_Pump_FM the outfall receives 79.5 m³ under<\/text>\n<text x=\"20\" y=\"321\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">EXTRAN, 34.1 m³ under stock SLOT and 75.7 m³ with the candidate.<\/text>\n<\/svg>", "f5": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 345\" font-family=\"IBM Plex Sans, Segoe UI, sans-serif\" role=\"img\" aria-label=\"Corpus decks better and worse with the S6-10 candidate\">\n<rect width=\"700\" height=\"345\" fill=\"var(--fface, #ffffff)\"/>\n<text x=\"20\" y=\"26\" font-size=\"15\" font-weight=\"700\" fill=\"currentColor\">S6-10 candidate on the 259-deck sample, SLOT: decks that moved more than 0.05 points<\/text>\n<line x1=\"170.0\" y1=\"60\" x2=\"170.0\" y2=\"260\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"170.0\" y=\"276\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--fdim, #6b7280)\">0<\/text>\n<line x1=\"280.0\" y1=\"60\" x2=\"280.0\" y2=\"260\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"280.0\" y=\"276\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--fdim, #6b7280)\">10<\/text>\n<line x1=\"390.0\" y1=\"60\" x2=\"390.0\" y2=\"260\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"390.0\" y=\"276\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--fdim, #6b7280)\">20<\/text>\n<line x1=\"500.0\" y1=\"60\" x2=\"500.0\" y2=\"260\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"500.0\" y=\"276\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--fdim, #6b7280)\">30<\/text>\n<line x1=\"610.0\" y1=\"60\" x2=\"610.0\" y2=\"260\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"610.0\" y=\"276\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--fdim, #6b7280)\">40<\/text>\n<text x=\"390.0\" y=\"292\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--fdim, #6b7280)\">number of decks<\/text>\n<text x=\"160\" y=\"94\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">SWMM6 EXPLICIT<\/text>\n<rect x=\"170\" y=\"74\" width=\"407.0\" height=\"16\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"583.0\" y=\"86\" font-size=\"11\" fill=\"currentColor\">37 better<\/text>\n<rect x=\"170\" y=\"92\" width=\"132.0\" height=\"16\" fill=\"var(--fd, #dc2626)\" rx=\"2\"/>\n<text x=\"308.0\" y=\"104\" font-size=\"11\" fill=\"currentColor\">12 worse<\/text>\n<rect x=\"170\" y=\"110\" width=\"154.0\" height=\"16\" fill=\"var(--fa, #2563eb)\" rx=\"2\"/>\n<text x=\"330.0\" y=\"122\" font-size=\"11\" fill=\"currentColor\">14 from 10%+ to under 1%<\/text>\n<text x=\"160\" y=\"158\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">SWMM6 SEMI_IMPLICIT<\/text>\n<rect x=\"170\" y=\"138\" width=\"176.0\" height=\"16\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"352.0\" y=\"150\" font-size=\"11\" fill=\"currentColor\">16 better<\/text>\n<rect x=\"170\" y=\"156\" width=\"187.0\" height=\"16\" fill=\"var(--fd, #dc2626)\" rx=\"2\"/>\n<text x=\"363.0\" y=\"168\" font-size=\"11\" fill=\"currentColor\">17 worse<\/text>\n<rect x=\"170\" y=\"174\" width=\"1.0\" height=\"16\" fill=\"var(--fa, #2563eb)\" rx=\"2\"/>\n<text x=\"176.0\" y=\"186\" font-size=\"11\" fill=\"currentColor\">0 from 10%+ to under 1%<\/text>\n<text x=\"160\" y=\"222\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">EPA 5.2.4<\/text>\n<rect x=\"170\" y=\"202\" width=\"429.0\" height=\"16\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"605.0\" y=\"214\" font-size=\"11\" fill=\"currentColor\">39 better<\/text>\n<rect x=\"170\" y=\"220\" width=\"132.0\" height=\"16\" fill=\"var(--fd, #dc2626)\" rx=\"2\"/>\n<text x=\"308.0\" y=\"232\" font-size=\"11\" fill=\"currentColor\">12 worse<\/text>\n<rect x=\"170\" y=\"238\" width=\"66.0\" height=\"16\" fill=\"var(--fa, #2563eb)\" rx=\"2\"/>\n<text x=\"242.0\" y=\"250\" font-size=\"11\" fill=\"currentColor\">6 from 10%+ to under 1%<\/text>\n<text x=\"20\" y=\"306\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">Measured (fullset_results.csv). Under SEMI_IMPLICIT the candidate takes no deck from 10%+ to under 1%: the stock<\/text>\n<text x=\"20\" y=\"321\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">update there already books the standpipe water as held at the junction.<\/text>\n<\/svg>", "f6": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 345\" font-family=\"IBM Plex Sans, Segoe UI, sans-serif\" role=\"img\" aria-label=\"Where the fixes hold and where they do not\">\n<rect width=\"700\" height=\"345\" fill=\"var(--fface, #ffffff)\"/>\n<text x=\"20\" y=\"26\" font-size=\"15\" font-weight=\"700\" fill=\"currentColor\">Where the work stands: worth taking, tested but not taken, still open<\/text>\n<g font-size=\"12\">\n<rect x=\"20\" y=\"44\" width=\"210\" height=\"260\" rx=\"10\" fill=\"var(--fpanel, #eff6ff)\" stroke=\"var(--fb, #16a34a)\" stroke-width=\"2\"/>\n<text x=\"34\" y=\"68\" font-weight=\"700\" fill=\"var(--fb, #16a34a)\">Worth taking<\/text>\n<text x=\"34\" y=\"94\" fill=\"currentColor\">Open at 94c5bb9e:<\/text>\n<text x=\"34\" y=\"110\" fill=\"currentColor\">S6-10 Newton step,<\/text>\n<text x=\"34\" y=\"126\" fill=\"currentColor\">SLOT and DYNAMIC_SLOT<\/text>\n<text x=\"34\" y=\"142\" fill=\"currentColor\">S6-12/13 dynamic slot<\/text>\n<text x=\"34\" y=\"158\" fill=\"currentColor\">credit: half width over<\/text>\n<text x=\"34\" y=\"174\" fill=\"currentColor\">the input length<\/text>\n<text x=\"34\" y=\"202\" fill=\"currentColor\">Fixed upstream:<\/text>\n<text x=\"34\" y=\"218\" fill=\"currentColor\">S6-3 seed (e686a129),<\/text>\n<text x=\"34\" y=\"234\" fill=\"currentColor\">S6-1 at variable step<\/text>\n<rect x=\"245\" y=\"44\" width=\"210\" height=\"260\" rx=\"10\" fill=\"var(--fpanel, #eff6ff)\" stroke=\"var(--fc, #d97706)\" stroke-width=\"2\"/>\n<text x=\"259\" y=\"68\" font-weight=\"700\" fill=\"var(--fc, #d97706)\">Tested, not taken<\/text>\n<text x=\"259\" y=\"94\" fill=\"currentColor\">S6-15 exact end credit:<\/text>\n<text x=\"259\" y=\"110\" fill=\"currentColor\">extran1_control_rules<\/text>\n<text x=\"259\" y=\"126\" fill=\"currentColor\">goes to −28.939%<\/text>\n<text x=\"259\" y=\"154\" fill=\"currentColor\">S6-16 candidate at<\/text>\n<text x=\"259\" y=\"170\" fill=\"currentColor\">dividers: 6 models,<\/text>\n<text x=\"259\" y=\"186\" fill=\"currentColor\">both directions<\/text>\n<text x=\"259\" y=\"214\" fill=\"currentColor\">Lengthening off (S6-14)<\/text>\n<rect x=\"470\" y=\"44\" width=\"210\" height=\"260\" rx=\"10\" fill=\"var(--fpanel, #eff6ff)\" stroke=\"var(--fd, #dc2626)\" stroke-width=\"2\"/>\n<text x=\"484\" y=\"68\" font-weight=\"700\" fill=\"var(--fd, #dc2626)\">Open or not covered<\/text>\n<text x=\"484\" y=\"94\" fill=\"currentColor\">air_release_valve with<\/text>\n<text x=\"484\" y=\"110\" fill=\"currentColor\">the patch: −5.244%<\/text>\n<text x=\"484\" y=\"138\" fill=\"currentColor\">S6-9 SAVE path loses<\/text>\n<text x=\"484\" y=\"154\" fill=\"currentColor\">the report<\/text>\n<text x=\"484\" y=\"182\" fill=\"currentColor\">VJ chain at 20 s with<\/text>\n<text x=\"484\" y=\"198\" fill=\"currentColor\">the candidate: −689%<\/text>\n<text x=\"484\" y=\"226\" fill=\"currentColor\">TPA, 2D, measured data<\/text>\n<\/g>\n<text x=\"20\" y=\"326\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">Every item is a run or a proof in the findings document; none is a judgment about the OpenSWMM team's design.<\/text>\n<\/svg>", "f7": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 350\" font-family=\"IBM Plex Sans, Segoe UI, sans-serif\" role=\"img\" aria-label=\"pump_exam slot books by event\">\n<rect width=\"700\" height=\"350\" fill=\"var(--fface, #ffffff)\"/>\n<text x=\"20\" y=\"26\" font-size=\"15\" font-weight=\"700\" fill=\"currentColor\">pump_exam, DYNAMIC_SLOT EXPLICIT: node credit minus booked volume, by event (m³)<\/text>\n<line x1=\"560.0\" y1=\"44\" x2=\"560.0\" y2=\"292\" stroke=\"currentColor\"/>\n<text x=\"340\" y=\"67\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">Both ends crowned, yMid above<\/text>\n<rect x=\"560.0\" y=\"50\" width=\"1.0\" height=\"13\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"564.0\" y=\"61\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">0.00<\/text>\n<rect x=\"560.0\" y=\"65\" width=\"1.0\" height=\"13\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"564.0\" y=\"76\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">0.00<\/text>\n<text x=\"340\" y=\"107\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">An end crosses into the crown<\/text>\n<rect x=\"390.0\" y=\"90\" width=\"170.0\" height=\"13\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"386.0\" y=\"101\" font-size=\"10.5\" text-anchor=\"end\" fill=\"currentColor\">-40.56<\/text>\n<rect x=\"555.3\" y=\"105\" width=\"4.7\" height=\"13\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"551.3\" y=\"116\" font-size=\"10.5\" text-anchor=\"end\" fill=\"currentColor\">-1.13<\/text>\n<text x=\"340\" y=\"147\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">One end crowned, yMid above<\/text>\n<rect x=\"560.0\" y=\"130\" width=\"38.4\" height=\"13\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"602.4\" y=\"141\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">+9.17<\/text>\n<rect x=\"558.9\" y=\"145\" width=\"1.1\" height=\"13\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"554.9\" y=\"156\" font-size=\"10.5\" text-anchor=\"end\" fill=\"currentColor\">-0.27<\/text>\n<text x=\"340\" y=\"187\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">One end crowned, yMid below<\/text>\n<rect x=\"560.0\" y=\"170\" width=\"90.9\" height=\"13\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"654.9\" y=\"181\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">+21.70<\/text>\n<rect x=\"560.0\" y=\"185\" width=\"1.0\" height=\"13\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"564.0\" y=\"196\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">0.00<\/text>\n<text x=\"340\" y=\"227\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">yMid crosses the crown<\/text>\n<rect x=\"560.0\" y=\"210\" width=\"8.5\" height=\"13\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"572.5\" y=\"221\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">+2.02<\/text>\n<rect x=\"560.0\" y=\"225\" width=\"4.6\" height=\"13\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"568.6\" y=\"236\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">+1.10<\/text>\n<text x=\"340\" y=\"267\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">Other events<\/text>\n<rect x=\"560.0\" y=\"250\" width=\"1.9\" height=\"13\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"565.9\" y=\"261\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">+0.46<\/text>\n<rect x=\"560.0\" y=\"265\" width=\"2.0\" height=\"13\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"566.0\" y=\"276\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">+0.47<\/text>\n<rect x=\"20\" y=\"298\" width=\"12\" height=\"12\" fill=\"var(--fc, #d97706)\"/><text x=\"38\" y=\"308\" font-size=\"11\" fill=\"currentColor\">half width, S6-13 (total −7.22 m³, report 0.039%)<\/text>\n<rect x=\"360\" y=\"298\" width=\"12\" height=\"12\" fill=\"var(--fb, #16a34a)\"/><text x=\"378\" y=\"308\" font-size=\"11\" fill=\"currentColor\">L·As booking, exact credits (+0.17 m³, 0.436%)<\/text>\n<text x=\"20\" y=\"328\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">Every slot conduit logged every step (dps_event_split.py). With both ends crowned the books balance over 16<\/text>\n<text x=\"20\" y=\"343\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">million conduit-steps; the gap is in the transitions.<\/text>\n<\/svg>"}</script>
-<script type="application/json" id="stats-data">{"theorems": 172, "counts": [["Shipped file, lines", "1,744"], ["Shipped file, bytes", "140,474"], ["Hand-written script, lines", "280"], ["Named functions in the script", "28"], ["Tabs", "8"], ["Findings", "16"], ["Charts (measured data)", "7"], ["Lab calculators", "4"], ["Essay figures (inline SVG)", "7"], ["Lab formulas checked against the theorem statements", "12 of 12 (tools/labmath.js)"], ["Engines run in the page", "none"]]}</script>
+<script type="application/json" id="figs-data">{"f1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 345\" font-family=\"IBM Plex Sans, Segoe UI, sans-serif\" role=\"img\" aria-label=\"A junction above its crown rising like a standpipe\">\n<rect width=\"700\" height=\"345\" fill=\"var(--fface, #ffffff)\"/>\n<text x=\"20\" y=\"26\" font-size=\"15\" font-weight=\"700\" fill=\"currentColor\">A sealed junction under SLOT: the floor sets how fast it rises<\/text>\n<line x1=\"20\" y1=\"70\" x2=\"680\" y2=\"70\" stroke=\"var(--fdim, #6b7280)\" stroke-dasharray=\"5 4\"/>\n<text x=\"24\" y=\"64\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">ground<\/text>\n<rect x=\"20\" y=\"230\" width=\"190\" height=\"40\" fill=\"var(--fwater, #93c5fd)\" stroke=\"currentColor\"/>\n<rect x=\"370\" y=\"230\" width=\"90\" height=\"40\" fill=\"var(--fwater, #93c5fd)\" stroke=\"currentColor\"/>\n<line x1=\"20\" y1=\"228\" x2=\"210\" y2=\"228\" stroke=\"var(--fd, #dc2626)\" stroke-width=\"2.5\"/>\n<line x1=\"370\" y1=\"228\" x2=\"460\" y2=\"228\" stroke=\"var(--fd, #dc2626)\" stroke-width=\"2.5\"/>\n<text x=\"24\" y=\"290\" font-size=\"11\" fill=\"currentColor\">force main, full: only the slot (red line) can store more<\/text>\n<rect x=\"210\" y=\"80\" width=\"160\" height=\"190\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n<rect x=\"211\" y=\"150\" width=\"158\" height=\"119\" fill=\"var(--fwater, #93c5fd)\" opacity=\"0.85\"/>\n<rect x=\"211\" y=\"150\" width=\"158\" height=\"22\" fill=\"var(--fc, #d97706)\" opacity=\"0.6\"/>\n<rect x=\"284\" y=\"150\" width=\"12\" height=\"120\" fill=\"var(--fa, #2563eb)\" opacity=\"0.95\"/>\n<line x1=\"210\" y1=\"230\" x2=\"370\" y2=\"230\" stroke=\"currentColor\" stroke-dasharray=\"3 3\"/>\n<text x=\"374\" y=\"224\" font-size=\"11\" fill=\"currentColor\">crown<\/text>\n<text x=\"216\" y=\"100\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">the floor acts<\/text>\n<text x=\"216\" y=\"114\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">as a standpipe<\/text>\n<line x1=\"372\" y1=\"152\" x2=\"470\" y2=\"112\" stroke=\"currentColor\"/>\n<text x=\"474\" y=\"104\" font-size=\"12\" fill=\"currentColor\">depth step dy = dV / max(A_s, A_min)<\/text>\n<text x=\"474\" y=\"120\" font-size=\"12\" fill=\"var(--fdim, #6b7280)\">A_min = 1.167 m² (12.566 ft²)<\/text>\n<line x1=\"296\" y1=\"160\" x2=\"470\" y2=\"158\" stroke=\"var(--fa, #2563eb)\"/>\n<text x=\"474\" y=\"162\" font-size=\"12\" fill=\"var(--fa, #2563eb)\">booked: A_s · dy (the slot)<\/text>\n<line x1=\"240\" y1=\"162\" x2=\"470\" y2=\"190\" stroke=\"var(--fc, #d97706)\"/>\n<text x=\"474\" y=\"194\" font-size=\"12\" fill=\"var(--fc, #d97706)\">not booked: (A_min − A_s) · dy<\/text>\n<text x=\"20\" y=\"314\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">Not to scale. On Small_Pump_FM's Junction1 more than 91% of each rise is water no volume holds (Lean:<\/text>\n<text x=\"20\" y=\"329\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">slot_floor_unbooked).<\/text>\n<\/svg>", "f2": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 320\" font-family=\"IBM Plex Sans, Segoe UI, sans-serif\" role=\"img\" aria-label=\"From source line to finding\">\n<rect width=\"700\" height=\"320\" fill=\"var(--fface, #ffffff)\"/>\n<text x=\"20\" y=\"26\" font-size=\"15\" font-weight=\"700\" fill=\"currentColor\">From a line of C++ to a finding: two roads that must agree<\/text>\n<defs><marker id=\"ar2\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/><\/marker><\/defs>\n<g font-size=\"12\">\n<rect x=\"20\" y=\"130\" width=\"150\" height=\"58\" rx=\"8\" fill=\"var(--fpanel, #eff6ff)\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"32\" y=\"153\" fill=\"currentColor\" font-weight=\"600\">OpenSWMM 6 source<\/text><text x=\"32\" y=\"172\" fill=\"var(--fdim, #6b7280)\">swmm6_rel ec9f139f<\/text>\n<rect x=\"215\" y=\"50\" width=\"170\" height=\"58\" rx=\"8\" fill=\"var(--fpanel, #eff6ff)\" stroke=\"var(--fa, #2563eb)\"/>\n<text x=\"227\" y=\"73\" fill=\"currentColor\" font-weight=\"600\">Lean transcription<\/text><text x=\"227\" y=\"92\" fill=\"var(--fdim, #6b7280)\">exact rationals, no sorry<\/text>\n<rect x=\"430\" y=\"50\" width=\"170\" height=\"58\" rx=\"8\" fill=\"var(--fpanel, #eff6ff)\" stroke=\"var(--fa, #2563eb)\"/>\n<text x=\"442\" y=\"73\" fill=\"currentColor\" font-weight=\"600\">172 theorems<\/text><text x=\"442\" y=\"92\" fill=\"var(--fdim, #6b7280)\">what the code does<\/text>\n<rect x=\"215\" y=\"210\" width=\"170\" height=\"58\" rx=\"8\" fill=\"var(--fpanel, #eff6ff)\" stroke=\"var(--fb, #16a34a)\"/>\n<text x=\"227\" y=\"233\" fill=\"currentColor\" font-weight=\"600\">Compiled engines<\/text><text x=\"227\" y=\"252\" fill=\"var(--fdim, #6b7280)\">SWMM6 and EPA 5.2.4<\/text>\n<rect x=\"430\" y=\"210\" width=\"170\" height=\"58\" rx=\"8\" fill=\"var(--fpanel, #eff6ff)\" stroke=\"var(--fb, #16a34a)\"/>\n<text x=\"442\" y=\"233\" fill=\"currentColor\" font-weight=\"600\">Corpus runs<\/text><text x=\"442\" y=\"252\" fill=\"var(--fdim, #6b7280)\">43 to 259 decks a study<\/text>\n<line x1=\"170\" y1=\"150\" x2=\"213\" y2=\"90\" stroke=\"currentColor\" marker-end=\"url(#ar2)\"/>\n<line x1=\"170\" y1=\"170\" x2=\"213\" y2=\"228\" stroke=\"currentColor\" marker-end=\"url(#ar2)\"/>\n<line x1=\"385\" y1=\"79\" x2=\"428\" y2=\"79\" stroke=\"currentColor\" marker-end=\"url(#ar2)\"/>\n<line x1=\"385\" y1=\"239\" x2=\"428\" y2=\"239\" stroke=\"currentColor\" marker-end=\"url(#ar2)\"/>\n<line x1=\"300\" y1=\"108\" x2=\"300\" y2=\"208\" stroke=\"var(--fc, #d97706)\" stroke-dasharray=\"4 3\"/>\n<text x=\"308\" y=\"140\" fill=\"var(--fc, #d97706)\" font-weight=\"600\">tie: logged calls<\/text><text x=\"308\" y=\"156\" fill=\"var(--fc, #d97706)\">1,124,536 node updates,<\/text><text x=\"308\" y=\"172\" fill=\"var(--fc, #d97706)\">largest difference 6.7e-14 ft<\/text>\n<\/g>\n<text x=\"20\" y=\"296\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">A proof says what the transcription does; the logged calls say the engine does the same; the corpus says how<\/text>\n<text x=\"20\" y=\"311\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">much it matters.<\/text>\n<\/svg>", "f3": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 290\" font-family=\"IBM Plex Sans, Segoe UI, sans-serif\" role=\"img\" aria-label=\"The Newton step candidate\">\n<rect width=\"700\" height=\"290\" fill=\"var(--fface, #ffffff)\"/>\n<text x=\"20\" y=\"26\" font-size=\"15\" font-weight=\"700\" fill=\"currentColor\">The S6-10 candidate: one Newton step on the slot's own area<\/text>\n<text x=\"40\" y=\"130\" font-size=\"26\" fill=\"currentColor\" font-family=\"IBM Plex Mono, monospace\">y<tspan font-size=\"16\" dy=\"6\">new<\/tspan><tspan dy=\"-6\"> = y<\/tspan><tspan font-size=\"16\" dy=\"6\">last<\/tspan><tspan dy=\"-6\"> +<\/tspan><\/text>\n<text x=\"290\" y=\"110\" font-size=\"24\" fill=\"currentColor\" font-family=\"IBM Plex Mono, monospace\">dV − A<tspan font-size=\"15\" dy=\"6\">s<\/tspan><tspan dy=\"-6\">·(y<\/tspan><tspan font-size=\"15\" dy=\"6\">last<\/tspan><tspan dy=\"-6\"> − y<\/tspan><tspan font-size=\"15\" dy=\"6\">old<\/tspan><tspan dy=\"-6\">)<\/tspan><\/text>\n<line x1=\"285\" y1=\"123\" x2=\"660\" y2=\"123\" stroke=\"currentColor\" stroke-width=\"2\"/>\n<text x=\"410\" y=\"157\" font-size=\"24\" fill=\"currentColor\" font-family=\"IBM Plex Mono, monospace\">A<tspan font-size=\"15\" dy=\"6\">s<\/tspan><tspan dy=\"-6\"> + J<\/tspan><\/text>\n<g font-size=\"12\">\n<line x1=\"300\" y1=\"92\" x2=\"230\" y2=\"66\" stroke=\"var(--fb, #16a34a)\"/><text x=\"60\" y=\"62\" fill=\"var(--fb, #16a34a)\">net inflow volume this step<\/text>\n<line x1=\"368\" y1=\"92\" x2=\"440\" y2=\"62\" stroke=\"var(--fa, #2563eb)\"/><text x=\"444\" y=\"58\" fill=\"var(--fa, #2563eb)\">slot area at the node, no floor<\/text>\n<line x1=\"440\" y1=\"164\" x2=\"420\" y2=\"200\" stroke=\"var(--fc, #d97706)\"/><text x=\"250\" y=\"214\" fill=\"var(--fc, #d97706)\">J: how the link flows change with the head<\/text>\n<\/g>\n<text x=\"20\" y=\"246\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">Its fixed point is A_s·(y − y_old) = dV(y): the junction stores exactly the slot water the conduits book<\/text>\n<text x=\"20\" y=\"261\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">(slotNewton_fixed_iff). It is the same step as SEMI_IMPLICIT's update with A_s as the node area<\/text>\n<text x=\"20\" y=\"276\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">(slotNewton_eq_semiNew).<\/text>\n<\/svg>", "f4": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 345\" font-family=\"IBM Plex Sans, Segoe UI, sans-serif\" role=\"img\" aria-label=\"Force main continuity error before and after the candidate\">\n<rect width=\"700\" height=\"345\" fill=\"var(--fface, #ffffff)\"/>\n<text x=\"20\" y=\"26\" font-size=\"15\" font-weight=\"700\" fill=\"currentColor\">Three force mains, SWMM6 SLOT EXPLICIT: stock against the candidate<\/text>\n<line x1=\"80\" y1=\"250.0\" x2=\"640\" y2=\"250.0\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"72\" y=\"254.0\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--fdim, #6b7280)\">0%<\/text>\n<line x1=\"80\" y1=\"218.3\" x2=\"640\" y2=\"218.3\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"72\" y=\"222.3\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--fdim, #6b7280)\">10%<\/text>\n<line x1=\"80\" y1=\"186.7\" x2=\"640\" y2=\"186.7\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"72\" y=\"190.7\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--fdim, #6b7280)\">20%<\/text>\n<line x1=\"80\" y1=\"155.0\" x2=\"640\" y2=\"155.0\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"72\" y=\"159.0\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--fdim, #6b7280)\">30%<\/text>\n<line x1=\"80\" y1=\"123.3\" x2=\"640\" y2=\"123.3\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"72\" y=\"127.3\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--fdim, #6b7280)\">40%<\/text>\n<line x1=\"80\" y1=\"91.7\" x2=\"640\" y2=\"91.7\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"72\" y=\"95.7\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--fdim, #6b7280)\">50%<\/text>\n<line x1=\"80\" y1=\"60.0\" x2=\"640\" y2=\"60.0\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"72\" y=\"64.0\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--fdim, #6b7280)\">60%<\/text>\n<text x=\"18\" y=\"155.0\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\" transform=\"rotate(-90 18 155.0)\" text-anchor=\"middle\">continuity error, %<\/text>\n<rect x=\"127.3\" y=\"104.8\" width=\"44\" height=\"145.2\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"149.3\" y=\"98.8\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"600\">45.854%<\/text>\n<rect x=\"175.3\" y=\"249.0\" width=\"44\" height=\"1.5\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"197.3\" y=\"243.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"600\">0.305%<\/text>\n<text x=\"173.3\" y=\"284\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">Small_Pump_FM<\/text>\n<rect x=\"314.0\" y=\"62.3\" width=\"44\" height=\"187.7\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"336.0\" y=\"56.3\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"600\">59.273%<\/text>\n<rect x=\"362.0\" y=\"248.8\" width=\"44\" height=\"1.5\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"384.0\" y=\"242.8\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"600\">0.383%<\/text>\n<text x=\"360.0\" y=\"284\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">pump_exam<\/text>\n<rect x=\"500.7\" y=\"96.0\" width=\"44\" height=\"154.0\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"522.7\" y=\"90.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"600\">48.627%<\/text>\n<rect x=\"548.7\" y=\"250.0\" width=\"44\" height=\"4.6\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"570.7\" y=\"267.6\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"600\">-1.452%<\/text>\n<text x=\"546.7\" y=\"284\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">Hazen-Williams<\/text>\n<line x1=\"80\" y1=\"250.0\" x2=\"640\" y2=\"250.0\" stroke=\"currentColor\"/>\n<rect x=\"410\" y=\"40\" width=\"12\" height=\"12\" fill=\"var(--fc, #d97706)\"/><text x=\"428\" y=\"50\" font-size=\"12\" fill=\"currentColor\">stock<\/text>\n<rect x=\"490\" y=\"40\" width=\"12\" height=\"12\" fill=\"var(--fb, #16a34a)\"/><text x=\"508\" y=\"50\" font-size=\"12\" fill=\"currentColor\">with the candidate<\/text>\n<text x=\"20\" y=\"306\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">Measured at each deck's own step (findings document, S6-10). On Small_Pump_FM the outfall receives 79.5 m³ under<\/text>\n<text x=\"20\" y=\"321\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">EXTRAN, 34.1 m³ under stock SLOT and 75.7 m³ with the candidate.<\/text>\n<\/svg>", "f5": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 345\" font-family=\"IBM Plex Sans, Segoe UI, sans-serif\" role=\"img\" aria-label=\"Corpus decks better and worse with the S6-10 candidate\">\n<rect width=\"700\" height=\"345\" fill=\"var(--fface, #ffffff)\"/>\n<text x=\"20\" y=\"26\" font-size=\"15\" font-weight=\"700\" fill=\"currentColor\">S6-10 candidate on the 259-deck sample, SLOT: decks that moved more than 0.05 points<\/text>\n<line x1=\"170.0\" y1=\"60\" x2=\"170.0\" y2=\"260\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"170.0\" y=\"276\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--fdim, #6b7280)\">0<\/text>\n<line x1=\"280.0\" y1=\"60\" x2=\"280.0\" y2=\"260\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"280.0\" y=\"276\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--fdim, #6b7280)\">10<\/text>\n<line x1=\"390.0\" y1=\"60\" x2=\"390.0\" y2=\"260\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"390.0\" y=\"276\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--fdim, #6b7280)\">20<\/text>\n<line x1=\"500.0\" y1=\"60\" x2=\"500.0\" y2=\"260\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"500.0\" y=\"276\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--fdim, #6b7280)\">30<\/text>\n<line x1=\"610.0\" y1=\"60\" x2=\"610.0\" y2=\"260\" stroke=\"var(--fline, #cbd5e1)\"/>\n<text x=\"610.0\" y=\"276\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--fdim, #6b7280)\">40<\/text>\n<text x=\"390.0\" y=\"292\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--fdim, #6b7280)\">number of decks<\/text>\n<text x=\"160\" y=\"94\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">SWMM6 EXPLICIT<\/text>\n<rect x=\"170\" y=\"74\" width=\"407.0\" height=\"16\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"583.0\" y=\"86\" font-size=\"11\" fill=\"currentColor\">37 better<\/text>\n<rect x=\"170\" y=\"92\" width=\"132.0\" height=\"16\" fill=\"var(--fd, #dc2626)\" rx=\"2\"/>\n<text x=\"308.0\" y=\"104\" font-size=\"11\" fill=\"currentColor\">12 worse<\/text>\n<rect x=\"170\" y=\"110\" width=\"154.0\" height=\"16\" fill=\"var(--fa, #2563eb)\" rx=\"2\"/>\n<text x=\"330.0\" y=\"122\" font-size=\"11\" fill=\"currentColor\">14 from 10%+ to under 1%<\/text>\n<text x=\"160\" y=\"158\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">SWMM6 SEMI_IMPLICIT<\/text>\n<rect x=\"170\" y=\"138\" width=\"176.0\" height=\"16\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"352.0\" y=\"150\" font-size=\"11\" fill=\"currentColor\">16 better<\/text>\n<rect x=\"170\" y=\"156\" width=\"187.0\" height=\"16\" fill=\"var(--fd, #dc2626)\" rx=\"2\"/>\n<text x=\"363.0\" y=\"168\" font-size=\"11\" fill=\"currentColor\">17 worse<\/text>\n<rect x=\"170\" y=\"174\" width=\"1.0\" height=\"16\" fill=\"var(--fa, #2563eb)\" rx=\"2\"/>\n<text x=\"176.0\" y=\"186\" font-size=\"11\" fill=\"currentColor\">0 from 10%+ to under 1%<\/text>\n<text x=\"160\" y=\"222\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">EPA 5.2.4<\/text>\n<rect x=\"170\" y=\"202\" width=\"429.0\" height=\"16\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"605.0\" y=\"214\" font-size=\"11\" fill=\"currentColor\">39 better<\/text>\n<rect x=\"170\" y=\"220\" width=\"132.0\" height=\"16\" fill=\"var(--fd, #dc2626)\" rx=\"2\"/>\n<text x=\"308.0\" y=\"232\" font-size=\"11\" fill=\"currentColor\">12 worse<\/text>\n<rect x=\"170\" y=\"238\" width=\"66.0\" height=\"16\" fill=\"var(--fa, #2563eb)\" rx=\"2\"/>\n<text x=\"242.0\" y=\"250\" font-size=\"11\" fill=\"currentColor\">6 from 10%+ to under 1%<\/text>\n<text x=\"20\" y=\"306\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">Measured (fullset_results.csv). Under SEMI_IMPLICIT the candidate takes no deck from 10%+ to under 1%: the stock<\/text>\n<text x=\"20\" y=\"321\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">update there already books the standpipe water as held at the junction.<\/text>\n<\/svg>", "f6": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 345\" font-family=\"IBM Plex Sans, Segoe UI, sans-serif\" role=\"img\" aria-label=\"Where the fixes hold and where they do not\">\n<rect width=\"700\" height=\"345\" fill=\"var(--fface, #ffffff)\"/>\n<text x=\"20\" y=\"26\" font-size=\"15\" font-weight=\"700\" fill=\"currentColor\">Where the work stands: worth taking, tested but not taken, still open<\/text>\n<g font-size=\"12\">\n<rect x=\"20\" y=\"44\" width=\"210\" height=\"260\" rx=\"10\" fill=\"var(--fpanel, #eff6ff)\" stroke=\"var(--fb, #16a34a)\" stroke-width=\"2\"/>\n<text x=\"34\" y=\"68\" font-weight=\"700\" fill=\"var(--fb, #16a34a)\">Worth taking<\/text>\n<text x=\"34\" y=\"94\" fill=\"currentColor\">Open at 598b907f:<\/text>\n<text x=\"34\" y=\"110\" fill=\"currentColor\">S6-10 Newton step,<\/text>\n<text x=\"34\" y=\"126\" fill=\"currentColor\">SLOT and DYNAMIC_SLOT<\/text>\n<text x=\"34\" y=\"142\" fill=\"currentColor\">S6-12/13 dynamic slot<\/text>\n<text x=\"34\" y=\"158\" fill=\"currentColor\">credit: half width over<\/text>\n<text x=\"34\" y=\"174\" fill=\"currentColor\">the input length<\/text>\n<text x=\"34\" y=\"190\" fill=\"currentColor\">Fixed upstream: S6-3,<\/text>\n<text x=\"34\" y=\"206\" fill=\"currentColor\">S6-1 at variable step,<\/text>\n<text x=\"34\" y=\"222\" fill=\"currentColor\">S6-7 (bd3be254),<\/text>\n<text x=\"34\" y=\"238\" fill=\"currentColor\">S6-11 mostly (598b907f)<\/text>\n<rect x=\"245\" y=\"44\" width=\"210\" height=\"260\" rx=\"10\" fill=\"var(--fpanel, #eff6ff)\" stroke=\"var(--fc, #d97706)\" stroke-width=\"2\"/>\n<text x=\"259\" y=\"68\" font-weight=\"700\" fill=\"var(--fc, #d97706)\">Tested, not taken<\/text>\n<text x=\"259\" y=\"94\" fill=\"currentColor\">S6-15 exact end credit:<\/text>\n<text x=\"259\" y=\"110\" fill=\"currentColor\">extran1_control_rules<\/text>\n<text x=\"259\" y=\"126\" fill=\"currentColor\">goes to −28.939%<\/text>\n<text x=\"259\" y=\"154\" fill=\"currentColor\">S6-16 candidate at<\/text>\n<text x=\"259\" y=\"170\" fill=\"currentColor\">dividers: 6 models,<\/text>\n<text x=\"259\" y=\"186\" fill=\"currentColor\">both directions<\/text>\n<text x=\"259\" y=\"214\" fill=\"currentColor\">Lengthening off (S6-14)<\/text>\n<rect x=\"470\" y=\"44\" width=\"210\" height=\"260\" rx=\"10\" fill=\"var(--fpanel, #eff6ff)\" stroke=\"var(--fd, #dc2626)\" stroke-width=\"2\"/>\n<text x=\"484\" y=\"68\" font-weight=\"700\" fill=\"var(--fd, #dc2626)\">Open or not covered<\/text>\n<text x=\"484\" y=\"94\" fill=\"currentColor\">air_release_valve with<\/text>\n<text x=\"484\" y=\"110\" fill=\"currentColor\">the patch: −5.232%<\/text>\n<text x=\"484\" y=\"126\" fill=\"currentColor\">S6-9 SAVE path loses<\/text>\n<text x=\"484\" y=\"142\" fill=\"currentColor\">the report<\/text>\n<text x=\"484\" y=\"158\" fill=\"currentColor\">S6-17 tide boundary:<\/text>\n<text x=\"484\" y=\"174\" fill=\"currentColor\">EXAM2_WITH_TIDE 12.089%<\/text>\n<text x=\"484\" y=\"190\" fill=\"currentColor\">VJ chain at 20 s with<\/text>\n<text x=\"484\" y=\"206\" fill=\"currentColor\">the candidate: −689%<\/text>\n<text x=\"484\" y=\"234\" fill=\"currentColor\">TPA, 2D, measured data<\/text>\n<\/g>\n<text x=\"20\" y=\"326\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">Every item is a run or a proof in the findings document; none is a judgment about the OpenSWMM team's design.<\/text>\n<\/svg>", "f7": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 350\" font-family=\"IBM Plex Sans, Segoe UI, sans-serif\" role=\"img\" aria-label=\"pump_exam slot books by event\">\n<rect width=\"700\" height=\"350\" fill=\"var(--fface, #ffffff)\"/>\n<text x=\"20\" y=\"26\" font-size=\"15\" font-weight=\"700\" fill=\"currentColor\">pump_exam, DYNAMIC_SLOT EXPLICIT: node credit minus booked volume, by event (m³)<\/text>\n<line x1=\"560.0\" y1=\"44\" x2=\"560.0\" y2=\"292\" stroke=\"currentColor\"/>\n<text x=\"340\" y=\"67\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">Both ends crowned, yMid above<\/text>\n<rect x=\"560.0\" y=\"50\" width=\"1.0\" height=\"13\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"564.0\" y=\"61\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">0.00<\/text>\n<rect x=\"560.0\" y=\"65\" width=\"1.0\" height=\"13\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"564.0\" y=\"76\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">0.00<\/text>\n<text x=\"340\" y=\"107\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">An end crosses into the crown<\/text>\n<rect x=\"390.0\" y=\"90\" width=\"170.0\" height=\"13\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"386.0\" y=\"101\" font-size=\"10.5\" text-anchor=\"end\" fill=\"currentColor\">-40.56<\/text>\n<rect x=\"555.3\" y=\"105\" width=\"4.7\" height=\"13\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"551.3\" y=\"116\" font-size=\"10.5\" text-anchor=\"end\" fill=\"currentColor\">-1.13<\/text>\n<text x=\"340\" y=\"147\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">One end crowned, yMid above<\/text>\n<rect x=\"560.0\" y=\"130\" width=\"38.4\" height=\"13\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"602.4\" y=\"141\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">+9.17<\/text>\n<rect x=\"558.9\" y=\"145\" width=\"1.1\" height=\"13\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"554.9\" y=\"156\" font-size=\"10.5\" text-anchor=\"end\" fill=\"currentColor\">-0.27<\/text>\n<text x=\"340\" y=\"187\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">One end crowned, yMid below<\/text>\n<rect x=\"560.0\" y=\"170\" width=\"90.9\" height=\"13\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"654.9\" y=\"181\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">+21.70<\/text>\n<rect x=\"560.0\" y=\"185\" width=\"1.0\" height=\"13\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"564.0\" y=\"196\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">0.00<\/text>\n<text x=\"340\" y=\"227\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">yMid crosses the crown<\/text>\n<rect x=\"560.0\" y=\"210\" width=\"8.5\" height=\"13\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"572.5\" y=\"221\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">+2.02<\/text>\n<rect x=\"560.0\" y=\"225\" width=\"4.6\" height=\"13\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"568.6\" y=\"236\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">+1.10<\/text>\n<text x=\"340\" y=\"267\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\">Other events<\/text>\n<rect x=\"560.0\" y=\"250\" width=\"1.9\" height=\"13\" fill=\"var(--fc, #d97706)\" rx=\"2\"/>\n<text x=\"565.9\" y=\"261\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">+0.46<\/text>\n<rect x=\"560.0\" y=\"265\" width=\"2.0\" height=\"13\" fill=\"var(--fb, #16a34a)\" rx=\"2\"/>\n<text x=\"566.0\" y=\"276\" font-size=\"10.5\" text-anchor=\"start\" fill=\"currentColor\">+0.47<\/text>\n<rect x=\"20\" y=\"298\" width=\"12\" height=\"12\" fill=\"var(--fc, #d97706)\"/><text x=\"38\" y=\"308\" font-size=\"11\" fill=\"currentColor\">half width, S6-13 (total −7.22 m³, report 0.039%)<\/text>\n<rect x=\"360\" y=\"298\" width=\"12\" height=\"12\" fill=\"var(--fb, #16a34a)\"/><text x=\"378\" y=\"308\" font-size=\"11\" fill=\"currentColor\">L·As booking, exact credits (+0.17 m³, 0.436%)<\/text>\n<text x=\"20\" y=\"328\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">Every slot conduit logged every step (dps_event_split.py). With both ends crowned the books balance over 16<\/text>\n<text x=\"20\" y=\"343\" font-size=\"11\" fill=\"var(--fdim, #6b7280)\">million conduit-steps; the gap is in the transitions.<\/text>\n<\/svg>"}</script>
+<script type="application/json" id="stats-data">{"theorems": 172, "counts": [["Shipped file, lines", "1,907"], ["Shipped file, bytes", "152,261"], ["Hand-written script, lines", "280"], ["Named functions in the script", "28"], ["Tabs", "8"], ["Findings", "17"], ["Charts (measured data)", "7"], ["Lab calculators", "4"], ["Essay figures (inline SVG)", "7"], ["Lab formulas checked against the theorem statements", "12 of 12 (tools/labmath.js)"], ["Engines run in the page", "none"]]}</script>
 <script type="text/markdown" id="app-md">---
 name: SWMM6 Slot Findings
 file: swmm6-slot-findings.html
-version: 1.3.0
-date: 2026-12-14
+version: 1.4.0
+date: 2026-12-15
 author: Robert Dickinson
 links: {netlify: none yet, artifact: see the About tab, repo: https://github.com/SWMMBobSWMM6/swmm6-lean}
 engines:
   - {name: OpenSWMM, version: 6.0.0-alpha.4, branch: swmm6_rel, commit: ec9f139f, license: Apache-2.0}
   - {name: OpenSWMM recheck, version: 6.0.0-alpha.4, branch: swmm6_rel, commit: 94c5bb9e, date: 2026-12-14, license: Apache-2.0}
+  - {name: OpenSWMM recheck, version: 6.0.0-alpha.4, branch: swmm6_rel, commit: 598b907f, date: 2026-12-15, license: Apache-2.0}
   - {name: EPA SWMM, version: 5.2.4, source: tag v5.2.4, license: public domain}
 proofs: {tool: Lean 4.24.0, library: core only, theorems: 172, sorry: 0, native_decide: 0}
 units: SI, with US customary in brackets; the Lab switches both ways
 ai_use: built with Claude (Anthropic); see AI use
 ---
 
-# SWMM6 Slot Findings: sixteen findings on how OpenSWMM 6 surcharges pipes
+# SWMM6 Slot Findings: seventeen findings on how OpenSWMM 6 surcharges pipes
 
-In one sentence: Sixteen findings on OpenSWMM 6's surcharge methods, traced to source lines, proved in Lean and run on both engines; the largest, a surface-area floor, leaves 45.854% of a force main's inflow unaccounted, and a one-step fix cuts it to 0.305%.
+In one sentence: Seventeen findings on OpenSWMM 6's surcharge methods, traced to source lines, proved in Lean and run on both engines; the largest, a surface-area floor, leaves 45.854% of a force main's inflow unaccounted, and a one-step fix cuts it to 0.305%.
 
-In one paragraph: OpenSWMM 6 adds new ways to handle pipes that run full: a static slot, a dynamic slot, semi-implicit node updates and Anderson acceleration. Each piece of that code was copied into Lean, a proof checker, and proved to do what it does, then the compiled engine was run beside EPA SWMM 5.2.4 on 43 to 259 models from Bob's corpus. Most SWMM5 behavior carries over unchanged. The new findings cluster on the slots: junctions above their crown rising on a minimum surface area nobody books, a dynamic slot that credits its nodes with half its growth, and hot starts that restore the wrong slot water. Fixes were tested for three of them. At Caleb's 14 December head the floor and half credit remain; the start-up seed is fixed.
+In one paragraph: OpenSWMM 6 adds new ways to handle pipes that run full: a static slot, a dynamic slot, semi-implicit node updates and Anderson acceleration. Each piece of that code was copied into Lean, a proof checker, and proved to do what it does, then the compiled engine was run beside EPA SWMM 5.2.4 on 43 to 259 models from Bob's corpus. Most SWMM5 behavior carries over unchanged. The new findings cluster on the slots: junctions above their crown rising on a minimum surface area nobody books, a dynamic slot that credits its nodes with half its growth, and hot starts that restore the wrong slot water. At Caleb's 15 December head the floor and half credit remain; three others are fixed.
 
 ## What it does
 
@@ -1385,6 +1525,26 @@ Default MIN_SURFAREA 1.167 m2 (12.566 ft2). The page's formulas were checked in 
 
 Reads nothing. Writes CSV: findings, the SWMM5 table, each chart's data, the Lab results. Makes a GIF (or WebM) walkthrough.
 
+## Checked again at 598b907f (15 December 2026)
+
+Caleb Buahin's 14 commits after 94c5bb9e (189 after ec9f139f), built stock and with s6_open_v2_on_94c5bb9e.patch, which applies cleanly, and run on the same decks.
+
+| Finding | At 598b907f | Measured |
+|---|---|---|
+| S6-7 | Fixed (bd3be254, issue #268, which cites the swmm6-lean repo) | VJ chain under a 101 m outfall, EXTRAN SEMI_IMPLICIT: +0.637% to -0.011% |
+| S6-11 | Mostly fixed (598b907f: HotStartManager derives conduit volume by the cold-start rule) | 49 decks restart below / above / equal: stock 16 / 4 / 29, median restart continuity 0.820%; v2 11 / 0 / 38, 0.097% |
+| S6-10 | Open; DynamicWave.cpp 4662 | SLOT EXPLICIT 45.854 / 59.278 / 49.135%; v2 0.305 / 0.447 / 0.000% |
+| S6-10 corpus | 258 decks, stock / v2, better / worse / 10%+ to under 1% | SLOT EXPLICIT 28 / 15 / 14; SLOT SEMI_IMPLICIT 15 / 18 / 0; DYNAMIC_SLOT EXPLICIT 41 / 18 / 14; DYNAMIC_SLOT SEMI_IMPLICIT 22 / 21 / 0 |
+| Decks over 1% | stock 94c5bb9e / stock 598b907f / v2 598b907f | SLOT EXPLICIT 60 / 60 / 47; SLOT SEMI 49 / 47 / 44; DYNAMIC_SLOT EXPLICIT 60 / 60 / 42; DYNAMIC_SLOT SEMI 43 / 43 / 40 |
+| S6-12/13 | Open; DynamicWave.cpp 361 | outletdividers DYNAMIC_SLOT EXPLICIT 0.967 to 0.441% |
+| S6-9 | Open | exit 12, 1,112-byte report |
+| S6-3 | Opening rewritten (seedOpeningVolumes) | chain started full 0.000 to -0.026%; empty-start chain SEMI_IMPLICIT: SLOT -0.236 to -0.622%, DYNAMIC_SLOT -0.217 to -0.640% |
+| S6-17 (new) | Stage boundary moves conduit water no flow books | EXAM2_WITH_TIDE as written: 5.2.4 / 598b907f at 10 min -87.934 / 1.015%, 2 h -8.241 / 9.219%, 8 h 0.733 / 12.089%; Initial Stored Volume 4.959 / 9.917 acre-ft |
+
+S6-17 mechanism: conduit 1030 (TRIANGULAR 9 x 54 ft, 4500 ft, A = 3y^2) has a dry upstream junction and a tidal outfall 8 ft deep at t = 0. The first step holds (A(0) + A(8))/2 x 4500 = 431,700 ft3 (in the .out); 5.2.4 opened at A(4) x 4500 = 216,000 ft3. As the tide falls the volume follows the end depth with no flow (17,800 ft3 lost in 0.5 h at Q = 0.00), ending at 217,182 ft3, so the old opening cancelled the boundary loss. Existing System 2008 (DYNAMIC_SLOT EXPLICIT) and 5000_Links_linear_links (SLOT SEMI_IMPLICIT) show the same signature: 0.000% and -0.548% at 1 min with the new opening, about 49% with the old.
+
+Scripts and CSV: engine/upstream_598b907f/ in the swmm6-lean repo (sweep.py, analyse598.py, recheck598.py, s63_empty.py, short_run_continuity.py, exam2_tide_runs.txt).
+
 ## Checked again at 94c5bb9e (14 December 2026)
 
 Caleb Buahin's 175 commits after ec9f139f, built the same way (Release; 2D, GPU, HDF5, GeoPackage off) and run on the same decks. "Patch" is s6_open_v2_on_94c5bb9e.patch (S6-10 under SLOT and DYNAMIC_SLOT, S6-12/13), which applies cleanly.
@@ -1400,7 +1560,7 @@ Caleb Buahin's 175 commits after ec9f139f, built the same way (Release; 2D, GPU,
 | S6-10 corpus | 258 decks, stock / patch v2, better / worse / 10%+ to under 1% | SLOT EXPLICIT 27 / 15 / 14; SLOT SEMI_IMPLICIT 16 / 17 / 0; DYNAMIC_SLOT EXPLICIT 39 / 19 / 14; DYNAMIC_SLOT SEMI_IMPLICIT 21 / 21 / 0 |
 | S6-10 v1 vs v2 | One_Sub_Pump_Model SLOT EXPLICIT, stock / v1 / v2 | 1.477 / -11.691 / 1.477%; v2 keeps junctions with an orifice, weir or outlet on the stock update; 39 of 1,032 runs differ from v1 |
 | S6-9 | Open | unwritable SAVE HOTSTART path: exit 12, report lost |
-| S6-7 | Open | VJ with SEMI_IMPLICIT, surcharged chain: 0.637% |
+| S6-7 | Open at 94c5bb9e (fixed at 598b907f) | VJ with SEMI_IMPLICIT, surcharged chain: 0.637% |
 
 Scripts: engine/slots/hotstart_check.py, engine/dps/s63_start.py, engine/vj/vj_run.py, and upstream_94c5bb9e/fm.py, s63_empty.py; results in upstream_94c5bb9e/.
 
@@ -1420,20 +1580,22 @@ All numbers come from runs recorded in swmm6-lean.zip (engine/slots/*.csv, *.tsv
 | S6-14 | 87 lengthened decks, 5.2.4 EXTRAN median with / without lengthening | 0.627 / 1.183% |
 | S6-15 | pump_exam slot books, credit minus booked, S6-13 / exact | -7.22 / +0.17 m3; extran1_control_rules exact: -28.939% |
 | S6-16 | Candidate at dividers, 43 decks | 6 distinct models moved, both directions |
+| S6-17 | EXAM2_WITH_TIDE, 5.2.4 / 598b907f, 10 min and 8 h | -87.934 / 1.015%; 0.733 / 12.089% |
 | Lean | lake build; check_axioms.lean | 172 theorems; axioms propext, Classical.choice, Quot.sound only |
 | Complexity | SWMM App Complexity Meter (HydroCouple = 100) | not measured in this build; raw counts in the Doc tab |
 
-Human review: none of the patches has been reviewed line by line by a person or by the OpenSWMM team.
+Human review: none of the patches has been reviewed line by line by a person or by the OpenSWMM team; Caleb fixed S6-7 from the public repo.
 
 ## What this does not show
 
-1. Proofs are about transcriptions at one commit (ec9f139f); later commits can change them. The 94c5bb9e recheck reran the 258-deck sample for S6-10 only.
+1. Proofs are about transcriptions at one commit (ec9f139f); later commits can change them. The 94c5bb9e and 598b907f rechecks reran the 258-deck sample for S6-10 only.
 2. Corpus studies are samples (43 to 259 decks) with 20 to 40 s run limits; runs that hit the limit count as no result.
 3. The yardstick is the routing continuity error, which is necessary, not sufficient.
 4. No measured flows or depths were used.
 5. TPA, the finite-volume router, 2D and multispecies transport are not covered.
 6. Known regressions with the S6-10 candidate: Exercise1_small_pump_fm_model EXPLICIT -25,744% to -130,596%; a virtual-junction chain at 20 s EXPLICIT -35.9% to -689%.
 7. S6-15's exact credit and S6-16's divider extension were tested and not adopted.
+8. S6-17 is measured on three decks and explained on one; no patch for it has been written.
 
 ## How to reproduce
 
@@ -1449,6 +1611,7 @@ This app and its findings were made with Claude, Anthropic's AI model, in Decemb
 
 ## Changes
 
+- `1.4.0 (2026-12-15)`: rechecked at 598b907f: S6-7 fixed upstream (bd3be254), S6-11 mostly fixed, S6-9/10/12/13 open, v2 applies cleanly; corpus sample rerun; new S6-17 (stage boundary storage) exposed by the corrected opening volume; fifth opening question.
 - `1.3.0 (2026-12-14)`: S6-10 patch v2 (regulator junctions keep the stock update) after tracing One_Sub_Pump_Model; corpus sample rerun.
 - `1.2.0 (2026-12-14)`: 258-deck sample at 94c5bb9e; S6-11 follows S6-10; One_Sub_Pump_Model named as the worst new case; repo SWMMBobSWMM6/swmm6-lean.
 - `1.1.0 (2026-12-14)`: rechecked at Caleb's 94c5bb9e: S6-3 fixed upstream, S6-1 fixed for variable step, S6-11 changed direction, S6-9/10/12/13 open; new patch s6_open_on_94c5bb9e.patch.
@@ -1522,15 +1685,15 @@ const STATUS={take:['Worth taking','p-take'],tested:['Tested, not taken','p-test
 let FILTER='all';
 function renderOverview(){
  const n=k=>FINDINGS.filter(f=>f.status===k).length;
- $('#metrics').innerHTML=[[FINDINGS.length,'findings, S6-1 to S6-16'],[STATS.theorems,'Lean theorems, no sorry'],[n('take'),'fixes still worth taking'],['45.854% → 0.305%','Small_Pump_FM, SLOT (S6-10)'],['1,124,536','logged node updates matched to 6.7e-14 ft']]
+ $('#metrics').innerHTML=[[FINDINGS.length,'findings, S6-1 to S6-17'],[STATS.theorems,'Lean theorems, no sorry'],[n('take'),'fixes still worth taking'],['45.854% → 0.305%','Small_Pump_FM, SLOT (S6-10)'],['1,124,536','logged node updates matched to 6.7e-14 ft']]
   .map(([b,s])=>`<div class="metric"><b>${b}</b><span>${s}</span></div>`).join('');
- const UPROWS=[['S6-3','Fixed','e686a129 books the slot water as initial storage: the chain started full closes to −0.013% (was −0.608%).'],['S6-1','Fixed for variable step','PR #245 limiter: SLOT EXPLICIT at 20 s, VARIABLE_STEP 0.75, 4.628% → −0.077%. Fixed steps unchanged.'],['S6-10','Still open','Force mains 45.854 / 59.292 / 49.135% → 0.305 / 0.518 / 0.000% with s6_open_v2_on_94c5bb9e.patch; 258 decks SLOT EXPLICIT 27 better, 15 worse. v2 keeps junctions with an orifice, weir or outlet on the stock rule (v1 sent One_Sub_Pump_Model to −11.691%).'],['S6-12/13','Still open','DynamicWave.cpp 361 unchanged; outletdividers EXPLICIT 0.967% → 0.441% with the patch.'],['S6-11','Follows S6-10','27 of 49 decks now restart with too much water (median gap 1.08%); with the S6-10 patch the median gap is 0.00%.'],['S6-9','Still open','An unwritable SAVE HOTSTART path still loses the report (exit 12).']];
- $('#upcheck').innerHTML=`<h2>Checked again at 94c5bb9e, 14 December 2026</h2><p class="small">Caleb's 175 commits after ec9f139f, built and run on the same decks. Two findings are fixed upstream, S6-11 now follows S6-10, and three are open.</p><table class="t stack"><tr><th>Finding</th><th>At 94c5bb9e</th><th>Measured</th></tr>${UPROWS.map(r=>`<tr><td class="mono"><button class="linkbtn" data-id="${r[0].slice(0,5)}">${r[0]}</button></td><td>${r[1]}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>`;
+ const UPROWS=[['S6-7','Fixed','bd3be254 (issue #268, which cites this repo): a surcharged virtual junction fades above the crown under SEMI_IMPLICIT. VJ chain +0.637% → −0.011%.'],['S6-11','Mostly fixed','598b907f rebuilds a hot start conduit volume by the cold-start rule: 4 of 49 decks restart high, median restart continuity 0.820%; with v2 none, 0.097%.'],['S6-10','Still open','DynamicWave.cpp 4662 unchanged. Force mains SLOT EXPLICIT 45.854 / 59.278 / 49.135% → 0.305 / 0.447 / 0.000% with v2, which applies cleanly. 258 decks: SLOT EXPLICIT 28 better, 15 worse; DYNAMIC_SLOT EXPLICIT 41 better, 18 worse.'],['S6-12/13','Still open','DynamicWave.cpp 361 unchanged; outletdividers EXPLICIT 0.967% → 0.441% with the patch.'],['S6-9','Still open','An unwritable SAVE HOTSTART path still loses the report (exit 12).'],['S6-17','New','598b907f opens the ledger with the volume the first step holds, which is right (EXAM2_WITH_TIDE at 10 min: −87.934% → 1.015%) and exposes a tide boundary moving conduit water no flow books: 0.733% → 12.089% at 8 h.'],['S6-3, S6-1','Fixed earlier','e686a129 (start-up seed) and PR #245 (variable step), checked at 94c5bb9e.']];
+ $('#upcheck').innerHTML=`<h2>Checked again at 598b907f, 15 December 2026</h2><p class="small">Caleb's 189 commits after ec9f139f (14 since the 94c5bb9e check), built stock and with v2 and run on the same decks. S6-7 is fixed upstream, S6-11 mostly, three are open, and the check found S6-17.</p><table class="t stack"><tr><th>Finding</th><th>At 598b907f</th><th>Measured</th></tr>${UPROWS.map(r=>`<tr><td class="mono"><button class="linkbtn" data-id="${r[0].match(/S6-\d+/)[0]}">${r[0]}</button></td><td>${r[1]}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>`;
  document.querySelectorAll('#upcheck .linkbtn').forEach(b=>b.addEventListener('click',()=>{openFinding(b.dataset.id);showTab('findings')}));
  const fl=[['all','All'],...Object.entries(STATUS).map(([k,v])=>[k,v[0]])];
  $('#filters').innerHTML=fl.map(([k,l])=>`<button class="chip${FILTER===k?' on':''}" data-k="${k}">${l}${k==='all'?'':' ('+n(k)+')'}</button>`).join('');
  document.querySelectorAll('#filters .chip').forEach(c=>c.addEventListener('click',()=>{FILTER=c.dataset.k;renderOverview()}));
- $('#cards').innerHTML=FINDINGS.filter(f=>FILTER==='all'||f.status===FILTER).map(f=>`<button class="card" data-id="${f.id}"><div class="id">${f.id}<span class="pill ${STATUS[f.status][1]}">${STATUS[f.status][0]}</span></div><div class="t">${esc(f.title)}</div><div class="a">${esc(f.sev)}. ${esc(f.action)}</div>${f.up?`<div class="up">94c5bb9e: ${esc(f.up)}</div>`:''}</button>`).join('');
+ $('#cards').innerHTML=FINDINGS.filter(f=>FILTER==='all'||f.status===FILTER).map(f=>`<button class="card" data-id="${f.id}"><div class="id">${f.id}<span class="pill ${STATUS[f.status][1]}">${STATUS[f.status][0]}</span></div><div class="t">${esc(f.title)}</div><div class="a">${esc(f.sev)}. ${esc(f.action)}</div>${f.up?`<div class="up">598b907f: ${esc(f.up)}</div>`:''}</button>`).join('');
  document.querySelectorAll('#cards .card').forEach(c=>c.addEventListener('click',()=>{openFinding(c.dataset.id);showTab('findings')}));
 }
 /* ---------- findings ---------- */
@@ -1541,7 +1704,7 @@ function openFinding(id){
  document.querySelectorAll('.fitem').forEach(b=>b.addEventListener('click',()=>openFinding(b.dataset.id)));
  let h=`<h2 style="margin-top:0">${f.id}. ${esc(f.title)} <span class="pill ${STATUS[f.status][1]}">${STATUS[f.status][0]}</span></h2>`;
  h+=`<p>${esc(f.claim)}</p><p class="small"><b>Severity:</b> ${esc(f.sev)}. <b>Where:</b> ${esc(f.where)}.</p>`;
- if(f.up)h+=`<p class="upnote"><b>At 94c5bb9e (14 December 2026):</b> ${esc(f.up)}</p>`;
+ if(f.up)h+=`<p class="upnote"><b>At 598b907f (15 December 2026):</b> ${esc(f.up)}</p>`;
  if(f.code)h+=`<h3>The lines as they are</h3><pre class="code">${esc(f.code)}</pre>`;
  if(f.lean.length)h+=`<h3>Lean theorems</h3><div class="lean">${f.lean.map(t=>`<code>${esc(t)}</code>`).join('')}</div>`;
  h+=`<h3>Measured</h3><table class="t"><tr><th>Run</th><th>Result</th></tr>${f.results.map(r=>`<tr><td>${esc(r[0])}</td><td class="mono">${esc(r[1])}</td></tr>`).join('')}</table>`;
@@ -1563,7 +1726,7 @@ const CHARTS=[
   cats:['Both crowned','End crosses in','One crowned, mid above','One crowned, mid below','Mid crosses','Other'],series:[['half width',[0,-1432.5,323.9,766.2,71.5,16.1]],['exact',[0,-40.0,-9.4,0,38.7,16.7]]],unit:'vol_ft3'},
  {id:'c6',title:'S6-14: 87 lengthened decks, with and without lengthening',note:'Median |continuity error|, % (decks where both runs finished).',
   cats:['5.2.4 EXTRAN','5.2.4 SLOT','SWMM6 EXTRAN','SWMM6 SLOT','SWMM6 DPS'],series:[['with lengthening',[0.627,0.744,0.511,0.567,0.531]],['without',[1.183,1.052,1.141,0.848,1.058]]],unit:'%',pal:[1,3]},
- {id:'c7',title:'S6-11: hot start restart error',note:'Median |restart continuity error|, %, stock against the rebuild, at ec9f139f. At 94c5bb9e the stock median is 1.10%, with most decks now restarting high (S6-11).',
+ {id:'c7',title:'S6-11: hot start restart error',note:'Median |restart continuity error|, %, stock against the rebuild, at ec9f139f. At 94c5bb9e the stock median was 1.10%, with most decks restarting high; at 598b907f it is 0.820%, and 0.097% with v2 (S6-11).',
   cats:['OpenSWMM 6','EPA 5.2.4'],series:[['stock',[5.743,1.458]],['with the rebuild',[0.191,0.220]]],unit:'%'}];
 function chartSVG(c){
  const T=TH(),W=620,H=300,ml=62,mr=12,mt=34,mb=62,pw=W-ml-mr,ph=H-mt-mb;
@@ -1649,7 +1812,7 @@ function renderEvidence(){
 }
 function renderAbout(){
  $('#about').innerHTML=`<h2 style="margin-top:0">About</h2><p>${esc(ESSAY.unique)}</p>
- <table class="t"><tr><th>Item</th><th>Value</th></tr><tr><td>Version</td><td>1.3.0, 14 December 2026</td></tr><tr><td>Engines studied</td><td>OpenSWMM 6.0.0-alpha.4 (HydroCouple, swmm6_rel ec9f139f, rechecked at 94c5bb9e, Apache-2.0); EPA SWMM 5.2.4 (tag v5.2.4, public domain)</td></tr><tr><td>Proofs</td><td>Lean 4.24.0, ${STATS.theorems} theorems</td></tr><tr><td>Units</td><td>SI, with US customary in brackets; the Lab switches both ways</td></tr><tr><td>Author</td><td>Robert (Bob) Dickinson, SWMM Enablement</td></tr></table>
+ <table class="t"><tr><th>Item</th><th>Value</th></tr><tr><td>Version</td><td>1.4.0, 15 December 2026</td></tr><tr><td>Engines studied</td><td>OpenSWMM 6.0.0-alpha.4 (HydroCouple, swmm6_rel ec9f139f, rechecked at 94c5bb9e, Apache-2.0); EPA SWMM 5.2.4 (tag v5.2.4, public domain)</td></tr><tr><td>Proofs</td><td>Lean 4.24.0, ${STATS.theorems} theorems</td></tr><tr><td>Units</td><td>SI, with US customary in brackets; the Lab switches both ways</td></tr><tr><td>Author</td><td>Robert (Bob) Dickinson, SWMM Enablement</td></tr></table>
  <h3>Credits</h3><p>Caleb Buahin and the OpenSWMM team (HydroCouple) wrote OpenSWMM 6; the source lines quoted here are theirs, under Apache-2.0. Lewis Rossman and the US EPA wrote SWMM 5.2.4. The Preissmann slot is Preissmann's (1961); the dynamic slot follows Sharior et al. (2023). The model decks are from Bob's corpus, SWMMBobSWMM6/1729-SWMM5-Models-2030.</p>
  <h3>AI use</h3><p>${esc(ESSAY.ai_use)}</p>
  <h3>Technical summary</h3><p><a href="swmm6-slot-findings.md" id="md-link">Technical summary (.md)</a>, written for AI tools and technical readers. <button class="btn" id="md-show">Open the embedded copy</button></p><pre class="code" id="md-pre" style="display:none;white-space:pre-wrap"></pre>`;
@@ -1667,7 +1830,7 @@ function renderDoc(){
  <div class="toc"><b>Contents</b><ol>${secs.map(([id,t])=>`<li><a href="#d-${id}" data-jump="d-${id}">${esc(t)}</a></li>`).join('')}</ol></div>
  <h2 id="d-unique">What is unique about this app</h2><p>${esc(E.unique)}</p>
  <div class="box" id="d-sizes"><h3>In one sentence</h3><p>${esc(S.one_sentence)}</p><h3>In one paragraph</h3><p>${esc(S.one_paragraph)}</p></div>
- <div class="q"><h3>Four questions to answer before you read on</h3><p class="small">Try to answer each before reading on; working out an answer yourself helps you remember it. The answers are at the end.</p><ol>${E.questions.map(x=>`<li>${esc(x.q)}</li>`).join('')}</ol></div>
+ <div class="q"><h3>Five questions to answer before you read on</h3><p class="small">Try to answer each before reading on; working out an answer yourself helps you remember it. The answers are at the end.</p><ol>${E.questions.map(x=>`<li>${esc(x.q)}</li>`).join('')}</ol></div>
  <div class="box"><h3>In one page</h3>${S.one_page.map((p,i)=>`<p>${esc(p)}</p>`+(i===S.one_page_image.after?`<figure>${FIGS[S.one_page_image.figure]}<figcaption class="small">${esc(S.one_page_image.caption)}</figcaption></figure>`:'')).join('')}</div>`;
  E.sections.forEach(s=>{h+=`<h2 id="d-${s.id}">${esc(s.title)}</h2><p class="sum">${esc(s.summary)}</p>${s.blocks.map(blk).join('')}`});
  h+=`<h2 id="d-related">Related topics</h2><p class="sum">Eight of Bob's other apps on the same engines, the same question or the same yardstick.</p><ul>${E.related.map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>: ${esc(r.why)}</li>`).join('')}</ul>`;
@@ -1684,11 +1847,11 @@ let dlNS;const dlReady=(window.claude&&claude.use)?claude.use('downloads').then(
 async function saveBlob(name,blob){await dlReady;if(dlNS){try{await dlNS.save({filename:name,data:blob});return}catch(e){if(e&&e.code==='declined')return;alertBox('Saving '+name+' is not available here ('+((e&&e.code)||'error')+').');return}}
  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){alertBox('Saving '+name+' is not available here.')}}
 function download(name,text,type){saveBlob(name,new Blob([text],{type}))}
-$('#csv-findings').addEventListener('click',()=>download('swmm6-slot-findings.csv',['id,title,status,severity,where,action,lean,patch,at_94c5bb9e',...FINDINGS.map(f=>[f.id,q(f.title),STATUS[f.status][0],q(f.sev),q(f.where),q(f.action),q(f.lean.join(' ')),q(f.patch),q(f.up||'')].join(','))].join('\n'),'text/csv'));
+$('#csv-findings').addEventListener('click',()=>download('swmm6-slot-findings.csv',['id,title,status,severity,where,action,lean,patch,at_598b907f',...FINDINGS.map(f=>[f.id,q(f.title),STATUS[f.status][0],q(f.sev),q(f.where),q(f.action),q(f.lean.join(' ')),q(f.patch),q(f.up||'')].join(','))].join('\n'),'text/csv'));
 $('#csv-carry').addEventListener('click',()=>download('swmm5-findings-in-swmm6.csv',['number,finding,in_swmm6,evidence',...CARRY.map(r=>r.map(q).join(','))].join('\n'),'text/csv'));
 $('#csv-lab').addEventListener('click',()=>download('swmm6-slot-lab.csv',labCSV(),'text/csv'));
 /* ---------- welcome + tour ---------- */
-const TOUR=[['#metrics','overview','Read the headline numbers: sixteen findings, the theorems behind them and the biggest fix.'],['#filters','overview','Filter the cards by what to do with each finding.'],['#fdetail','findings','Open a finding: the source lines, the Lean theorems, the runs and the patch.'],['#charts','charts','Check the measured runs. Each chart exports its table as CSV.'],['#lab','lab','Try the proved formulas with your own numbers; switch SI and US in the header.'],['#help-btn','overview','Bring this guide back any time with the ? button. The Doc tab holds the full essay.']];
+const TOUR=[['#metrics','overview','Read the headline numbers: seventeen findings, the theorems behind them and the biggest fix.'],['#filters','overview','Filter the cards by what to do with each finding.'],['#fdetail','findings','Open a finding: the source lines, the Lean theorems, the runs and the patch.'],['#charts','charts','Check the measured runs. Each chart exports its table as CSV.'],['#lab','lab','Try the proved formulas with your own numbers; switch SI and US in the header.'],['#help-btn','overview','Bring this guide back any time with the ? button. The Doc tab holds the full essay.']];
 let TI=0;
 function tourShow(){const [sel,tab,txt]=TOUR[TI];showTab(tab);document.querySelectorAll('.tourhl').forEach(e=>e.classList.remove('tourhl'));const el=$(sel);if(!el)return;el.classList.add('tourhl');el.scrollIntoView({block:'center'});
  const tip=$('#tourtip');$('#tourtext').innerHTML=`<b>${TI+1} of ${TOUR.length}.</b> ${esc(txt)}`;tip.style.display='block';const r=el.getBoundingClientRect();
@@ -1709,7 +1872,7 @@ async function makeGif(){
  if(RECORDING)return;RECORDING=true;const btn=$('#gif-btn');btn.textContent='Recording...';$('#rec').style.display='block';
  try{
   await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
-  const steps=[['overview','Sixteen findings on OpenSWMM 6 slots',null],['findings','S6-10: the floor hides water in force mains',()=>openFinding('S6-10')],['charts','Measured: 45.854% down to 0.305%',null],['lab','The proved formulas, with your numbers',null],['doc','The essay, also as a .docx',null]];
+  const steps=[['overview','Seventeen findings on OpenSWMM 6 slots',null],['findings','S6-10: the floor hides water in force mains',()=>openFinding('S6-10')],['charts','Measured: 45.854% down to 0.305%',null],['lab','The proved formulas, with your numbers',null],['doc','The essay, also as a .docx',null]];
   const frames=[],bg=getComputedStyle(document.body).backgroundColor;
   for(const [tab,cap,fn] of steps){showTab(tab);if(fn)fn();window.scrollTo(0,0);await new Promise(r=>setTimeout(r,350));
    const cv=await html2canvas($('#app'),{backgroundColor:bg,scale:0.75,logging:false,height:Math.min($('#app').scrollHeight,1100),windowHeight:1100});

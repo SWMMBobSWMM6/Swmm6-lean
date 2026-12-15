@@ -30,7 +30,7 @@ const gap = () => new Paragraph({ spacing: { after: 120 }, children: [] });
 const TITLE = "OpenSWMM 6 in Lean: findings";
 const body = [];
 body.push(new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun(TITLE)] }));
-body.push(p("Updated 14 December 2026, with a recheck against OpenSWMM swmm6_rel 94c5bb9e. 172 theorems in swmm6/ (67 table certificates, 9 arithmetic helpers), beside the SWMM6 work already in rdii/. Companion to “SWMM5 Lean Findings”.", { run: { italics: true, color: "595959" } }));
+body.push(p("Updated 15 December 2026, with rechecks against OpenSWMM swmm6_rel 94c5bb9e and 598b907f. 172 theorems in swmm6/ (67 table certificates, 9 arithmetic helpers), beside the SWMM6 work already in rdii/. Companion to “SWMM5 Lean Findings”.", { run: { italics: true, color: "595959" } }));
 
 body.push(h("Summary", HeadingLevel.HEADING_1));
 body.push(p("The SWMM5 method was turned on OpenSWMM 6.0.0-alpha.4: transcribe a piece of the C++ into Lean over exact rationals, prove what it does, then run the compiled engine, here beside EPA SWMM 5.2.4 on the same decks. For the two new node updates the Lean functions were also run on 128,122 calls recorded from the engine and agree to 5.3e-15 ft."));
@@ -97,20 +97,43 @@ body.push(table(["#", "Finding", "Severity", "Where"], [
   ["S6-1", "EXPLICIT node continuity with a slot breaks down at a 20 s step; SEMI_IMPLICIT does not", "High (SLOT or DYNAMIC_SLOT with EXPLICIT and long steps)", "DynamicWave.cpp setNodeDepth"],
   ["S6-3", "A conduit that starts above its crown books slot storage no water filled", "Fixed upstream at 94c5bb9e (e686a129, 11 December 2026), by booking that water as initial storage", "DynamicWave.cpp 310-345, 600-607 (DYNAMIC_SLOT); initial link volume (SLOT)"],
   ["S6-8", "DYNAMIC_SLOT turns 15 of 259 clean corpus decks above 10% continuity error: OWA test decks (the S6-1 step effect, both slots, both engines) and pumped force mains (not a step effect)", "High for slot users", "OWA decks: setNodeDepth explicit branch; force mains: S6-10"],
-  ["S6-9", "A SAVE line in [FILES] that cannot be written stops SWMM6, or throws away its report after the run; 5.2.4 says nothing and reports", "Medium (moved or archived models); unchanged at 94c5bb9e", "SWMMEngine.cpp 9992-9993 (end of run); cli/main.cpp 261 (report)"],
+  ["S6-9", "A SAVE line in [FILES] that cannot be written stops SWMM6, or throws away its report after the run; 5.2.4 says nothing and reports", "Medium (moved or archived models); unchanged at 94c5bb9e and 598b907f", "SWMMEngine.cpp 9992-9993 (end of run); cli/main.cpp 261 (report)"],
   ["S6-10", "Under SLOT, MIN_SURFAREA raises a surcharged junction for water the books never count; force mains lose 46% to 59% (SWMM6) and 44% to 74% (5.2.4)", "High for force mains and any slot model with small pipes", "setNodeDepth floor (and SEMI_IMPLICIT held volume); same in 5.2.4; still open at 94c5bb9e; candidate v2 there (regulator junctions excluded)"],
-  ["S6-11", "A hot start under SLOT opens without the slot water the saving run closed with; both engines", "Medium: any SLOT run restarted while surcharged. At 94c5bb9e it follows S6-10: the gap closes with S6-10's patch", "flowrout.c initLinks; SWMMEngine.cpp hot-start rebuild; at 94c5bb9e, seedSurchargedStart"],
+  ["S6-11", "A hot start under SLOT opens without the slot water the saving run closed with; both engines", "Medium: any SLOT run restarted while surcharged. Mostly fixed upstream at 598b907f; with S6-10's patch no deck restarts high", "flowrout.c initLinks; SWMMEngine.cpp hot-start rebuild; at 94c5bb9e, seedSurchargedStart"],
+  ["S6-17", "A stage boundary adds and removes conduit water that no flow books; exposed when 598b907f opened the ledger with the volume the first step holds", "Medium (tidal and stage outfalls); EXAM2_WITH_TIDE 0.733% to 12.089%", "Conduit volume from end depths; stage outfalls. Not traced to a patch"],
   ["S6-16", "S6-10's candidate skips DIVIDER nodes, which dynamic wave treats as junctions", "Low", "Tested on 43 divider decks; mixed, not adopted"],
   ["S6-15", "DYNAMIC_SLOT's booking jumps L·As/2 when an end crosses the crown; exact end credits close the books but destabilize", "Medium", "Traced event by event; exact rule tested, not adopted"],
   ["S6-14", "Lengthening books conduit volume over the input length and node storage over the lengthened length (5.2.4 and SWMM6)", "Low; lengthening still lowers error on most decks", "Note; Lean gap proved, 87-deck measurement"],
   ["S6-13", "DYNAMIC_SLOT credits the ends over the lengthened length, and a partly crowned conduit as if fully crowned", "Medium on lengthened or partly surcharged conduits", "applyDPSGeometry; input-length fix tested, one-end case open"],
-  ["S6-12", "DYNAMIC_SLOT credits each end node with a quarter of the slot's plan area, half of what the conduit books", "High under DYNAMIC_SLOT once the floor no longer hides it", "applyDPSGeometry slot_surf_per_end; still open at 94c5bb9e; fix in the v2 patch with S6-10"],
+  ["S6-12", "DYNAMIC_SLOT credits each end node with a quarter of the slot's plan area, half of what the conduit books", "High under DYNAMIC_SLOT once the floor no longer hides it", "applyDPSGeometry slot_surf_per_end; still open at 598b907f; fix in the v2 patch with S6-10"],
   ["S6-6", "SEMI_IMPLICIT also changes the orifice, weir and outlet laws", "Observation (removes finding 19's chatter)", "HydStructures.cpp 80-98"],
   ["S6-2", "The dynamic slot keeps slot area at the crown and drops it at the end of the step", "Low (≤ 0.009% of inflow on five decks)", "DynamicWave.cpp 310-345, 600-607"],
-  ["S6-7", "Virtual junctions with SEMI_IMPLICIT on a surcharged chain gain 0.64%", "Low to medium; one deck", "Not traced"],
+  ["S6-7", "Virtual junctions with SEMI_IMPLICIT on a surcharged chain gain 0.64%", "Fixed upstream at 598b907f (bd3be254, issue #268, which cites the swmm6-lean repo): −0.011%", "VJ branch of the SEMI_IMPLICIT node update"],
   ["S6-4", "The SEMI_IMPLICIT form used before 19 November converged to the wrong head", "Fixed upstream (511cef84); now proved", "DynamicWave.cpp 4776"],
   ["S6-5", "Anderson acceleration does nothing when residuals shrink with one sign, and steps back when they grow", "Observation", "DynamicWave.cpp 4265-4315"],
 ], [700, 4300, 2300, 2060]));
+body.push(gap());
+
+body.push(h("Rechecked at OpenSWMM 598b907f (15 December 2026)", HeadingLevel.HEADING_1));
+body.push(p("Caleb Buahin made 14 more commits after 94c5bb9e; the newest, 598b907f (\u201cOpen the continuity ledger with the volume the first dynamic-wave step books\u201d), was built stock and with s6_open_v2_on_94c5bb9e.patch, which applies without change, and the key decks, the 49 hot starts and the 258-deck sample were run again. Scripts and CSV files: engine/upstream_598b907f/ in SWMMBobSWMM6/swmm6-lean."));
+body.push(table(["Finding", "At 598b907f", "Measured"], [
+  ["S6-7", "Fixed (bd3be254; issue #268 cites the swmm6-lean repo)", "VJ chain under a 101 m outfall, EXTRAN SEMI_IMPLICIT: +0.637% to −0.011%. Cause: a surcharged virtual junction kept phi = 1, its full surface area; it now fades above the crown as a real junction does"],
+  ["S6-11", "Mostly fixed (598b907f: HotStartManager derives conduit volume by the cold-start rule)", "49 decks below / above / equal to saved: stock 16 / 4 / 29, median restart continuity 0.820%; with v2 11 / 0 / 38, 0.097%"],
+  ["S6-10", "Open (DynamicWave.cpp 4662)", "SLOT EXPLICIT Small_Pump_FM / pump_exam / Hazen-Williams 45.854 / 59.278 / 49.135%; with v2 0.305 / 0.447 / 0.000%"],
+  ["S6-12/13", "Open (DynamicWave.cpp 361)", "outletdividers DYNAMIC_SLOT EXPLICIT 0.967%; with v2 0.441%"],
+  ["S6-9", "Open", "Exit 12, 1,112-byte report; the save call is now SWMMEngine.cpp 9999"],
+  ["S6-3", "Fixed; opening rewritten (seedOpeningVolumes)", "Chain started full 0.000 to −0.026%; empty-start chain under SEMI_IMPLICIT: SLOT −0.236% to −0.622%, DYNAMIC_SLOT −0.217% to −0.640%"],
+  ["S6-17", "New", "EXAM2_WITH_TIDE as written, 5.2.4 / 598b907f: 10 min −87.934 / 1.015%, 2 h −8.241 / 9.219%, 8 h 0.733 / 12.089%"],
+], [1300, 3000, 5060]));
+body.push(gap());
+body.push(...code(`/* DynamicWave.cpp 4661-4662 at 598b907f (S6-10) */
+        !(tpa_sealed && node_continuity == NodeContinuity::SEMI_IMPLICIT))
+        surf_area = std::max(surf_area, min_surf_area_);
+
+/* DynamicWave.cpp 361 at 598b907f (S6-12) */
+        const double slot_surf_per_end = 0.25 * Ts * L; // matches SUBCRITICAL: (w+w)·L/4`));
+body.push(p("Corpus sample at 598b907f, 258 decks, the same rules as below. Decks over 1%, stock 94c5bb9e / stock 598b907f / v2 598b907f: SLOT EXPLICIT 60 / 60 / 47, SLOT SEMI_IMPLICIT 49 / 47 / 44, DYNAMIC_SLOT EXPLICIT 60 / 60 / 42, DYNAMIC_SLOT SEMI_IMPLICIT 43 / 43 / 40. Stock against v2, better / worse / 10%+ to under 1%: SLOT EXPLICIT 28 / 15 / 14, SLOT SEMI_IMPLICIT 15 / 18 / 0, DYNAMIC_SLOT EXPLICIT 41 / 18 / 14, DYNAMIC_SLOT SEMI_IMPLICIT 22 / 21 / 0."));
+body.push(p("Caleb's commits alone moved three decks the wrong way at full length, with identical hydraulics: EXAM2_WITH_TIDE 0.689% to 12.05% under all four slot settings (0.733% to 12.089% as written, EXTRAN), Existing System 2008 under DYNAMIC_SLOT EXPLICIT −1.064% to −6.980%, and 5000_Links_linear_links under SLOT SEMI_IMPLICIT −3.043% to −6.235%. In each only Initial Stored Volume changed, and at one minute the new opening is the right one (0.000% and −0.548% against about 49% with the old). The full-run errors are S6-17, which the old opening hid."));
 body.push(gap());
 
 body.push(h("Rechecked at OpenSWMM 94c5bb9e (14 December 2026)", HeadingLevel.HEADING_1));
@@ -696,6 +719,19 @@ body.push(table(["Deck (continuity %, off → on)", "SWMM6 SLOT EXPL", "SWMM6 SL
 ], [2060, 1250, 1250, 1250, 1250, 1250, 1060]));
 body.push(gap());
 body.push(p("No method improves across the board. outletdividers swings both ways (SLOT EXPLICIT −1.369% → 7.081%; DYNAMIC_SLOT SEMI_IMPLICIT 1.735% → −0.152%; 5.2.4 SLOT 5.290% → −4.261%), and on the other decks the changes are small and mixed. So S6-10 stays at junctions only. Dividers that seal above their crown are rare in the corpus: six distinct models out of 43 move at all. Engine: divider_study.py, divider_summary.py, divider_runs.tsv, divider_summary.txt."));
+body.push(h("S6-17. A stage boundary adds and removes conduit water that no flow books", HeadingLevel.HEADING_2));
+body.push(p("Severity: Medium (tidal and stage outfalls). Status: found at 598b907f; measured on three decks, explained on one; no patch written.", { run: { italics: true } }));
+body.push(p("SWMM books a conduit's volume from its end depths, (A(y1) + A(y2))/2 times its length, not from its flow. Where an outfall's stage sets one end's depth, the conduit's volume follows the stage, and no link flow carries the difference in or out. Commit 598b907f now opens the continuity ledger with the volume the first step holds, which is right at the first step, and that makes the full-run term visible."));
+body.push(p("EXAM2_WITH_TIDE_SW5 (OWA_EXTRAN), conduit 1030: TRIANGULAR 9 × 54 ft, 4500 ft, so A(y) = 3y². At t = 0 junction 10309 is dry and tidal outfall 10208 (invert −10 ft, tide −2 ft) is 8 ft deep. The first step holds (A(0) + A(8))/2 × 4500 = 431,700 ft³ (the .out file, period 1); EPA SWMM 5.2.4 and the old 6.0 opening booked A(4) × 4500 = 216,000 ft³. At 0.5 h the flow in 1030 is 0.00 and its volume has fallen 17,800 ft³ to 413,894; at 8 h it is 217,182 ft³, near where the old opening started, so the two errors cancelled. Removing the flap gate changes nothing."));
+body.push(table(["Run length", "EPA 5.2.4 (and stock 94c5bb9e)", "598b907f"], [
+  ["10 min", "−87.934%", "1.015%"],
+  ["2 h", "−8.241%", "9.219%"],
+  ["8 h", "0.733%", "12.089%"],
+  ["Initial Stored Volume", "4.959 acre-ft", "9.917 acre-ft"],
+], [3000, 3180, 3180]));
+body.push(gap());
+body.push(p("Existing System 2008 (DYNAMIC_SLOT EXPLICIT) and 5000_Links_linear_links (SLOT SEMI_IMPLICIT) show the same signature: at 1 minute 49.882% and 48.437% with the old opening, 0.000% and −0.548% with the new; at full length −1.064% to −6.980% and −3.043% to −6.235%. What to do: keep 598b907f's opening, and book the volume a stage boundary adds or removes, or credit it to the outfall, so the full run closes. No Lean theorem covers it yet."));
+
 body.push(h("The Lean node updates against the engine, call for call", HeadingLevel.HEADING_2));
 body.push(p("An engine built with engine/calls/semi_log.patch printed the inputs and output of every SEMI_IMPLICIT update and every Anderson blend on four decks. engine/calls/CheckCalls.lean reads each printed value back as an exact decimal and runs the Lean semiNew and aaMix on it."));
 body.push(table(["Deck", "semiNew calls / largest difference", "aaMix calls / largest difference"], [
@@ -779,6 +815,7 @@ body.push(table(["Finding", "Command", "Expected (5.2.4 / SWMM6)"], [
   ["S6-10, both solutions", "python3 swmm6/engine/slots/slot_both_check.py <corpus> <decks> <stock> <lib> <patched> <lib>", "SLOT EXPLICIT 37 better / 18 worse; SEMI_IMPLICIT 15 / 22; DYNAMIC_SLOT identical"],
   ["S6-10 + S6-11, full set", "apply slots/s6_10_11_all.patch; slot_both_check.py (EXTRA_OPTIONS=\"ANDERSON_ACCEL YES\" for Anderson); summarize with the SUMMARY block", "fullset_results.csv, fullset_anderson_results.csv"],
   ["S6-10, Lean against engine", "apply calls/slot_log.patch, rebuild; sh engine/calls/run_slot_calls.sh <engine> <lib> <corpus>", "1,124,536 steps, largest difference 6.7e-14 ft"],
+  ["S6-17", "python3 engine/upstream_598b907f/short_run_continuity.py <deck> <method> <continuity> <minutes>; exam2_tide_runs.txt; .out link 1030 volume via engine/upstream_94c5bb9e/outread.py", "EXAM2_WITH_TIDE 10 min −87.934 / 1.015%, 8 h 0.733 / 12.089%"],
   ["S6-16", "apply slots/s610_divider_diag.patch (SWMM6) and s610_divider_524_diag.patch (5.2.4, on top of slot_newton_524 and hotstart_slot_524); divider_study.py with S610_DIV unset and set", "divider_runs.tsv, divider_summary.txt"],
   ["S6-15", "apply slots/dps_exact_credit_diag.patch; DPS_STEPLOG=1 with DPS_CREDIT_MODE=6, 5, 7, 8 on pump_exam, then dps_event_split.py; dps_credit_modes_run.py for the deck table", "dps_exact_credit.txt"],
   ["S6-14", "lengthening_study.py (5.2.4 with vol_mod_length_524.patch, OpenSWMM 6 stock) over every 8th lengthened deck; lengthening_summary.py", "lengthening_runs.tsv, lengthening_summary.txt"],
