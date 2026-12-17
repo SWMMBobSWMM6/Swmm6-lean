@@ -1,0 +1,28 @@
+Small_Pump_FM.inp              SLOT         EXPLICIT      598b   45.854  598b+v2    0.305  8434aeab    0.030
+Small_Pump_FM.inp              SLOT         SEMI_IMPLICIT 598b   -7.571  598b+v2    0.306  8434aeab    0.306
+Small_Pump_FM.inp              DYNAMIC_SLOT EXPLICIT      598b   49.742  598b+v2    0.943  8434aeab    0.836
+Small_Pump_FM.inp              DYNAMIC_SLOT SEMI_IMPLICIT 598b   -3.206  598b+v2    0.924  8434aeab    0.924
+pump_exam.inp                  SLOT         EXPLICIT      598b   59.278  598b+v2    0.447  8434aeab    0.358
+pump_exam.inp                  SLOT         SEMI_IMPLICIT 598b  -11.891  598b+v2    0.440  8434aeab    0.440
+pump_exam.inp                  DYNAMIC_SLOT EXPLICIT      598b   63.048  598b+v2   -0.218  8434aeab   -0.350
+pump_exam.inp                  DYNAMIC_SLOT SEMI_IMPLICIT 598b   -7.876  598b+v2   -0.187  8434aeab   -0.187
+Session67_EPANET_SWMM Hazen Wi SLOT         EXPLICIT      598b   49.135  598b+v2    0.000  8434aeab   -0.003
+Session67_EPANET_SWMM Hazen Wi SLOT         SEMI_IMPLICIT 598b   -8.459  598b+v2    0.000  8434aeab   -0.001
+Session67_EPANET_SWMM Hazen Wi DYNAMIC_SLOT EXPLICIT      598b   51.408  598b+v2    0.566  8434aeab    0.534
+Session67_EPANET_SWMM Hazen Wi DYNAMIC_SLOT SEMI_IMPLICIT 598b   -1.281  598b+v2    0.580  8434aeab    0.580
+One_Sub_Pump_Model.inp         SLOT         EXPLICIT      598b    1.475  598b+v2    1.475  8434aeab    1.475
+One_Sub_Pump_Model.inp         SLOT         SEMI_IMPLICIT 598b    0.511  598b+v2    0.511  8434aeab    0.512
+One_Sub_Pump_Model.inp         DYNAMIC_SLOT EXPLICIT      598b    0.114  598b+v2    0.123  8434aeab    0.123
+One_Sub_Pump_Model.inp         DYNAMIC_SLOT SEMI_IMPLICIT 598b    0.518  598b+v2    0.518  8434aeab    0.518
+outletdividers.inp             SLOT         EXPLICIT      598b   -1.556  598b+v2   -1.556  8434aeab   -1.556
+outletdividers.inp             SLOT         SEMI_IMPLICIT 598b    0.607  598b+v2    0.609  8434aeab    0.609
+outletdividers.inp             DYNAMIC_SLOT EXPLICIT      598b    0.967  598b+v2    0.441  8434aeab    0.441
+outletdividers.inp             DYNAMIC_SLOT SEMI_IMPLICIT 598b    0.451  598b+v2    1.735  8434aeab    1.735
+air_release_valve.inp          SLOT         EXPLICIT      598b   -0.487  598b+v2   -5.232  8434aeab    6.225
+air_release_valve.inp          SLOT         SEMI_IMPLICIT 598b  -23.150  598b+v2   -8.312  8434aeab   -8.213
+air_release_valve.inp          DYNAMIC_SLOT EXPLICIT      598b    0.413  598b+v2    0.007  8434aeab    0.005
+air_release_valve.inp          DYNAMIC_SLOT SEMI_IMPLICIT 598b   -0.008  598b+v2    1.088  8434aeab    1.088
+FM_OFFSET_ISSUE.inp            SLOT         EXPLICIT      598b   24.055  598b+v2    6.406  8434aeab    6.588
+FM_OFFSET_ISSUE.inp            SLOT         SEMI_IMPLICIT 598b   -2.675  598b+v2    6.452  8434aeab    6.452
+FM_OFFSET_ISSUE.inp            DYNAMIC_SLOT EXPLICIT      598b   28.224  598b+v2    9.684  8434aeab    9.730
+FM_OFFSET_ISSUE.inp            DYNAMIC_SLOT SEMI_IMPLICIT 598b    1.188  598b+v2    9.944  8434aeab    9.944
